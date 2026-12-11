@@ -120,6 +120,8 @@ def test_brand_assets_match_design_system_palette_and_contain_no_pure_black_or_w
 
 def test_brand_mark_svg_is_esoteric_free_and_uses_design_tokens() -> None:
     svg = build_brand_mark_svg()
+    assert 'aria-label="Soma Geometrischer Atem-Kreis"' in svg
+    assert "atemfokus" not in svg.lower()
     assert "#F8F7F4" in svg
     assert "#2F5D50" in svg
     assert "#E3ECE9" in svg

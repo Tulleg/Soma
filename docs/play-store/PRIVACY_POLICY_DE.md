@@ -1,4 +1,4 @@
-# Datenschutzerklärung — Atemfokus (DSGVO-Vorlage)
+# Datenschutzerklärung — Soma (DSGVO-Vorlage)
 
 > **Hinweis vor Veröffentlichung:** Ersetze vor dem Hochladen alle in eckigen Klammern markierten Platzhalter (`[VORNAME NACHNAME]`, `[STRASSE NR]`, `[PLZ ORT]`, `[KONTAKT-EMAIL]`, `[DATUM]`) durch deine echten Angaben und stelle das Dokument unter einer öffentlich erreichbaren HTTPS-URL bereit (z. B. GitHub Pages oder eigene Website), um diese URL in der Google Play Console einzutragen.
 
@@ -18,7 +18,7 @@ Verantwortlich für die Datenverarbeitung im Sinne der Datenschutz-Grundverordnu
 
 ## 2. Grundsatz: Offline-First & Datensparsamkeit
 
-Die App **Atemfokus** wurde konsequent nach dem Prinzip **Offline-First** und **Privacy by Design** entwickelt:
+Die App **Soma** wurde konsequent nach dem Prinzip **Offline-First** und **Privacy by Design** entwickelt:
 
 - **Kein Nutzerkonto / kein Login:** Du kannst die App vollständig ohne Registrierung, Name oder E-Mail-Adresse nutzen.
 - **Kein Tracking & keine Werbung:** Es sind keine Werbenetzwerke, keine Werbe-IDs und keine Analyse- oder Tracking-SDKs integriert.
@@ -28,7 +28,7 @@ Die App **Atemfokus** wurde konsequent nach dem Prinzip **Offline-First** und **
 
 ## 3. Welche Daten lokal auf deinem Gerät gespeichert werden
 
-Zur Bereitstellung der App-Funktionen speichert Atemfokus Daten ausschließlich in einer lokalen SQLite-Datenbank auf deinem Gerät:
+Zur Bereitstellung der App-Funktionen speichert Soma Daten ausschließlich in einer lokalen SQLite-Datenbank auf deinem Gerät:
 
 - **Trainingsprofil (`user_profile`):** Gewählte Trainingsziele, tägliches Zeitbudget (10, 20 oder 30 Minuten), Erfahrungslevel (1–3), freiwillig ausgewählte oder eingegebene körperliche Einschränkungen (Kontraindikationen) sowie der Zeitstempel deiner Bestätigung des Gesundheitshinweises.
 - **Trainingsplan (`user_plans`):** Dein zusammengestellter 4-Wochen-Trainingsplan und die aktuelle Trainingswoche.
@@ -47,13 +47,13 @@ Beim Abschluss des Onboardings (oder wenn du aktiv „Plan neu generieren“ ant
 - **Keine Identifikationsdaten:** Es werden weder Name, E-Mail-Adresse, Benutzerkonto noch Werbe- oder dauerhafte Gerätekennungen mitgesendet.
 - **Zweck & Rechtsgrundlage:** Erstellung eines sicheren, auf deine Eingaben zugeschnittenen 4-Wochen-Trainingsplans mit automatischem Ausschluss ungeeigneter Übungen (Art. 6 Abs. 1 lit. b DSGVO – Vertragserfüllung / Funktionsbereitstellung; hinsichtlich freiwillig angegebener körperlicher Einschränkungen Art. 9 Abs. 2 lit. a DSGVO – ausdrückliche Einwilligung durch deine Eingabe und Bestätigung im Onboarding).
 - **Speicherdauer auf dem Server:** Die Anfrage wird flüchtig (ephemer) verarbeitet, um das Plan-JSON direkt zurückzugeben. Es erfolgt keine dauerhafte Speicherung von Nutzerprofilen auf dem Server. Technisch bedingte Zugriffsprotokolle des Hosting-Anbieters (z. B. IP-Adresse und Zeitstempel zur Abwehr von Missbrauch) werden nach spätestens `[7–14]` Tagen automatisch gelöscht.
-- **Offline-Alternative:** Besteht keine Internetverbindung (z. B. im Flugmodus) oder ist kein Backend konfiguriert, erstellt Atemfokus deinen 4-Wochen-Plan vollständig lokal auf dem Gerät — ohne jede Datenübertragung.
+- **Offline-Alternative:** Besteht keine Internetverbindung (z. B. im Flugmodus) oder ist kein Backend konfiguriert, erstellt Soma deinen 4-Wochen-Plan vollständig lokal auf dem Gerät — ohne jede Datenübertragung.
 
 ---
 
 ## 5. Systemberechtigungen
 
-Atemfokus fordert ausschließlich technisch notwendige Berechtigungen an:
+Soma fordert ausschließlich technisch notwendige Berechtigungen an:
 
 - **Hintergrund-Audio / Vordergrunddienst (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` unter Android; `UIBackgroundModes: audio` unter iOS):** Ermöglicht das fortlaufende Abspielen lokaler Atem- und Übungsansagen bei gesperrtem Bildschirm sowie die Steuerung über Sperrbildschirm und Bluetooth-Kopfhörer.
 - **Bildschirm wach halten (`WAKE_LOCK`):** Verhindert, dass sich das Display während einer aktiv laufenden Übung abschaltet.
@@ -66,7 +66,7 @@ Die App greift **nicht** auf Kamera, Mikrofon, Standort (GPS), Kontakte, Fotos o
 
 Alle lokal gespeicherten Daten bleiben nur so lange auf deinem Gerät, wie du die App nutzt. Du kannst alle Daten jederzeit vollständig und unwiderruflich entfernen, indem du:
 
-1. in den Systemeinstellungen deines Smartphones die **App-Daten von Atemfokus löschst**, oder
+1. in den Systemeinstellungen deines Smartphones die **App-Daten von Soma löschst**, oder
 2. die App **deinstallierst**.
 
 ---
@@ -83,7 +83,7 @@ Du hast gegenüber dem Verantwortlichen das Recht auf:
 - **Widerruf** einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO) sowie **Widerspruch** gegen die Verarbeitung (Art. 21 DSGVO),
 - **Beschwerde** bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO).
 
-Da Atemfokus keine Nutzerkonten führt und Daten lokal speichert, liegen uns zu deiner Person regelmäßig keine zuordenbaren Daten vor. Bei Fragen wende dich jederzeit an `[KONTAKT-EMAIL]`.
+Da Soma keine Nutzerkonten führt und Daten lokal speichert, liegen uns zu deiner Person regelmäßig keine zuordenbaren Daten vor. Bei Fragen wende dich jederzeit an `[KONTAKT-EMAIL]`.
 
 ---
 
@@ -103,7 +103,7 @@ Speichere den folgenden Code als `privacy.html` (mit ausgefüllten Platzhaltern)
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Datenschutzerklärung – Atemfokus</title>
+  <title>Datenschutzerklärung – Soma</title>
   <style>
     body {
       margin: 0;
@@ -128,10 +128,10 @@ Speichere den folgenden Code als `privacy.html` (mit ausgefüllten Platzhaltern)
 </head>
 <body>
   <main>
-    <h1>Datenschutzerklärung – Atemfokus</h1>
+    <h1>Datenschutzerklärung – Soma</h1>
     <p class="meta">Stand: [DATUM] · Verantwortlich: [VORNAME NACHNAME], [ANSCHRIFT], Kontakt: [KONTAKT-EMAIL]</p>
     <h2>1. Offline-First &amp; keine Werbung</h2>
-    <p>Atemfokus funktioniert ohne Nutzerkonto, ohne Werbung und ohne Tracking- oder Analyse-SDKs.</p>
+    <p>Soma funktioniert ohne Nutzerkonto, ohne Werbung und ohne Tracking- oder Analyse-SDKs.</p>
     <h2>2. Lokale Speicherung auf dem Gerät</h2>
     <p>Trainingsprofil, Wochenplan, eigene Atemtimer-Presets, pausierte Sitzungen und Sitzungsprotokolle werden ausschließlich lokal in einer SQLite-Datenbank auf deinem Gerät gespeichert.</p>
     <h2>3. Einmalige anonyme Plan-Erstellung</h2>

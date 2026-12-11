@@ -251,7 +251,7 @@ def _sample_adaptive_background(norm_dist: float, _aa: float) -> RGBA:
 
 def build_brand_mark_svg() -> str:
     """Saubere Vektor-Quelle des geometrischen Atem-Kreises (DESIGN_SYSTEM.md)."""
-    return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Atemfokus Geometrischer Atem-Kreis">
+    return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Soma Geometrischer Atem-Kreis">
   <rect width="1024" height="1024" fill="#F8F7F4" />
   <circle cx="512" cy="512" r="378" fill="#E3ECE9" fill-opacity="0.92" stroke="#2F5D50" stroke-opacity="0.28" stroke-width="16" />
   <circle cx="512" cy="512" r="282" fill="none" stroke="#2F5D50" stroke-opacity="0.92" stroke-width="45" />

@@ -1,18 +1,18 @@
-# Google Play Store Listing (Deutsch) — Atemfokus
+# Google Play Store Listing (Deutsch) — Soma
 
 > **Status:** Vorbereitet für Google Play Console (Compliance-geprüft nach `CLAUDE.md` Abschnitt 4).  
 > **Kategorie (Empfehlung):** Gesundheit & Fitness  
-> **App-Package (Platzhalter in `apps/mobile/app.json`):** `de.atemfokus.app`
+> **App-Package (Platzhalter in `apps/mobile/app.json`):** `de.soma.app`
 
 ---
 
 ## App-Titel (max. 30 Zeichen)
 
 <!-- STORE_TITLE_START -->
-Atemfokus – Atem & Mobilität
+Soma – Atem & Mobilität
 <!-- STORE_TITLE_END -->
 
-*(28 von 30 Zeichen)*
+*(23 von 30 Zeichen)*
 
 ---
 
@@ -29,9 +29,9 @@ Atemtraining, Mobilität & Beckenboden-Kontrolle – strukturiert & offline.
 ## Vollständige Beschreibung (max. 4.000 Zeichen)
 
 <!-- FULL_DESCRIPTION_START -->
-Atemfokus ist dein sachliches, strukturiertes Trainingsprogramm für gezielte Atemübungen (Pranayama), funktionale Mobilität, Nervensystem-Regeneration und Beckenboden-Kontrolle. Ohne unnötige Ablenkung, ohne Werbung und vollständig offline nutzbar.
+Soma ist dein sachliches, strukturiertes Trainingsprogramm für gezielte Atemübungen (Pranayama), funktionale Mobilität, Nervensystem-Regeneration und Beckenboden-Kontrolle. Ohne unnötige Ablenkung, ohne Werbung und vollständig offline nutzbar.
 
-### Was dich in Atemfokus erwartet
+### Was dich in Soma erwartet
 
 **1. Strukturierter 4-Wochen-Plan mit automatischer Progression**
 In einem kurzen 60-Sekunden-Einstieg wählst du deine Schwerpunkte (z. B. Stressabbau, Schlaf, Mobilität, Rumpfstabilität oder Ausdauer & Beckenboden-Kontrolle), dein tägliches Zeitbudget (10, 20 oder 30 Minuten) sowie dein Erfahrungslevel. Körperliche Einschränkungen wie Kniebeschwerden, Bandscheiben- oder Bluthochdruck-Hinweise werden automatisch berücksichtigt und herausgefiltert. Mit jeder absolvierten Woche steigen Übungsdauer und Atemrhythmus kontrolliert an.
@@ -50,7 +50,7 @@ Starte sofort mit fertigen Presets wie Vagus-Reset (4-0-8), Box-Breathing (4-4-4
 Filtere gezielt nach Kategorie (Pranayama, Beckenboden / Bandha, Mobilität & Haltung, Aufwärmen, Entspannung) und Ziel. Jede Übung zeigt Zielregionen, Schwierigkeitsgrad, klare Ausführungshinweise und transparente Kontraindikationen – direkt startbar für 3, 5 oder 10 Minuten.
 
 **5. Schwerpunkt Männergesundheit & Performance**
-Für das Trainingsziel Ausdauer, Beckenboden-Kontrolle & Regeneration kombiniert Atemfokus gezielte Beckenboden-Ansteuerung und -Entspannung, atemphysiologische Beruhigung des autonomen Nervensystems sowie funktionale Hüft- und Beckenmobilität – sachlich, diskret und alltagstauglich.
+Für das Trainingsziel Ausdauer, Beckenboden-Kontrolle & Regeneration kombiniert Soma gezielte Beckenboden-Ansteuerung und -Entspannung, atemphysiologische Beruhigung des autonomen Nervensystems sowie funktionale Hüft- und Beckenmobilität – sachlich, diskret und alltagstauglich.
 
 ### Datenschutz & Ruhe im Alltag
 - 100 % Offline-First: Alle Übungen, Audio-Signale, Timer-Presets und dein Trainingsfortschritt bleiben lokal auf deinem Gerät.

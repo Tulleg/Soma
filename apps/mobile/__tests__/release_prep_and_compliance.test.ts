@@ -78,6 +78,7 @@ describe("P3.4 EAS Build, App Branding & Google Play Store Compliance QA", () =>
       expo: {
         name: string;
         slug: string;
+        scheme: string;
         version: string;
         icon: string;
         ios: {
@@ -100,14 +101,17 @@ describe("P3.4 EAS Build, App Branding & Google Play Store Compliance QA", () =>
       };
     };
 
-    it("configures valid app name, SemVer version, Android package, versionCode & permissions", () => {
+    it("configures valid Soma app name, slug, scheme, SemVer version, Android package, versionCode & permissions", () => {
       const { expo } = appConfig;
 
-      expect(expo.name.trim().length).toBeGreaterThan(0);
+      expect(expo.name).toBe("Soma");
       expect(expo.name.length).toBeLessThanOrEqual(30);
+      expect(expo.slug).toBe("soma");
+      expect(expo.scheme).toBe("soma");
       expect(expo.version).toBe("1.0.0");
 
-      // Valid Android package ID (e.g. de.atemfokus.app)
+      // Valid Android package ID (e.g. de.soma.app)
+      expect(expo.android.package).toBe("de.soma.app");
       expect(expo.android.package).toMatch(
         /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*){2,}$/
       );
@@ -275,6 +279,26 @@ describe("P3.4 EAS Build, App Branding & Google Play Store Compliance QA", () =>
       expect(checklist).toContain("Datensicherheit");
       expect(checklist).toContain("14-tägige Closed-Testing-Phase");
       expect(checklist).toContain("eas-cli build --platform android --profile production");
+    });
+
+    it("uses the Soma brand name consistently across Play Store docs and brand-mark.svg without legacy references", () => {
+      const listing = fs.readFileSync(storeListingPath, "utf-8");
+      const privacy = fs.readFileSync(privacyPolicyPath, "utf-8");
+      const checklist = fs.readFileSync(checklistPath, "utf-8");
+      const brandMarkSvg = fs.readFileSync(
+        path.join(MOBILE_ROOT, "assets", "images", "brand-mark.svg"),
+        "utf-8"
+      );
+
+      expect(extractMarkedSection(listing, "STORE_TITLE")).toMatch(/^Soma\b/);
+      expect(listing).toContain("de.soma.app");
+      expect(privacy).toContain("Datenschutzerklärung – Soma");
+      expect(checklist).toContain("de.soma.app");
+      expect(brandMarkSvg).toContain('aria-label="Soma Geometrischer Atem-Kreis"');
+
+      for (const content of [listing, privacy, checklist, brandMarkSvg]) {
+        expect(/atemfokus/i.test(content)).toBe(false);
+      }
     });
   });
 });

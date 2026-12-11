@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "Atemfokus",
-    "slug": "atemfokus",
+    "name": "Soma",
+    "slug": "soma",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "atemfokus",
+    "scheme": "soma",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "de.atemfokus.app",
+      "bundleIdentifier": "de.soma.app",
       "buildNumber": "1",
       "infoPlist": {
         "UIBackgroundModes": [
@@ -18,7 +18,7 @@
       }
     },
     "android": {
-      "package": "de.atemfokus.app",
+      "package": "de.soma.app",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#F8F7F4",

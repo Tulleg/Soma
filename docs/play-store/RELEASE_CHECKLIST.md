@@ -6,7 +6,7 @@ Kompakte Schritt-für-Schritt-Anleitung von den ersten eigenen `.apk`-Tests übe
 
 ## 1. Technische Vorbereitung (lokal im Repo)
 
-- [ ] **Android Package-Name prüfen:** In `apps/mobile/app.json` steht aktuell der Platzhalter `de.atemfokus.app` (ebenso unter `ios.bundleIdentifier`). Vor dem ersten Upload in die Play Console sicherstellen, dass dieser Paketname dauerhaft dir gehört (nach dem ersten Play-Store-Upload ist er nicht mehr änderbar!).
+- [ ] **Android Package-Name prüfen:** In `apps/mobile/app.json` steht aktuell der Platzhalter `de.soma.app` (ebenso unter `ios.bundleIdentifier`). Vor dem ersten Upload in die Play Console sicherstellen, dass dieser Paketname dauerhaft dir gehört (nach dem ersten Play-Store-Upload ist er nicht mehr änderbar!).
 - [ ] **Optional – Echte Offline-Sprachausgabe generieren:** Falls bisher die Mock-WAVs aktiv sind, einmalig Piper TTS (`de_DE-thorsten-high`) gemäß `README.md` ausführen (`pipeline/generate_audio_assets.py --provider piper --force`).
 - [ ] **Datenschutzerklärung online stellen:** `docs/play-store/PRIVACY_POLICY_DE.md` ausfüllen (Platzhalter ersetzen) und als statische HTML-Seite unter einer öffentlichen HTTPS-URL hosten (z. B. GitHub Pages).
 - [ ] **EAS-Konto & Projekt verknüpfen:**

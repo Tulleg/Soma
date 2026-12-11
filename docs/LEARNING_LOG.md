@@ -291,3 +291,24 @@ Hier wird nach jedem Entwicklungsschritt verständlich festgehalten, **was** wir
   - **Normalisierte Koordinaten (`0.0..1.0`):** Positionswerte unabhängig von der Bildschirmgröße (`0.0` = linker/oberer Rand, `1.0` = rechter/unterer Rand), sodass dieselbe JSON-Datei auf jedem Smartphone-Display gestochen scharf skaliert.
   - **Keyframe-Interpolation:** Das flüssige Berechnen aller Zwischenbilder zwischen wenigen gespeicherten Schlüsselposen (z. B. Ausgangsposition → Schulterbrücke → Ablegen) per weicher Kosinus-Kurve.
   - **Reanimated Worklet (`useAnimatedProps`):** Kleiner JavaScript-Codeblock, der direkt auf dem nativen UI-Thread des Smartphones läuft und SVG-Pfade mit 60 Bildern pro Sekunde aktualisiert, ohne die App-Logik auszubremsen.
+
+
+## 2026-12-11 — App-Umbenennung auf „Soma“
+- **Was haben wir gebaut?**
+  - Die gesamte nutzer- und store-sichtbare Identität der App einheitlich von *Atemfokus* auf **Soma** umgestellt:
+    - `apps/mobile/app.json`: `name: "Soma"`, `slug: "soma"`, `scheme: "soma"`, `android.package` & `ios.bundleIdentifier: "de.soma.app"`.
+    - `apps/mobile/app/+html.tsx`: `<title>Soma</title>` für die Web-Vorschau ergänzt.
+    - `apps/mobile/audio/audioEngine.ts`: Sperrbildschirm-/Bluetooth-Standardmetadaten (`DEFAULT_ARTIST`) auf `"Soma"` umgestellt.
+    - `pipeline/generate_brand_assets.py` & `apps/mobile/assets/images/brand-mark.svg`: `aria-label` auf `"Soma Geometrischer Atem-Kreis"` aktualisiert und Assets deterministisch neu generiert.
+    - `docs/play-store/STORE_LISTING_DE.md` (App-Titel `Soma – Atem & Mobilität`, 23/30 Zeichen), `PRIVACY_POLICY_DE.md` (inkl. HTML-Vorlage), `RELEASE_CHECKLIST.md` und `README.md` konsistent angepasst.
+  - Die interne SQLite-Datenbankdatei (`yoga_app.db`) blieb bewusst unverändert, damit bereits auf Testgeräten gespeicherte Profile, Pläne und Timer-Presets erhalten bleiben.
+- **Warum machen wir das so?**
+  - Android-Launcher, iOS-Homescreen, Deep-Link-Scheme, Bluetooth-Sperrbildschirm, Play-Store-Listing und Datenschutzerklärung müssen denselben App-Namen tragen — sonst lehnen Store-Prüfer den Eintrag ab oder Nutzer sehen widersprüchliche Namen. Durch die Umstellung vor dem ersten Play-Console-Upload ist auch die Paket-ID (`de.soma.app`) sauber vorbereitet.
+- **Wie wurde es getestet?**
+  - **Mobile (`apps/mobile/__tests__/release_prep_and_compliance.test.ts`):** Neue QA-Prüfungen für `name: "Soma"`, `slug: "soma"`, `scheme: "soma"`, `de.soma.app` sowie Volltext-Check aller Play-Store-Dokumente und `brand-mark.svg` (kein verbliebenes `Atemfokus`, Play-Store-Zeichenlimits & Blacklists eingehalten). Ergebnis: **`npx tsc --noEmit` (0 Fehler)**, **155/155 Jest-Tests (21 Suites)** & `expo config --type introspect` grün.
+  - **Pipeline (`pipeline/tests/test_generate_brand_assets.py`):** SVG-Label-Test ergänzt → **262/262 `pytest`-Tests** & **6/6 `validate_kb.py`** grün.
+  - **Backend (`apps/api`):** **`npx tsc --noEmit` (0 Fehler)** & **28/28 Vitest-Tests (3 Suites)** grün.
+- **Wichtige Begriffe:**
+  - **URL-Scheme (`scheme: "soma"`):** Das eigene Protokoll (`soma://...`), über das Android/iOS Links direkt in der App öffnen können.
+  - **Application ID / Bundle Identifier (`de.soma.app`):** Die weltweit eindeutige technische Kennung der App im Google Play Store bzw. Apple App Store — nach dem allerersten Store-Upload nicht mehr änderbar.
+  - **Config Introspection (`expo config --type introspect`):** Trockenlauf der Expo-Konfiguration, der prüft, ob `app.json` fehlerfrei in native Android- (`strings.xml`, `AndroidManifest.xml`) und iOS-Einstellungen (`Info.plist`) übersetzt wird.

@@ -1,4 +1,4 @@
-# Yoga-, Atem- & Performance-App
+# Soma — Atem-, Mobilitäts- & Performance-App
 
 Datengetriebene, esoterikfreie Cross-Platform-App (Expo / React Native) für Pranayama, funktionale Mobilität und gezielte Beckenboden-/Nervensystem-Kontrolle.
 
@@ -152,7 +152,7 @@ Alle Play-Store-Unterlagen liegen sofort nutzbar unter `docs/play-store/`:
 - `docs/play-store/PRIVACY_POLICY_DE.md` — DSGVO-Datenschutzerklärung inkl. direkt hostbarer HTML-Vorlage
 - `docs/play-store/RELEASE_CHECKLIST.md` — Schritt-für-Schritt-Checkliste für Google Play Console & 14-tägiges Closed Testing
 
-> **Hinweis zum Package-Namen:** In `apps/mobile/app.json` ist aktuell `de.atemfokus.app` (`android.package` & `ios.bundleIdentifier`) als sauberer Platzhalter eingetragen. Prüfe bzw. passe ihn vor dem allerersten Upload in die Google Play Console final an.
+> **Hinweis zum Package-Namen:** In `apps/mobile/app.json` ist aktuell `de.soma.app` (`android.package` & `ios.bundleIdentifier`) als sauberer Platzhalter eingetragen. Prüfe bzw. passe ihn vor dem allerersten Upload in die Google Play Console final an.
 
 1. **Minimalistische App-Icons & Splash-Grafiken neu generieren (optional, Pure Python ohne Zusatzpakete):**
    ```bash

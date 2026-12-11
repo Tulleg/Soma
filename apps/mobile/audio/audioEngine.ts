@@ -24,7 +24,7 @@ export const AUDIO_MODE_LABELS: Readonly<Record<AudioMode, string>> = {
   silent: "Stumm",
 };
 
-const DEFAULT_ARTIST = "Atem & Mobilität";
+const DEFAULT_ARTIST = "Soma";
 
 const BREATH_PHASE_CUE_MAP: Readonly<Record<BreathPhase, CueAudioKey>> = {
   inhale: "cue_inhale",
