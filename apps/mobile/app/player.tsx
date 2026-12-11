@@ -17,6 +17,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { getExerciseAnimationAsset } from "@/assets/animations/animationManifest";
 import {
   AUDIO_MODE_LABELS,
   normalizeAudioMode,
@@ -24,6 +25,7 @@ import {
   type AudioMode,
 } from "@/audio";
 import { BreathCircle } from "@/components/BreathCircle";
+import { ExerciseAnimation } from "@/components/ExerciseAnimation";
 import { useColorScheme } from "@/components/useColorScheme";
 import { getThemePalette } from "@/constants/theme";
 import { getDatabase, type AppDatabase } from "@/db";
@@ -130,6 +132,9 @@ export default function PlayerScreen({
   const [loadError, setLoadError] = useState<string | null>(null);
   const [stressAfter, setStressAfter] = useState<StressRating | null>(null);
   const [hrvNote, setHrvNote] = useState("");
+  const [centerViewMode, setCenterViewMode] = useState<"breath" | "animation">(
+    "breath"
+  );
   const initializedRef = useRef(false);
   const keepAwakeActiveRef = useRef(false);
 
@@ -494,6 +499,15 @@ export default function PlayerScreen({
     state.status === "running" || state.status === "paused";
   const audioModeLabel = AUDIO_MODE_LABELS[audioMode];
 
+  const activeAnimationKey =
+    currentBlock?.animationAssetKey ?? currentBlock?.exerciseId ?? null;
+  const hasBlockAnimation =
+    getExerciseAnimationAsset(activeAnimationKey) !== null;
+  const effectiveCenterView: "breath" | "animation" =
+    hasBlockAnimation && state.status !== "transition"
+      ? centerViewMode
+      : "breath";
+
   return (
     <SafeAreaView className="flex-1 bg-canvas" edges={["top", "bottom"]}>
       <View className="flex-1 justify-between px-6 pt-4 pb-6">
@@ -623,16 +637,88 @@ export default function PlayerScreen({
           ) : null}
         </View>
 
-        {/* Mitte: Großer, ruhig pulsierender BreathCircle */}
+        {/* Mitte: Ruhiger 1-Tipp-Umschalter („Atem-Kreis“ / „Ablauf“) + zentraler Fokus */}
         <View className="items-center justify-center">
-          <BreathCircle
-            breathPattern={breathPattern}
-            breathPhase={breathPhase}
-            status={state.status}
-            remainingSeconds={state.remainingSeconds}
-            blockProgress={blockProgress}
-            transitionRemainingSeconds={state.transitionRemainingSeconds}
-          />
+          {hasBlockAnimation && state.status !== "transition" ? (
+            <View
+              testID="player-view-toggle"
+              className="mb-3 flex-row items-center rounded-full border border-border-subtle bg-surface p-1"
+            >
+              <Pressable
+                testID="player-view-toggle-breath"
+                accessibilityRole="button"
+                accessibilityLabel="Atem-Kreis anzeigen"
+                accessibilityState={{
+                  selected: effectiveCenterView === "breath",
+                }}
+                onPress={() => setCenterViewMode("breath")}
+                className={`rounded-full px-4 py-1.5 active:opacity-80 ${
+                  effectiveCenterView === "breath" ? "bg-brand-soft" : ""
+                }`}
+              >
+                <Text
+                  className={`font-sans-medium text-xs ${
+                    effectiveCenterView === "breath"
+                      ? "text-brand-primary"
+                      : "text-secondary"
+                  }`}
+                >
+                  Atem-Kreis
+                </Text>
+              </Pressable>
+
+              <Pressable
+                testID="player-view-toggle-animation"
+                accessibilityRole="button"
+                accessibilityLabel="Ablauf anzeigen"
+                accessibilityState={{
+                  selected: effectiveCenterView === "animation",
+                }}
+                onPress={() => setCenterViewMode("animation")}
+                className={`rounded-full px-4 py-1.5 active:opacity-80 ${
+                  effectiveCenterView === "animation" ? "bg-brand-soft" : ""
+                }`}
+              >
+                <Text
+                  className={`font-sans-medium text-xs ${
+                    effectiveCenterView === "animation"
+                      ? "text-brand-primary"
+                      : "text-secondary"
+                  }`}
+                >
+                  Ablauf
+                </Text>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {effectiveCenterView === "animation" ? (
+            <View className="w-full items-center">
+              <ExerciseAnimation
+                testID="player-exercise-animation"
+                animationKey={activeAnimationKey}
+                width={248}
+                height={176}
+                paused={state.status !== "running"}
+              />
+              <Text
+                testID="player-animation-remaining"
+                className="mt-3 font-sans-medium text-sm text-secondary"
+                style={{ fontVariant: ["tabular-nums"] }}
+              >
+                Restzeit {formatDurationMMSS(state.remainingSeconds)}
+              </Text>
+            </View>
+          ) : (
+            <BreathCircle
+              breathPattern={breathPattern}
+              breathPhase={breathPhase}
+              status={state.status}
+              remainingSeconds={state.remainingSeconds}
+              blockProgress={blockProgress}
+              transitionRemainingSeconds={state.transitionRemainingSeconds}
+            />
+          )}
         </View>
 
         {/* Darunter: Maximal 1–2 präzise anatomische Cues gleichzeitig */}

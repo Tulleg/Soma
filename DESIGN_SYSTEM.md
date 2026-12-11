@@ -55,11 +55,16 @@ Ausschließlich diese semantischen Tokens verwenden (in `tailwind.config.js` def
 
 ### C) Geführte Einzelübungen (Katalog-Screen)
 - **Filter-Chips oben:** Kategorie (`Pranayama`, `Beckenboden / Bandha`, `Asana`, `Entspannung`) oder Ziel (`Stressabbau`, `Schlaf`, `Mobilität`, `Ausdauer & Kontrolle`).
-- **Übungs-Detailansicht:** Zielregionen, Schwierigkeitsgrad, Kontraindikationen, Dauer-Auswahl und Direktstart im Session-Player (`single_exercise`).
+- **Übungs-Detailansicht:** Oben eine ruhige, minimalistische **Bewegungs-Vorschau** (offline generierter Vektor-Loop via `react-native-svg` + `react-native-reanimated`), darunter Zielregionen, Schwierigkeitsgrad, Kontraindikationen, Dauer-Auswahl und Direktstart im Session-Player (`single_exercise`).
+- **Stil-Regeln für die Bewegungs-Vorschau:**
+  - Minimalistische Linienfigur mit `strokeWidth={2}` und abgerundeten Linienenden (`strokeLinecap="round"`).
+  - Linienfarbe ausschließlich `brand-primary` (Light `#2F5D50` / Dark `#6CA896`) auf ruhigem `bg-surface` / `bg-canvas`.
+  - Fokus-Indikatoren für Atmung (`breathing_diaphragm`) und Beckenboden (`pelvic_floor_contract` / `pelvic_floor_relax`) sparsam in `accent-warm` (Light `#C87A53` / Dark `#D98F6A`).
+  - Keine Stockfotos, keine 3D-Avatare, keine bunten Farbverläufe oder verspielten Illustrationen.
 
 ### D) Session-Player (Herzstück)
 - **Oben:** Feiner Fortschrittsbalken + Übungsname (Serifenschrift).
-- **Mitte:** Großer, ruhig pulsierender **Atem-Kreis** (`react-native-reanimated`) mit Phasenanzeige (*Einatmen · Halten · Ausatmen*).
+- **Mitte:** Großer, ruhig pulsierender **Atem-Kreis** (`react-native-reanimated`) mit Phasenanzeige (*Einatmen · Halten · Ausatmen*) sowie — sobald für die aktive Übung eine Bewegungs-Loop-Datei vorliegt — ein dezenter **1-Tipp-Umschalter** zwischen **„Atem-Kreis“** und **„Ablauf“** (insbesondere bei Asanas und Bandhas direkt aufrufbar, ohne das ruhige Layout zu überladen; in der „Ablauf“-Ansicht gelten dieselben Vektor-Regeln: `strokeWidth={2}`, `brand-primary`, Fokus-Indikator in `accent-warm`).
 - **Darunter:** Maximal 1–2 präzise anatomische Cues gleichzeitig.
 - **Unten:** Blind treffbare Steuerung — zentraler **Pause/Play-Button (min `72x72px`)**, flankiert von **Überspringen** und **Dauer +/-**.
 

@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "relaxation_bodyscan_liegen",
+  "category": "relaxation",
+  "loop_duration_ms": 6000,
+  "focus_overlay": "breathing_diaphragm",
+  "keyframes": [
+    {
+      "label": "Ruheposition",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.3,
+      "joints": {
+        "head": [
+          0.16,
+          0.74
+        ],
+        "neck": [
+          0.23,
+          0.77
+        ],
+        "chest": [
+          0.35,
+          0.76
+        ],
+        "pelvis": [
+          0.5,
+          0.77
+        ],
+        "left_shoulder": [
+          0.27,
+          0.76
+        ],
+        "right_shoulder": [
+          0.29,
+          0.79
+        ],
+        "left_elbow": [
+          0.39,
+          0.8
+        ],
+        "right_elbow": [
+          0.41,
+          0.82
+        ],
+        "left_hand": [
+          0.51,
+          0.81
+        ],
+        "right_hand": [
+          0.53,
+          0.83
+        ],
+        "left_knee": [
+          0.68,
+          0.77
+        ],
+        "right_knee": [
+          0.7,
+          0.79
+        ],
+        "left_foot": [
+          0.86,
+          0.78
+        ],
+        "right_foot": [
+          0.88,
+          0.8
+        ]
+      }
+    },
+    {
+      "label": "Ruhig einatmen",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.85,
+      "joints": {
+        "head": [
+          0.16,
+          0.74
+        ],
+        "neck": [
+          0.23,
+          0.77
+        ],
+        "chest": [
+          0.35,
+          0.735
+        ],
+        "pelvis": [
+          0.5,
+          0.77
+        ],
+        "left_shoulder": [
+          0.27,
+          0.76
+        ],
+        "right_shoulder": [
+          0.29,
+          0.79
+        ],
+        "left_elbow": [
+          0.39,
+          0.8
+        ],
+        "right_elbow": [
+          0.41,
+          0.82
+        ],
+        "left_hand": [
+          0.51,
+          0.81
+        ],
+        "right_hand": [
+          0.53,
+          0.83
+        ],
+        "left_knee": [
+          0.68,
+          0.77
+        ],
+        "right_knee": [
+          0.7,
+          0.79
+        ],
+        "left_foot": [
+          0.86,
+          0.78
+        ],
+        "right_foot": [
+          0.88,
+          0.8
+        ]
+      }
+    },
+    {
+      "label": "Spannung abgeben",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.25,
+      "joints": {
+        "head": [
+          0.16,
+          0.74
+        ],
+        "neck": [
+          0.23,
+          0.77
+        ],
+        "chest": [
+          0.35,
+          0.77
+        ],
+        "pelvis": [
+          0.5,
+          0.77
+        ],
+        "left_shoulder": [
+          0.27,
+          0.76
+        ],
+        "right_shoulder": [
+          0.29,
+          0.79
+        ],
+        "left_elbow": [
+          0.39,
+          0.8
+        ],
+        "right_elbow": [
+          0.41,
+          0.82
+        ],
+        "left_hand": [
+          0.52,
+          0.815
+        ],
+        "right_hand": [
+          0.53,
+          0.83
+        ],
+        "left_knee": [
+          0.68,
+          0.77
+        ],
+        "right_knee": [
+          0.7,
+          0.79
+        ],
+        "left_foot": [
+          0.86,
+          0.78
+        ],
+        "right_foot": [
+          0.88,
+          0.8
+        ]
+      }
+    }
+  ]
+}

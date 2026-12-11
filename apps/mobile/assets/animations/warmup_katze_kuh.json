@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "warmup_katze_kuh",
+  "category": "warmup",
+  "loop_duration_ms": 4800,
+  "focus_overlay": "breathing_diaphragm",
+  "keyframes": [
+    {
+      "label": "Neutraler Vierfüßler",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.22,
+          0.44
+        ],
+        "neck": [
+          0.3,
+          0.47
+        ],
+        "chest": [
+          0.42,
+          0.49
+        ],
+        "pelvis": [
+          0.6,
+          0.49
+        ],
+        "left_shoulder": [
+          0.34,
+          0.49
+        ],
+        "right_shoulder": [
+          0.36,
+          0.51
+        ],
+        "left_elbow": [
+          0.34,
+          0.65
+        ],
+        "right_elbow": [
+          0.36,
+          0.66
+        ],
+        "left_hand": [
+          0.34,
+          0.8
+        ],
+        "right_hand": [
+          0.36,
+          0.81
+        ],
+        "left_knee": [
+          0.62,
+          0.79
+        ],
+        "right_knee": [
+          0.65,
+          0.8
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.8,
+          0.81
+        ]
+      }
+    },
+    {
+      "label": "Kuh (Brustkorb öffnen)",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.75,
+      "joints": {
+        "head": [
+          0.21,
+          0.39
+        ],
+        "neck": [
+          0.3,
+          0.45
+        ],
+        "chest": [
+          0.42,
+          0.54
+        ],
+        "pelvis": [
+          0.6,
+          0.46
+        ],
+        "left_shoulder": [
+          0.34,
+          0.49
+        ],
+        "right_shoulder": [
+          0.36,
+          0.51
+        ],
+        "left_elbow": [
+          0.34,
+          0.65
+        ],
+        "right_elbow": [
+          0.36,
+          0.66
+        ],
+        "left_hand": [
+          0.34,
+          0.8
+        ],
+        "right_hand": [
+          0.36,
+          0.81
+        ],
+        "left_knee": [
+          0.62,
+          0.79
+        ],
+        "right_knee": [
+          0.65,
+          0.8
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.8,
+          0.81
+        ]
+      }
+    },
+    {
+      "label": "Katze (Rücken runden)",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.45,
+      "joints": {
+        "head": [
+          0.24,
+          0.53
+        ],
+        "neck": [
+          0.31,
+          0.5
+        ],
+        "chest": [
+          0.42,
+          0.42
+        ],
+        "pelvis": [
+          0.6,
+          0.52
+        ],
+        "left_shoulder": [
+          0.34,
+          0.49
+        ],
+        "right_shoulder": [
+          0.36,
+          0.51
+        ],
+        "left_elbow": [
+          0.34,
+          0.65
+        ],
+        "right_elbow": [
+          0.36,
+          0.66
+        ],
+        "left_hand": [
+          0.34,
+          0.8
+        ],
+        "right_hand": [
+          0.36,
+          0.81
+        ],
+        "left_knee": [
+          0.62,
+          0.79
+        ],
+        "right_knee": [
+          0.65,
+          0.8
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.8,
+          0.81
+        ]
+      }
+    }
+  ]
+}

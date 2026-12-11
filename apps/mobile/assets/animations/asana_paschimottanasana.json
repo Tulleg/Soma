@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_paschimottanasana",
+  "category": "asana",
+  "loop_duration_ms": 5200,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Langsitz",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.3,
+          0.36
+        ],
+        "neck": [
+          0.3,
+          0.44
+        ],
+        "chest": [
+          0.31,
+          0.58
+        ],
+        "pelvis": [
+          0.32,
+          0.76
+        ],
+        "left_shoulder": [
+          0.3,
+          0.47
+        ],
+        "right_shoulder": [
+          0.33,
+          0.48
+        ],
+        "left_elbow": [
+          0.36,
+          0.62
+        ],
+        "right_elbow": [
+          0.38,
+          0.63
+        ],
+        "left_hand": [
+          0.42,
+          0.75
+        ],
+        "right_hand": [
+          0.44,
+          0.76
+        ],
+        "left_knee": [
+          0.56,
+          0.77
+        ],
+        "right_knee": [
+          0.58,
+          0.78
+        ],
+        "left_foot": [
+          0.8,
+          0.77
+        ],
+        "right_foot": [
+          0.82,
+          0.78
+        ]
+      }
+    },
+    {
+      "label": "Vorwärtsbeuge",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.58,
+          0.6
+        ],
+        "neck": [
+          0.52,
+          0.63
+        ],
+        "chest": [
+          0.44,
+          0.68
+        ],
+        "pelvis": [
+          0.32,
+          0.76
+        ],
+        "left_shoulder": [
+          0.51,
+          0.65
+        ],
+        "right_shoulder": [
+          0.53,
+          0.67
+        ],
+        "left_elbow": [
+          0.64,
+          0.69
+        ],
+        "right_elbow": [
+          0.66,
+          0.71
+        ],
+        "left_hand": [
+          0.78,
+          0.74
+        ],
+        "right_hand": [
+          0.8,
+          0.75
+        ],
+        "left_knee": [
+          0.56,
+          0.77
+        ],
+        "right_knee": [
+          0.58,
+          0.78
+        ],
+        "left_foot": [
+          0.8,
+          0.77
+        ],
+        "right_foot": [
+          0.82,
+          0.78
+        ]
+      }
+    },
+    {
+      "label": "Aufrichten",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.3,
+          0.36
+        ],
+        "neck": [
+          0.3,
+          0.44
+        ],
+        "chest": [
+          0.31,
+          0.58
+        ],
+        "pelvis": [
+          0.32,
+          0.76
+        ],
+        "left_shoulder": [
+          0.3,
+          0.47
+        ],
+        "right_shoulder": [
+          0.33,
+          0.48
+        ],
+        "left_elbow": [
+          0.36,
+          0.62
+        ],
+        "right_elbow": [
+          0.38,
+          0.63
+        ],
+        "left_hand": [
+          0.42,
+          0.75
+        ],
+        "right_hand": [
+          0.44,
+          0.76
+        ],
+        "left_knee": [
+          0.56,
+          0.77
+        ],
+        "right_knee": [
+          0.58,
+          0.78
+        ],
+        "left_foot": [
+          0.8,
+          0.77
+        ],
+        "right_foot": [
+          0.82,
+          0.78
+        ]
+      }
+    }
+  ]
+}

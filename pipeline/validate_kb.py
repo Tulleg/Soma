@@ -308,6 +308,13 @@ def validate_knowledge_base(data: Any) -> list[str]:
                             f"{prefix}.audio_asset_key: Ungültiger snake_case Key: {aak!r}"
                         )
 
+                if "animation_asset_key" in ex and ex["animation_asset_key"] is not None:
+                    ank = ex["animation_asset_key"]
+                    if not _is_non_empty_str(ank) or not SNAKE_CASE_RE.fullmatch(ank):
+                        errors.append(
+                            f"{prefix}.animation_asset_key: Ungültiger snake_case Key: {ank!r}"
+                        )
+
     # 2. Validate progressions
     if "progressions" in data:
         if not isinstance(progressions, list):

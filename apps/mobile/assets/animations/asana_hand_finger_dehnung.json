@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_hand_finger_dehnung",
+  "category": "asana",
+  "loop_duration_ms": 4400,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Sitzposition",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.18
+        ],
+        "neck": [
+          0.5,
+          0.27
+        ],
+        "chest": [
+          0.5,
+          0.4
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.4,
+          0.31
+        ],
+        "right_shoulder": [
+          0.6,
+          0.31
+        ],
+        "left_elbow": [
+          0.35,
+          0.46
+        ],
+        "right_elbow": [
+          0.65,
+          0.46
+        ],
+        "left_hand": [
+          0.38,
+          0.56
+        ],
+        "right_hand": [
+          0.62,
+          0.56
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    },
+    {
+      "label": "Arme & Hände strecken",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.18
+        ],
+        "neck": [
+          0.5,
+          0.27
+        ],
+        "chest": [
+          0.5,
+          0.4
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.4,
+          0.31
+        ],
+        "right_shoulder": [
+          0.6,
+          0.31
+        ],
+        "left_elbow": [
+          0.27,
+          0.36
+        ],
+        "right_elbow": [
+          0.73,
+          0.36
+        ],
+        "left_hand": [
+          0.2,
+          0.34
+        ],
+        "right_hand": [
+          0.8,
+          0.34
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    },
+    {
+      "label": "Handgelenke mobilisieren",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.18
+        ],
+        "neck": [
+          0.5,
+          0.27
+        ],
+        "chest": [
+          0.5,
+          0.4
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.4,
+          0.31
+        ],
+        "right_shoulder": [
+          0.6,
+          0.31
+        ],
+        "left_elbow": [
+          0.27,
+          0.36
+        ],
+        "right_elbow": [
+          0.73,
+          0.36
+        ],
+        "left_hand": [
+          0.22,
+          0.3
+        ],
+        "right_hand": [
+          0.78,
+          0.3
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    }
+  ]
+}

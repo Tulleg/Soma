@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "warmup_streckung_zehenspitzen",
+  "category": "warmup",
+  "loop_duration_ms": 4800,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Aufrechter Stand",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.14
+        ],
+        "neck": [
+          0.5,
+          0.22
+        ],
+        "chest": [
+          0.5,
+          0.34
+        ],
+        "pelvis": [
+          0.5,
+          0.5
+        ],
+        "left_shoulder": [
+          0.41,
+          0.25
+        ],
+        "right_shoulder": [
+          0.59,
+          0.25
+        ],
+        "left_elbow": [
+          0.37,
+          0.39
+        ],
+        "right_elbow": [
+          0.63,
+          0.39
+        ],
+        "left_hand": [
+          0.36,
+          0.52
+        ],
+        "right_hand": [
+          0.64,
+          0.52
+        ],
+        "left_knee": [
+          0.45,
+          0.68
+        ],
+        "right_knee": [
+          0.55,
+          0.68
+        ],
+        "left_foot": [
+          0.44,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    },
+    {
+      "label": "Längung nach oben",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.1
+        ],
+        "neck": [
+          0.5,
+          0.18
+        ],
+        "chest": [
+          0.5,
+          0.3
+        ],
+        "pelvis": [
+          0.5,
+          0.46
+        ],
+        "left_shoulder": [
+          0.41,
+          0.21
+        ],
+        "right_shoulder": [
+          0.59,
+          0.21
+        ],
+        "left_elbow": [
+          0.39,
+          0.15
+        ],
+        "right_elbow": [
+          0.61,
+          0.15
+        ],
+        "left_hand": [
+          0.44,
+          0.06
+        ],
+        "right_hand": [
+          0.56,
+          0.06
+        ],
+        "left_knee": [
+          0.45,
+          0.65
+        ],
+        "right_knee": [
+          0.55,
+          0.65
+        ],
+        "left_foot": [
+          0.44,
+          0.84
+        ],
+        "right_foot": [
+          0.56,
+          0.84
+        ]
+      }
+    },
+    {
+      "label": "Geerdet sinken",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.14
+        ],
+        "neck": [
+          0.5,
+          0.22
+        ],
+        "chest": [
+          0.5,
+          0.34
+        ],
+        "pelvis": [
+          0.5,
+          0.5
+        ],
+        "left_shoulder": [
+          0.41,
+          0.25
+        ],
+        "right_shoulder": [
+          0.59,
+          0.25
+        ],
+        "left_elbow": [
+          0.37,
+          0.39
+        ],
+        "right_elbow": [
+          0.63,
+          0.39
+        ],
+        "left_hand": [
+          0.36,
+          0.52
+        ],
+        "right_hand": [
+          0.64,
+          0.52
+        ],
+        "left_knee": [
+          0.45,
+          0.68
+        ],
+        "right_knee": [
+          0.55,
+          0.68
+        ],
+        "left_foot": [
+          0.44,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    }
+  ]
+}

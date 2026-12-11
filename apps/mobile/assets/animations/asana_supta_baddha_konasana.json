@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_supta_baddha_konasana",
+  "category": "asana",
+  "loop_duration_ms": 5600,
+  "focus_overlay": "pelvic_floor_relax",
+  "keyframes": [
+    {
+      "label": "Rückenlage (Draufsicht)",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.3,
+      "joints": {
+        "head": [
+          0.5,
+          0.17
+        ],
+        "neck": [
+          0.5,
+          0.25
+        ],
+        "chest": [
+          0.5,
+          0.38
+        ],
+        "pelvis": [
+          0.5,
+          0.54
+        ],
+        "left_shoulder": [
+          0.39,
+          0.29
+        ],
+        "right_shoulder": [
+          0.61,
+          0.29
+        ],
+        "left_elbow": [
+          0.3,
+          0.42
+        ],
+        "right_elbow": [
+          0.7,
+          0.42
+        ],
+        "left_hand": [
+          0.28,
+          0.56
+        ],
+        "right_hand": [
+          0.72,
+          0.56
+        ],
+        "left_knee": [
+          0.39,
+          0.67
+        ],
+        "right_knee": [
+          0.61,
+          0.67
+        ],
+        "left_foot": [
+          0.48,
+          0.82
+        ],
+        "right_foot": [
+          0.52,
+          0.82
+        ]
+      }
+    },
+    {
+      "label": "Knie sinken öffnen",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.95,
+      "joints": {
+        "head": [
+          0.5,
+          0.17
+        ],
+        "neck": [
+          0.5,
+          0.25
+        ],
+        "chest": [
+          0.5,
+          0.38
+        ],
+        "pelvis": [
+          0.5,
+          0.54
+        ],
+        "left_shoulder": [
+          0.39,
+          0.29
+        ],
+        "right_shoulder": [
+          0.61,
+          0.29
+        ],
+        "left_elbow": [
+          0.3,
+          0.42
+        ],
+        "right_elbow": [
+          0.7,
+          0.42
+        ],
+        "left_hand": [
+          0.25,
+          0.57
+        ],
+        "right_hand": [
+          0.75,
+          0.57
+        ],
+        "left_knee": [
+          0.3,
+          0.69
+        ],
+        "right_knee": [
+          0.7,
+          0.69
+        ],
+        "left_foot": [
+          0.48,
+          0.82
+        ],
+        "right_foot": [
+          0.52,
+          0.82
+        ]
+      }
+    },
+    {
+      "label": "Ruhig halten",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.75,
+      "joints": {
+        "head": [
+          0.5,
+          0.17
+        ],
+        "neck": [
+          0.5,
+          0.25
+        ],
+        "chest": [
+          0.5,
+          0.38
+        ],
+        "pelvis": [
+          0.5,
+          0.54
+        ],
+        "left_shoulder": [
+          0.39,
+          0.29
+        ],
+        "right_shoulder": [
+          0.61,
+          0.29
+        ],
+        "left_elbow": [
+          0.3,
+          0.42
+        ],
+        "right_elbow": [
+          0.7,
+          0.42
+        ],
+        "left_hand": [
+          0.25,
+          0.57
+        ],
+        "right_hand": [
+          0.75,
+          0.57
+        ],
+        "left_knee": [
+          0.3,
+          0.69
+        ],
+        "right_knee": [
+          0.7,
+          0.69
+        ],
+        "left_foot": [
+          0.48,
+          0.82
+        ],
+        "right_foot": [
+          0.52,
+          0.82
+        ]
+      }
+    }
+  ]
+}

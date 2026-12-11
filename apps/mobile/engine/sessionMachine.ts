@@ -29,6 +29,7 @@ export interface SessionBlock {
   breathRatio: string | null;
   anatomicalCues: string[];
   audioAssetKey?: string | null;
+  animationAssetKey?: string | null;
 }
 
 export type FreeTimerAudioMode = "chime_vibration" | "subtle_voice";

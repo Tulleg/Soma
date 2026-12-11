@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "warmup_schulterkreisen_sitzend",
+  "category": "warmup",
+  "loop_duration_ms": 4600,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Neutral",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.18
+        ],
+        "neck": [
+          0.5,
+          0.27
+        ],
+        "chest": [
+          0.5,
+          0.4
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.4,
+          0.31
+        ],
+        "right_shoulder": [
+          0.6,
+          0.31
+        ],
+        "left_elbow": [
+          0.35,
+          0.46
+        ],
+        "right_elbow": [
+          0.65,
+          0.46
+        ],
+        "left_hand": [
+          0.38,
+          0.56
+        ],
+        "right_hand": [
+          0.62,
+          0.56
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    },
+    {
+      "label": "Schultern anheben",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.18
+        ],
+        "neck": [
+          0.5,
+          0.27
+        ],
+        "chest": [
+          0.5,
+          0.4
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.41,
+          0.265
+        ],
+        "right_shoulder": [
+          0.59,
+          0.265
+        ],
+        "left_elbow": [
+          0.35,
+          0.43
+        ],
+        "right_elbow": [
+          0.65,
+          0.43
+        ],
+        "left_hand": [
+          0.38,
+          0.56
+        ],
+        "right_hand": [
+          0.62,
+          0.56
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    },
+    {
+      "label": "Bewusst sinken lassen",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.18
+        ],
+        "neck": [
+          0.5,
+          0.27
+        ],
+        "chest": [
+          0.5,
+          0.4
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.39,
+          0.33
+        ],
+        "right_shoulder": [
+          0.61,
+          0.33
+        ],
+        "left_elbow": [
+          0.35,
+          0.46
+        ],
+        "right_elbow": [
+          0.65,
+          0.46
+        ],
+        "left_hand": [
+          0.38,
+          0.56
+        ],
+        "right_hand": [
+          0.62,
+          0.56
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    }
+  ]
+}

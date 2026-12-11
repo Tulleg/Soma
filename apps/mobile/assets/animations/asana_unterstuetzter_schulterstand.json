@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_unterstuetzter_schulterstand",
+  "category": "asana",
+  "loop_duration_ms": 5600,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Rückenlage",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.36,
+          0.76
+        ],
+        "pelvis": [
+          0.51,
+          0.77
+        ],
+        "left_shoulder": [
+          0.28,
+          0.76
+        ],
+        "right_shoulder": [
+          0.3,
+          0.79
+        ],
+        "left_elbow": [
+          0.4,
+          0.8
+        ],
+        "right_elbow": [
+          0.42,
+          0.82
+        ],
+        "left_hand": [
+          0.52,
+          0.8
+        ],
+        "right_hand": [
+          0.54,
+          0.82
+        ],
+        "left_knee": [
+          0.67,
+          0.57
+        ],
+        "right_knee": [
+          0.7,
+          0.59
+        ],
+        "left_foot": [
+          0.75,
+          0.8
+        ],
+        "right_foot": [
+          0.78,
+          0.8
+        ]
+      }
+    },
+    {
+      "label": "Beine senkrecht anheben",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.25,
+          0.78
+        ],
+        "neck": [
+          0.33,
+          0.77
+        ],
+        "chest": [
+          0.42,
+          0.67
+        ],
+        "pelvis": [
+          0.48,
+          0.53
+        ],
+        "left_shoulder": [
+          0.35,
+          0.76
+        ],
+        "right_shoulder": [
+          0.37,
+          0.78
+        ],
+        "left_elbow": [
+          0.44,
+          0.77
+        ],
+        "right_elbow": [
+          0.46,
+          0.79
+        ],
+        "left_hand": [
+          0.47,
+          0.58
+        ],
+        "right_hand": [
+          0.49,
+          0.59
+        ],
+        "left_knee": [
+          0.5,
+          0.35
+        ],
+        "right_knee": [
+          0.53,
+          0.36
+        ],
+        "left_foot": [
+          0.52,
+          0.16
+        ],
+        "right_foot": [
+          0.55,
+          0.17
+        ]
+      }
+    },
+    {
+      "label": "Kontrolliert abrollen",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.36,
+          0.76
+        ],
+        "pelvis": [
+          0.51,
+          0.77
+        ],
+        "left_shoulder": [
+          0.28,
+          0.76
+        ],
+        "right_shoulder": [
+          0.3,
+          0.79
+        ],
+        "left_elbow": [
+          0.4,
+          0.8
+        ],
+        "right_elbow": [
+          0.42,
+          0.82
+        ],
+        "left_hand": [
+          0.52,
+          0.8
+        ],
+        "right_hand": [
+          0.54,
+          0.82
+        ],
+        "left_knee": [
+          0.67,
+          0.57
+        ],
+        "right_knee": [
+          0.7,
+          0.59
+        ],
+        "left_foot": [
+          0.75,
+          0.8
+        ],
+        "right_foot": [
+          0.78,
+          0.8
+        ]
+      }
+    }
+  ]
+}

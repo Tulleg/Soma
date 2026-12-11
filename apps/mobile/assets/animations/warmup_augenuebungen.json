@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "warmup_augenuebungen",
+  "category": "warmup",
+  "loop_duration_ms": 5200,
+  "focus_overlay": "breathing_diaphragm",
+  "keyframes": [
+    {
+      "label": "Ruhiger Sitz",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.3,
+      "joints": {
+        "head": [
+          0.5,
+          0.18
+        ],
+        "neck": [
+          0.5,
+          0.27
+        ],
+        "chest": [
+          0.5,
+          0.4
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.4,
+          0.31
+        ],
+        "right_shoulder": [
+          0.6,
+          0.31
+        ],
+        "left_elbow": [
+          0.35,
+          0.46
+        ],
+        "right_elbow": [
+          0.65,
+          0.46
+        ],
+        "left_hand": [
+          0.38,
+          0.56
+        ],
+        "right_hand": [
+          0.62,
+          0.56
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    },
+    {
+      "label": "Fokus & Lockerung",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.75,
+      "joints": {
+        "head": [
+          0.5,
+          0.18
+        ],
+        "neck": [
+          0.5,
+          0.27
+        ],
+        "chest": [
+          0.5,
+          0.4
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.4,
+          0.31
+        ],
+        "right_shoulder": [
+          0.6,
+          0.31
+        ],
+        "left_elbow": [
+          0.38,
+          0.34
+        ],
+        "right_elbow": [
+          0.62,
+          0.34
+        ],
+        "left_hand": [
+          0.46,
+          0.19
+        ],
+        "right_hand": [
+          0.54,
+          0.19
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    },
+    {
+      "label": "Hände sanft senken",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.35,
+      "joints": {
+        "head": [
+          0.5,
+          0.18
+        ],
+        "neck": [
+          0.5,
+          0.27
+        ],
+        "chest": [
+          0.5,
+          0.4
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.4,
+          0.31
+        ],
+        "right_shoulder": [
+          0.6,
+          0.31
+        ],
+        "left_elbow": [
+          0.35,
+          0.46
+        ],
+        "right_elbow": [
+          0.65,
+          0.46
+        ],
+        "left_hand": [
+          0.38,
+          0.56
+        ],
+        "right_hand": [
+          0.62,
+          0.56
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    }
+  ]
+}

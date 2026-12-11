@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_adho_mukha_svanasana",
+  "category": "asana",
+  "loop_duration_ms": 5000,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Vierfüßlerstand",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.22,
+          0.44
+        ],
+        "neck": [
+          0.3,
+          0.47
+        ],
+        "chest": [
+          0.42,
+          0.49
+        ],
+        "pelvis": [
+          0.6,
+          0.49
+        ],
+        "left_shoulder": [
+          0.34,
+          0.49
+        ],
+        "right_shoulder": [
+          0.36,
+          0.51
+        ],
+        "left_elbow": [
+          0.34,
+          0.65
+        ],
+        "right_elbow": [
+          0.36,
+          0.66
+        ],
+        "left_hand": [
+          0.34,
+          0.8
+        ],
+        "right_hand": [
+          0.36,
+          0.81
+        ],
+        "left_knee": [
+          0.62,
+          0.79
+        ],
+        "right_knee": [
+          0.65,
+          0.8
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.8,
+          0.81
+        ]
+      }
+    },
+    {
+      "label": "Becken nach oben schieben",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.32,
+          0.56
+        ],
+        "neck": [
+          0.36,
+          0.51
+        ],
+        "chest": [
+          0.43,
+          0.43
+        ],
+        "pelvis": [
+          0.53,
+          0.3
+        ],
+        "left_shoulder": [
+          0.38,
+          0.5
+        ],
+        "right_shoulder": [
+          0.4,
+          0.52
+        ],
+        "left_elbow": [
+          0.29,
+          0.65
+        ],
+        "right_elbow": [
+          0.31,
+          0.66
+        ],
+        "left_hand": [
+          0.2,
+          0.8
+        ],
+        "right_hand": [
+          0.22,
+          0.81
+        ],
+        "left_knee": [
+          0.66,
+          0.55
+        ],
+        "right_knee": [
+          0.69,
+          0.56
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.81,
+          0.81
+        ]
+      }
+    },
+    {
+      "label": "Rücken strecken",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.32,
+          0.56
+        ],
+        "neck": [
+          0.36,
+          0.51
+        ],
+        "chest": [
+          0.43,
+          0.43
+        ],
+        "pelvis": [
+          0.54,
+          0.28
+        ],
+        "left_shoulder": [
+          0.38,
+          0.5
+        ],
+        "right_shoulder": [
+          0.4,
+          0.52
+        ],
+        "left_elbow": [
+          0.29,
+          0.65
+        ],
+        "right_elbow": [
+          0.31,
+          0.66
+        ],
+        "left_hand": [
+          0.2,
+          0.8
+        ],
+        "right_hand": [
+          0.22,
+          0.81
+        ],
+        "left_knee": [
+          0.66,
+          0.55
+        ],
+        "right_knee": [
+          0.69,
+          0.56
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.81,
+          0.81
+        ]
+      }
+    }
+  ]
+}

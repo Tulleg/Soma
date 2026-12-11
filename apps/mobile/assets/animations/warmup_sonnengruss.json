@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "warmup_sonnengruss",
+  "category": "warmup",
+  "loop_duration_ms": 5800,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Berghaltung",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.14
+        ],
+        "neck": [
+          0.5,
+          0.22
+        ],
+        "chest": [
+          0.5,
+          0.34
+        ],
+        "pelvis": [
+          0.5,
+          0.5
+        ],
+        "left_shoulder": [
+          0.41,
+          0.25
+        ],
+        "right_shoulder": [
+          0.59,
+          0.25
+        ],
+        "left_elbow": [
+          0.37,
+          0.39
+        ],
+        "right_elbow": [
+          0.63,
+          0.39
+        ],
+        "left_hand": [
+          0.36,
+          0.52
+        ],
+        "right_hand": [
+          0.64,
+          0.52
+        ],
+        "left_knee": [
+          0.45,
+          0.68
+        ],
+        "right_knee": [
+          0.55,
+          0.68
+        ],
+        "left_foot": [
+          0.44,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    },
+    {
+      "label": "Streckung nach oben",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.14
+        ],
+        "neck": [
+          0.5,
+          0.22
+        ],
+        "chest": [
+          0.5,
+          0.34
+        ],
+        "pelvis": [
+          0.5,
+          0.5
+        ],
+        "left_shoulder": [
+          0.41,
+          0.25
+        ],
+        "right_shoulder": [
+          0.59,
+          0.25
+        ],
+        "left_elbow": [
+          0.39,
+          0.17
+        ],
+        "right_elbow": [
+          0.61,
+          0.17
+        ],
+        "left_hand": [
+          0.44,
+          0.08
+        ],
+        "right_hand": [
+          0.56,
+          0.08
+        ],
+        "left_knee": [
+          0.45,
+          0.68
+        ],
+        "right_knee": [
+          0.55,
+          0.68
+        ],
+        "left_foot": [
+          0.44,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    },
+    {
+      "label": "Vorwärtsbeuge",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.42,
+          0.62
+        ],
+        "neck": [
+          0.44,
+          0.56
+        ],
+        "chest": [
+          0.47,
+          0.48
+        ],
+        "pelvis": [
+          0.54,
+          0.44
+        ],
+        "left_shoulder": [
+          0.44,
+          0.55
+        ],
+        "right_shoulder": [
+          0.46,
+          0.57
+        ],
+        "left_elbow": [
+          0.42,
+          0.68
+        ],
+        "right_elbow": [
+          0.44,
+          0.69
+        ],
+        "left_hand": [
+          0.43,
+          0.8
+        ],
+        "right_hand": [
+          0.45,
+          0.81
+        ],
+        "left_knee": [
+          0.52,
+          0.66
+        ],
+        "right_knee": [
+          0.55,
+          0.67
+        ],
+        "left_foot": [
+          0.53,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    },
+    {
+      "label": "Aufrichtung",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.14
+        ],
+        "neck": [
+          0.5,
+          0.22
+        ],
+        "chest": [
+          0.5,
+          0.34
+        ],
+        "pelvis": [
+          0.5,
+          0.5
+        ],
+        "left_shoulder": [
+          0.41,
+          0.25
+        ],
+        "right_shoulder": [
+          0.59,
+          0.25
+        ],
+        "left_elbow": [
+          0.37,
+          0.39
+        ],
+        "right_elbow": [
+          0.63,
+          0.39
+        ],
+        "left_hand": [
+          0.36,
+          0.52
+        ],
+        "right_hand": [
+          0.64,
+          0.52
+        ],
+        "left_knee": [
+          0.45,
+          0.68
+        ],
+        "right_knee": [
+          0.55,
+          0.68
+        ],
+        "left_foot": [
+          0.44,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    }
+  ]
+}

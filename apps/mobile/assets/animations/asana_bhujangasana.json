@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_bhujangasana",
+  "category": "asana",
+  "loop_duration_ms": 5000,
+  "focus_overlay": "breathing_diaphragm",
+  "keyframes": [
+    {
+      "label": "Bauchlage",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.2,
+          0.74
+        ],
+        "neck": [
+          0.27,
+          0.77
+        ],
+        "chest": [
+          0.37,
+          0.78
+        ],
+        "pelvis": [
+          0.53,
+          0.79
+        ],
+        "left_shoulder": [
+          0.3,
+          0.77
+        ],
+        "right_shoulder": [
+          0.32,
+          0.79
+        ],
+        "left_elbow": [
+          0.36,
+          0.73
+        ],
+        "right_elbow": [
+          0.38,
+          0.75
+        ],
+        "left_hand": [
+          0.28,
+          0.8
+        ],
+        "right_hand": [
+          0.3,
+          0.81
+        ],
+        "left_knee": [
+          0.7,
+          0.8
+        ],
+        "right_knee": [
+          0.72,
+          0.81
+        ],
+        "left_foot": [
+          0.86,
+          0.81
+        ],
+        "right_foot": [
+          0.88,
+          0.82
+        ]
+      }
+    },
+    {
+      "label": "Brustkorb anheben",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.7,
+      "joints": {
+        "head": [
+          0.23,
+          0.44
+        ],
+        "neck": [
+          0.28,
+          0.52
+        ],
+        "chest": [
+          0.36,
+          0.61
+        ],
+        "pelvis": [
+          0.53,
+          0.78
+        ],
+        "left_shoulder": [
+          0.31,
+          0.56
+        ],
+        "right_shoulder": [
+          0.34,
+          0.58
+        ],
+        "left_elbow": [
+          0.35,
+          0.7
+        ],
+        "right_elbow": [
+          0.38,
+          0.72
+        ],
+        "left_hand": [
+          0.32,
+          0.8
+        ],
+        "right_hand": [
+          0.35,
+          0.81
+        ],
+        "left_knee": [
+          0.7,
+          0.8
+        ],
+        "right_knee": [
+          0.72,
+          0.81
+        ],
+        "left_foot": [
+          0.86,
+          0.81
+        ],
+        "right_foot": [
+          0.88,
+          0.82
+        ]
+      }
+    },
+    {
+      "label": "Sanft absenken",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.2,
+          0.74
+        ],
+        "neck": [
+          0.27,
+          0.77
+        ],
+        "chest": [
+          0.37,
+          0.78
+        ],
+        "pelvis": [
+          0.53,
+          0.79
+        ],
+        "left_shoulder": [
+          0.3,
+          0.77
+        ],
+        "right_shoulder": [
+          0.32,
+          0.79
+        ],
+        "left_elbow": [
+          0.36,
+          0.73
+        ],
+        "right_elbow": [
+          0.38,
+          0.75
+        ],
+        "left_hand": [
+          0.28,
+          0.8
+        ],
+        "right_hand": [
+          0.3,
+          0.81
+        ],
+        "left_knee": [
+          0.7,
+          0.8
+        ],
+        "right_knee": [
+          0.72,
+          0.81
+        ],
+        "left_foot": [
+          0.86,
+          0.81
+        ],
+        "right_foot": [
+          0.88,
+          0.82
+        ]
+      }
+    }
+  ]
+}

@@ -38,6 +38,17 @@ Alle Skripte laufen im virtuellen Python-Environment unter `pipeline/.venv`:
    pipeline/.venv/bin/pytest -v
    ```
 
+5. **Minimalistische Vektor-Bewegungs-Loops generieren (Phase 0 / P4.4):**
+   Erzeugt pro `exercise_id` aus `pipeline/yoga_knowledge_base.json` eine kompakte Keyframe-JSON unter `apps/mobile/assets/animations/<exercise_id>.json` sowie das statische Manifest `apps/mobile/assets/animations/animationManifest.ts` (idempotent; `--force` überschreibt bestehende Dateien):
+   ```bash
+   # Deterministisch & sofort offline für alle 100 Übungen:
+   pipeline/.venv/bin/python pipeline/generate_exercise_animations.py --provider heuristic
+
+   # Optional: anatomische Keyframes per lokaler KI-CLI neu generieren:
+   pipeline/.venv/bin/python pipeline/generate_exercise_animations.py \
+     --provider cli --cli-cmd "claude -p" --force
+   ```
+
 ## Phase 1: Mobile App (`apps/mobile`, Expo + NativeWind + SQLite/Drizzle)
 
 1. **Abhängigkeiten installieren:**

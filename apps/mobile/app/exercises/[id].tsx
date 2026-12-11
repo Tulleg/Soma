@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { ExerciseAnimation } from "@/components/ExerciseAnimation";
 import { useColorScheme } from "@/components/useColorScheme";
 import { getThemePalette } from "@/constants/theme";
 import {
@@ -200,6 +201,16 @@ export default function ExerciseDetailScreen({
               {exercise.name_sanskrit}
             </Text>
           ) : null}
+        </View>
+
+        {/* Minimalistische Vektor-Bewegungs-Vorschau (DESIGN_SYSTEM.md 3C) */}
+        <View className="mb-5">
+          <ExerciseAnimation
+            testID="exercise-detail-animation"
+            animationKey={exercise.exercise_id}
+            width={260}
+            height={180}
+          />
         </View>
 
         {/* Metadaten: Schwierigkeitsgrad, Zielregionen, Ziele & Atemrhythmus */}

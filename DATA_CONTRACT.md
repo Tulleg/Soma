@@ -16,6 +16,7 @@ Diese Datei ist die Single Source of Truth für alle JSON-Exporte aus Phase 0 (`
   - `"general_wellbeing"` (Allgemeines Wohlbefinden)
 - **`difficulty`**: Integer `1` (Einsteiger) bis `5` (Fortgeschritten)
 - **`breath_ratio`**: String im Format `"<ein>-<halten>-<aus>"` oder `"<ein>-<halten>-<aus>-<leer>"` (z. B. `"4-8-8"`, `"4-16-8"`, `"4-0-8"`) oder `null`.
+- **`animation_asset_key`** *(optional, analog zu `audio_asset_key`)*: `snake_case`-Schlüssel für die offline generierte Vektor-Bewegungs-Loop-JSON unter `apps/mobile/assets/animations/<key>.json` (Fallback: `exercise_id`).
 
 ---
 
@@ -38,7 +39,8 @@ Diese Datei ist die Single Source of Truth für alle JSON-Exporte aus Phase 0 (`
         "Aufrecht sitzen, Schultern entspannt nach hinten unten sinken lassen.",
         "Rechtes Nasenloch sanft mit dem Daumen schließen, langsam links einatmen."
       ],
-      "audio_asset_key": "pranayama_nadi_shodhana"
+      "audio_asset_key": "pranayama_nadi_shodhana",
+      "animation_asset_key": "pranayama_nadi_shodhana"
     }
   ],
   "progressions": [

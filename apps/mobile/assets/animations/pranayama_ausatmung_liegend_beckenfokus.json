@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "pranayama_ausatmung_liegend_beckenfokus",
+  "category": "pranayama",
+  "loop_duration_ms": 6000,
+  "focus_overlay": "breathing_diaphragm",
+  "keyframes": [
+    {
+      "label": "Rückenlage",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.3,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.36,
+          0.76
+        ],
+        "pelvis": [
+          0.51,
+          0.77
+        ],
+        "left_shoulder": [
+          0.28,
+          0.76
+        ],
+        "right_shoulder": [
+          0.3,
+          0.79
+        ],
+        "left_elbow": [
+          0.4,
+          0.8
+        ],
+        "right_elbow": [
+          0.42,
+          0.82
+        ],
+        "left_hand": [
+          0.52,
+          0.8
+        ],
+        "right_hand": [
+          0.54,
+          0.82
+        ],
+        "left_knee": [
+          0.67,
+          0.57
+        ],
+        "right_knee": [
+          0.7,
+          0.59
+        ],
+        "left_foot": [
+          0.75,
+          0.8
+        ],
+        "right_foot": [
+          0.78,
+          0.8
+        ]
+      }
+    },
+    {
+      "label": "Ruhig einatmen",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.9,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.36,
+          0.73
+        ],
+        "pelvis": [
+          0.51,
+          0.76
+        ],
+        "left_shoulder": [
+          0.28,
+          0.76
+        ],
+        "right_shoulder": [
+          0.3,
+          0.79
+        ],
+        "left_elbow": [
+          0.4,
+          0.8
+        ],
+        "right_elbow": [
+          0.42,
+          0.82
+        ],
+        "left_hand": [
+          0.52,
+          0.8
+        ],
+        "right_hand": [
+          0.54,
+          0.82
+        ],
+        "left_knee": [
+          0.67,
+          0.57
+        ],
+        "right_knee": [
+          0.7,
+          0.59
+        ],
+        "left_foot": [
+          0.75,
+          0.8
+        ],
+        "right_foot": [
+          0.78,
+          0.8
+        ]
+      }
+    },
+    {
+      "label": "Langes Ausatmen",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.75,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.36,
+          0.775
+        ],
+        "pelvis": [
+          0.51,
+          0.78
+        ],
+        "left_shoulder": [
+          0.28,
+          0.76
+        ],
+        "right_shoulder": [
+          0.3,
+          0.79
+        ],
+        "left_elbow": [
+          0.4,
+          0.8
+        ],
+        "right_elbow": [
+          0.42,
+          0.82
+        ],
+        "left_hand": [
+          0.52,
+          0.8
+        ],
+        "right_hand": [
+          0.54,
+          0.82
+        ],
+        "left_knee": [
+          0.67,
+          0.57
+        ],
+        "right_knee": [
+          0.7,
+          0.59
+        ],
+        "left_foot": [
+          0.75,
+          0.8
+        ],
+        "right_foot": [
+          0.78,
+          0.8
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "relaxation_konstruktive_ruheposition",
+  "category": "relaxation",
+  "loop_duration_ms": 6000,
+  "focus_overlay": "pelvic_floor_relax",
+  "keyframes": [
+    {
+      "label": "90/90-Lagerung",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.45,
+      "joints": {
+        "head": [
+          0.16,
+          0.75
+        ],
+        "neck": [
+          0.23,
+          0.78
+        ],
+        "chest": [
+          0.35,
+          0.77
+        ],
+        "pelvis": [
+          0.5,
+          0.78
+        ],
+        "left_shoulder": [
+          0.27,
+          0.77
+        ],
+        "right_shoulder": [
+          0.29,
+          0.79
+        ],
+        "left_elbow": [
+          0.38,
+          0.8
+        ],
+        "right_elbow": [
+          0.4,
+          0.82
+        ],
+        "left_hand": [
+          0.49,
+          0.81
+        ],
+        "right_hand": [
+          0.51,
+          0.83
+        ],
+        "left_knee": [
+          0.56,
+          0.55
+        ],
+        "right_knee": [
+          0.59,
+          0.57
+        ],
+        "left_foot": [
+          0.79,
+          0.56
+        ],
+        "right_foot": [
+          0.82,
+          0.58
+        ]
+      }
+    },
+    {
+      "label": "Tief einatmen",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.85,
+      "joints": {
+        "head": [
+          0.16,
+          0.75
+        ],
+        "neck": [
+          0.23,
+          0.78
+        ],
+        "chest": [
+          0.35,
+          0.745
+        ],
+        "pelvis": [
+          0.5,
+          0.78
+        ],
+        "left_shoulder": [
+          0.27,
+          0.77
+        ],
+        "right_shoulder": [
+          0.29,
+          0.79
+        ],
+        "left_elbow": [
+          0.38,
+          0.8
+        ],
+        "right_elbow": [
+          0.4,
+          0.82
+        ],
+        "left_hand": [
+          0.49,
+          0.81
+        ],
+        "right_hand": [
+          0.51,
+          0.83
+        ],
+        "left_knee": [
+          0.56,
+          0.55
+        ],
+        "right_knee": [
+          0.59,
+          0.57
+        ],
+        "left_foot": [
+          0.79,
+          0.56
+        ],
+        "right_foot": [
+          0.82,
+          0.58
+        ]
+      }
+    },
+    {
+      "label": "Becken lösen",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.9,
+      "joints": {
+        "head": [
+          0.16,
+          0.75
+        ],
+        "neck": [
+          0.23,
+          0.78
+        ],
+        "chest": [
+          0.35,
+          0.77
+        ],
+        "pelvis": [
+          0.5,
+          0.78
+        ],
+        "left_shoulder": [
+          0.27,
+          0.77
+        ],
+        "right_shoulder": [
+          0.29,
+          0.79
+        ],
+        "left_elbow": [
+          0.38,
+          0.8
+        ],
+        "right_elbow": [
+          0.4,
+          0.82
+        ],
+        "left_hand": [
+          0.49,
+          0.81
+        ],
+        "right_hand": [
+          0.51,
+          0.83
+        ],
+        "left_knee": [
+          0.56,
+          0.55
+        ],
+        "right_knee": [
+          0.59,
+          0.57
+        ],
+        "left_foot": [
+          0.79,
+          0.56
+        ],
+        "right_foot": [
+          0.82,
+          0.58
+        ]
+      }
+    }
+  ]
+}

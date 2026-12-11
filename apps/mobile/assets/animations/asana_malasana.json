@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_malasana",
+  "category": "asana",
+  "loop_duration_ms": 5200,
+  "focus_overlay": "pelvic_floor_relax",
+  "keyframes": [
+    {
+      "label": "Stand vorbereiten",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.2,
+      "joints": {
+        "head": [
+          0.5,
+          0.14
+        ],
+        "neck": [
+          0.5,
+          0.22
+        ],
+        "chest": [
+          0.5,
+          0.34
+        ],
+        "pelvis": [
+          0.5,
+          0.5
+        ],
+        "left_shoulder": [
+          0.41,
+          0.25
+        ],
+        "right_shoulder": [
+          0.59,
+          0.25
+        ],
+        "left_elbow": [
+          0.37,
+          0.39
+        ],
+        "right_elbow": [
+          0.63,
+          0.39
+        ],
+        "left_hand": [
+          0.36,
+          0.52
+        ],
+        "right_hand": [
+          0.64,
+          0.52
+        ],
+        "left_knee": [
+          0.45,
+          0.68
+        ],
+        "right_knee": [
+          0.55,
+          0.68
+        ],
+        "left_foot": [
+          0.44,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    },
+    {
+      "label": "Tiefe Hocke",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.7,
+      "joints": {
+        "head": [
+          0.5,
+          0.34
+        ],
+        "neck": [
+          0.5,
+          0.42
+        ],
+        "chest": [
+          0.5,
+          0.53
+        ],
+        "pelvis": [
+          0.5,
+          0.69
+        ],
+        "left_shoulder": [
+          0.41,
+          0.45
+        ],
+        "right_shoulder": [
+          0.59,
+          0.45
+        ],
+        "left_elbow": [
+          0.38,
+          0.59
+        ],
+        "right_elbow": [
+          0.62,
+          0.59
+        ],
+        "left_hand": [
+          0.48,
+          0.54
+        ],
+        "right_hand": [
+          0.52,
+          0.54
+        ],
+        "left_knee": [
+          0.32,
+          0.62
+        ],
+        "right_knee": [
+          0.68,
+          0.62
+        ],
+        "left_foot": [
+          0.36,
+          0.85
+        ],
+        "right_foot": [
+          0.64,
+          0.85
+        ]
+      }
+    },
+    {
+      "label": "Beckenraum weiten",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.95,
+      "joints": {
+        "head": [
+          0.5,
+          0.365
+        ],
+        "neck": [
+          0.5,
+          0.445
+        ],
+        "chest": [
+          0.5,
+          0.555
+        ],
+        "pelvis": [
+          0.5,
+          0.725
+        ],
+        "left_shoulder": [
+          0.41,
+          0.45
+        ],
+        "right_shoulder": [
+          0.59,
+          0.45
+        ],
+        "left_elbow": [
+          0.38,
+          0.59
+        ],
+        "right_elbow": [
+          0.62,
+          0.59
+        ],
+        "left_hand": [
+          0.48,
+          0.54
+        ],
+        "right_hand": [
+          0.52,
+          0.54
+        ],
+        "left_knee": [
+          0.3,
+          0.635
+        ],
+        "right_knee": [
+          0.7,
+          0.635
+        ],
+        "left_foot": [
+          0.36,
+          0.85
+        ],
+        "right_foot": [
+          0.64,
+          0.85
+        ]
+      }
+    }
+  ]
+}

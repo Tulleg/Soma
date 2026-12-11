@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "warmup_armkreisen_gegenlaeufig",
+  "category": "warmup",
+  "loop_duration_ms": 4400,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Stand",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.14
+        ],
+        "neck": [
+          0.5,
+          0.22
+        ],
+        "chest": [
+          0.5,
+          0.34
+        ],
+        "pelvis": [
+          0.5,
+          0.5
+        ],
+        "left_shoulder": [
+          0.41,
+          0.25
+        ],
+        "right_shoulder": [
+          0.59,
+          0.25
+        ],
+        "left_elbow": [
+          0.37,
+          0.39
+        ],
+        "right_elbow": [
+          0.63,
+          0.39
+        ],
+        "left_hand": [
+          0.36,
+          0.52
+        ],
+        "right_hand": [
+          0.64,
+          0.52
+        ],
+        "left_knee": [
+          0.45,
+          0.68
+        ],
+        "right_knee": [
+          0.55,
+          0.68
+        ],
+        "left_foot": [
+          0.44,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    },
+    {
+      "label": "Arme weit öffnen",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.14
+        ],
+        "neck": [
+          0.5,
+          0.22
+        ],
+        "chest": [
+          0.5,
+          0.34
+        ],
+        "pelvis": [
+          0.5,
+          0.5
+        ],
+        "left_shoulder": [
+          0.41,
+          0.25
+        ],
+        "right_shoulder": [
+          0.59,
+          0.25
+        ],
+        "left_elbow": [
+          0.26,
+          0.25
+        ],
+        "right_elbow": [
+          0.74,
+          0.25
+        ],
+        "left_hand": [
+          0.14,
+          0.25
+        ],
+        "right_hand": [
+          0.86,
+          0.25
+        ],
+        "left_knee": [
+          0.45,
+          0.68
+        ],
+        "right_knee": [
+          0.55,
+          0.68
+        ],
+        "left_foot": [
+          0.44,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    },
+    {
+      "label": "Über Kopf kreisen",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.14
+        ],
+        "neck": [
+          0.5,
+          0.22
+        ],
+        "chest": [
+          0.5,
+          0.34
+        ],
+        "pelvis": [
+          0.5,
+          0.5
+        ],
+        "left_shoulder": [
+          0.41,
+          0.25
+        ],
+        "right_shoulder": [
+          0.59,
+          0.25
+        ],
+        "left_elbow": [
+          0.4,
+          0.17
+        ],
+        "right_elbow": [
+          0.6,
+          0.17
+        ],
+        "left_hand": [
+          0.44,
+          0.08
+        ],
+        "right_hand": [
+          0.56,
+          0.08
+        ],
+        "left_knee": [
+          0.45,
+          0.68
+        ],
+        "right_knee": [
+          0.55,
+          0.68
+        ],
+        "left_foot": [
+          0.44,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    }
+  ]
+}

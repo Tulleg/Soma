@@ -85,6 +85,7 @@ export const ExerciseSchema = z.object({
   contraindications: z.array(SnakeCaseIdSchema),
   anatomical_cues: z.array(NonEmptyStringSchema).min(1),
   audio_asset_key: SnakeCaseIdSchema,
+  animation_asset_key: SnakeCaseIdSchema.optional(),
 });
 export type ExerciseInput = z.infer<typeof ExerciseSchema>;
 

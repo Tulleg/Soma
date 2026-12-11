@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_setu_bandhasana",
+  "category": "asana",
+  "loop_duration_ms": 5000,
+  "focus_overlay": "pelvic_floor_contract",
+  "keyframes": [
+    {
+      "label": "Rückenlage",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.25,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.36,
+          0.76
+        ],
+        "pelvis": [
+          0.51,
+          0.77
+        ],
+        "left_shoulder": [
+          0.28,
+          0.76
+        ],
+        "right_shoulder": [
+          0.3,
+          0.79
+        ],
+        "left_elbow": [
+          0.4,
+          0.8
+        ],
+        "right_elbow": [
+          0.42,
+          0.82
+        ],
+        "left_hand": [
+          0.52,
+          0.8
+        ],
+        "right_hand": [
+          0.54,
+          0.82
+        ],
+        "left_knee": [
+          0.67,
+          0.57
+        ],
+        "right_knee": [
+          0.7,
+          0.59
+        ],
+        "left_foot": [
+          0.75,
+          0.8
+        ],
+        "right_foot": [
+          0.78,
+          0.8
+        ]
+      }
+    },
+    {
+      "label": "Becken heben",
+      "focus_overlay": "pelvic_floor_contract",
+      "focus_intensity": 0.9,
+      "joints": {
+        "head": [
+          0.17,
+          0.75
+        ],
+        "neck": [
+          0.24,
+          0.76
+        ],
+        "chest": [
+          0.36,
+          0.66
+        ],
+        "pelvis": [
+          0.52,
+          0.54
+        ],
+        "left_shoulder": [
+          0.28,
+          0.76
+        ],
+        "right_shoulder": [
+          0.3,
+          0.78
+        ],
+        "left_elbow": [
+          0.4,
+          0.79
+        ],
+        "right_elbow": [
+          0.42,
+          0.81
+        ],
+        "left_hand": [
+          0.53,
+          0.8
+        ],
+        "right_hand": [
+          0.55,
+          0.81
+        ],
+        "left_knee": [
+          0.69,
+          0.54
+        ],
+        "right_knee": [
+          0.72,
+          0.56
+        ],
+        "left_foot": [
+          0.75,
+          0.8
+        ],
+        "right_foot": [
+          0.78,
+          0.8
+        ]
+      }
+    },
+    {
+      "label": "Wirbelweise senken",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.5,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.36,
+          0.76
+        ],
+        "pelvis": [
+          0.51,
+          0.77
+        ],
+        "left_shoulder": [
+          0.28,
+          0.76
+        ],
+        "right_shoulder": [
+          0.3,
+          0.79
+        ],
+        "left_elbow": [
+          0.4,
+          0.8
+        ],
+        "right_elbow": [
+          0.42,
+          0.82
+        ],
+        "left_hand": [
+          0.52,
+          0.8
+        ],
+        "right_hand": [
+          0.54,
+          0.82
+        ],
+        "left_knee": [
+          0.67,
+          0.57
+        ],
+        "right_knee": [
+          0.7,
+          0.59
+        ],
+        "left_foot": [
+          0.75,
+          0.8
+        ],
+        "right_foot": [
+          0.78,
+          0.8
+        ]
+      }
+    }
+  ]
+}

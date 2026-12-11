@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_virabhadrasana_1_brustoeffnung",
+  "category": "asana",
+  "loop_duration_ms": 5200,
+  "focus_overlay": "breathing_diaphragm",
+  "keyframes": [
+    {
+      "label": "Ausgangsstand",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.14
+        ],
+        "neck": [
+          0.5,
+          0.22
+        ],
+        "chest": [
+          0.5,
+          0.34
+        ],
+        "pelvis": [
+          0.5,
+          0.5
+        ],
+        "left_shoulder": [
+          0.41,
+          0.25
+        ],
+        "right_shoulder": [
+          0.59,
+          0.25
+        ],
+        "left_elbow": [
+          0.37,
+          0.39
+        ],
+        "right_elbow": [
+          0.63,
+          0.39
+        ],
+        "left_hand": [
+          0.36,
+          0.52
+        ],
+        "right_hand": [
+          0.64,
+          0.52
+        ],
+        "left_knee": [
+          0.45,
+          0.68
+        ],
+        "right_knee": [
+          0.55,
+          0.68
+        ],
+        "left_foot": [
+          0.44,
+          0.86
+        ],
+        "right_foot": [
+          0.56,
+          0.86
+        ]
+      }
+    },
+    {
+      "label": "Ausfallschritt & Brustöffnung",
+      "focus_overlay": "breathing_diaphragm",
+      "focus_intensity": 0.75,
+      "joints": {
+        "head": [
+          0.48,
+          0.21
+        ],
+        "neck": [
+          0.48,
+          0.29
+        ],
+        "chest": [
+          0.49,
+          0.42
+        ],
+        "pelvis": [
+          0.5,
+          0.57
+        ],
+        "left_shoulder": [
+          0.47,
+          0.32
+        ],
+        "right_shoulder": [
+          0.51,
+          0.34
+        ],
+        "left_elbow": [
+          0.43,
+          0.2
+        ],
+        "right_elbow": [
+          0.53,
+          0.21
+        ],
+        "left_hand": [
+          0.4,
+          0.09
+        ],
+        "right_hand": [
+          0.55,
+          0.1
+        ],
+        "left_knee": [
+          0.34,
+          0.66
+        ],
+        "right_knee": [
+          0.64,
+          0.72
+        ],
+        "left_foot": [
+          0.33,
+          0.86
+        ],
+        "right_foot": [
+          0.76,
+          0.86
+        ]
+      }
+    },
+    {
+      "label": "Stabil halten",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.48,
+          0.21
+        ],
+        "neck": [
+          0.48,
+          0.29
+        ],
+        "chest": [
+          0.48,
+          0.4
+        ],
+        "pelvis": [
+          0.5,
+          0.57
+        ],
+        "left_shoulder": [
+          0.47,
+          0.32
+        ],
+        "right_shoulder": [
+          0.51,
+          0.34
+        ],
+        "left_elbow": [
+          0.43,
+          0.2
+        ],
+        "right_elbow": [
+          0.53,
+          0.21
+        ],
+        "left_hand": [
+          0.4,
+          0.09
+        ],
+        "right_hand": [
+          0.55,
+          0.1
+        ],
+        "left_knee": [
+          0.34,
+          0.66
+        ],
+        "right_knee": [
+          0.64,
+          0.72
+        ],
+        "left_foot": [
+          0.33,
+          0.86
+        ],
+        "right_foot": [
+          0.76,
+          0.86
+        ]
+      }
+    }
+  ]
+}

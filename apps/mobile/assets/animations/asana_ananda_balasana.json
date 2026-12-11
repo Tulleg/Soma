@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_ananda_balasana",
+  "category": "asana",
+  "loop_duration_ms": 5400,
+  "focus_overlay": "pelvic_floor_relax",
+  "keyframes": [
+    {
+      "label": "Ausgangsposition",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.25,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.36,
+          0.76
+        ],
+        "pelvis": [
+          0.51,
+          0.77
+        ],
+        "left_shoulder": [
+          0.28,
+          0.76
+        ],
+        "right_shoulder": [
+          0.3,
+          0.79
+        ],
+        "left_elbow": [
+          0.4,
+          0.8
+        ],
+        "right_elbow": [
+          0.42,
+          0.82
+        ],
+        "left_hand": [
+          0.52,
+          0.8
+        ],
+        "right_hand": [
+          0.54,
+          0.82
+        ],
+        "left_knee": [
+          0.67,
+          0.57
+        ],
+        "right_knee": [
+          0.7,
+          0.59
+        ],
+        "left_foot": [
+          0.75,
+          0.8
+        ],
+        "right_foot": [
+          0.78,
+          0.8
+        ]
+      }
+    },
+    {
+      "label": "Füße greifen",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.75,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.37,
+          0.76
+        ],
+        "pelvis": [
+          0.54,
+          0.76
+        ],
+        "left_shoulder": [
+          0.29,
+          0.76
+        ],
+        "right_shoulder": [
+          0.31,
+          0.78
+        ],
+        "left_elbow": [
+          0.43,
+          0.64
+        ],
+        "right_elbow": [
+          0.46,
+          0.66
+        ],
+        "left_hand": [
+          0.55,
+          0.45
+        ],
+        "right_hand": [
+          0.59,
+          0.47
+        ],
+        "left_knee": [
+          0.51,
+          0.58
+        ],
+        "right_knee": [
+          0.56,
+          0.61
+        ],
+        "left_foot": [
+          0.55,
+          0.43
+        ],
+        "right_foot": [
+          0.6,
+          0.45
+        ]
+      }
+    },
+    {
+      "label": "Knie sanft ziehen",
+      "focus_overlay": "pelvic_floor_relax",
+      "focus_intensity": 0.95,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.37,
+          0.76
+        ],
+        "pelvis": [
+          0.54,
+          0.76
+        ],
+        "left_shoulder": [
+          0.29,
+          0.76
+        ],
+        "right_shoulder": [
+          0.31,
+          0.78
+        ],
+        "left_elbow": [
+          0.43,
+          0.64
+        ],
+        "right_elbow": [
+          0.46,
+          0.66
+        ],
+        "left_hand": [
+          0.53,
+          0.48
+        ],
+        "right_hand": [
+          0.57,
+          0.5
+        ],
+        "left_knee": [
+          0.48,
+          0.62
+        ],
+        "right_knee": [
+          0.53,
+          0.65
+        ],
+        "left_foot": [
+          0.53,
+          0.46
+        ],
+        "right_foot": [
+          0.58,
+          0.48
+        ]
+      }
+    }
+  ]
+}

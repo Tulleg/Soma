@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "warmup_hueftkreisen_stuhl",
+  "category": "warmup",
+  "loop_duration_ms": 4600,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Links kreisen",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.45,
+          0.2
+        ],
+        "neck": [
+          0.46,
+          0.29
+        ],
+        "chest": [
+          0.46,
+          0.42
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.4,
+          0.31
+        ],
+        "right_shoulder": [
+          0.6,
+          0.31
+        ],
+        "left_elbow": [
+          0.35,
+          0.46
+        ],
+        "right_elbow": [
+          0.65,
+          0.46
+        ],
+        "left_hand": [
+          0.38,
+          0.56
+        ],
+        "right_hand": [
+          0.62,
+          0.56
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    },
+    {
+      "label": "Vorn kreisen",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.24
+        ],
+        "neck": [
+          0.5,
+          0.32
+        ],
+        "chest": [
+          0.5,
+          0.44
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.4,
+          0.31
+        ],
+        "right_shoulder": [
+          0.6,
+          0.31
+        ],
+        "left_elbow": [
+          0.35,
+          0.46
+        ],
+        "right_elbow": [
+          0.65,
+          0.46
+        ],
+        "left_hand": [
+          0.38,
+          0.56
+        ],
+        "right_hand": [
+          0.62,
+          0.56
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    },
+    {
+      "label": "Rechts kreisen",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.55,
+          0.2
+        ],
+        "neck": [
+          0.54,
+          0.29
+        ],
+        "chest": [
+          0.54,
+          0.42
+        ],
+        "pelvis": [
+          0.5,
+          0.56
+        ],
+        "left_shoulder": [
+          0.4,
+          0.31
+        ],
+        "right_shoulder": [
+          0.6,
+          0.31
+        ],
+        "left_elbow": [
+          0.35,
+          0.46
+        ],
+        "right_elbow": [
+          0.65,
+          0.46
+        ],
+        "left_hand": [
+          0.38,
+          0.56
+        ],
+        "right_hand": [
+          0.62,
+          0.56
+        ],
+        "left_knee": [
+          0.39,
+          0.64
+        ],
+        "right_knee": [
+          0.61,
+          0.64
+        ],
+        "left_foot": [
+          0.39,
+          0.84
+        ],
+        "right_foot": [
+          0.61,
+          0.84
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_kopfstand",
+  "category": "asana",
+  "loop_duration_ms": 5600,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Vorbereitung",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.48,
+          0.8
+        ],
+        "neck": [
+          0.49,
+          0.73
+        ],
+        "chest": [
+          0.51,
+          0.61
+        ],
+        "pelvis": [
+          0.53,
+          0.47
+        ],
+        "left_shoulder": [
+          0.44,
+          0.71
+        ],
+        "right_shoulder": [
+          0.55,
+          0.71
+        ],
+        "left_elbow": [
+          0.38,
+          0.8
+        ],
+        "right_elbow": [
+          0.61,
+          0.8
+        ],
+        "left_hand": [
+          0.45,
+          0.81
+        ],
+        "right_hand": [
+          0.52,
+          0.81
+        ],
+        "left_knee": [
+          0.62,
+          0.55
+        ],
+        "right_knee": [
+          0.65,
+          0.57
+        ],
+        "left_foot": [
+          0.6,
+          0.72
+        ],
+        "right_foot": [
+          0.63,
+          0.73
+        ]
+      }
+    },
+    {
+      "label": "Senkrechte Ausrichtung",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.5,
+          0.81
+        ],
+        "neck": [
+          0.5,
+          0.74
+        ],
+        "chest": [
+          0.5,
+          0.62
+        ],
+        "pelvis": [
+          0.5,
+          0.47
+        ],
+        "left_shoulder": [
+          0.43,
+          0.72
+        ],
+        "right_shoulder": [
+          0.57,
+          0.72
+        ],
+        "left_elbow": [
+          0.38,
+          0.81
+        ],
+        "right_elbow": [
+          0.62,
+          0.81
+        ],
+        "left_hand": [
+          0.47,
+          0.82
+        ],
+        "right_hand": [
+          0.53,
+          0.82
+        ],
+        "left_knee": [
+          0.48,
+          0.3
+        ],
+        "right_knee": [
+          0.52,
+          0.3
+        ],
+        "left_foot": [
+          0.48,
+          0.14
+        ],
+        "right_foot": [
+          0.52,
+          0.14
+        ]
+      }
+    },
+    {
+      "label": "Kontrolliert lösen",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.48,
+          0.8
+        ],
+        "neck": [
+          0.49,
+          0.73
+        ],
+        "chest": [
+          0.51,
+          0.61
+        ],
+        "pelvis": [
+          0.53,
+          0.47
+        ],
+        "left_shoulder": [
+          0.44,
+          0.71
+        ],
+        "right_shoulder": [
+          0.55,
+          0.71
+        ],
+        "left_elbow": [
+          0.38,
+          0.8
+        ],
+        "right_elbow": [
+          0.61,
+          0.8
+        ],
+        "left_hand": [
+          0.45,
+          0.81
+        ],
+        "right_hand": [
+          0.52,
+          0.81
+        ],
+        "left_knee": [
+          0.62,
+          0.55
+        ],
+        "right_knee": [
+          0.65,
+          0.57
+        ],
+        "left_foot": [
+          0.6,
+          0.72
+        ],
+        "right_foot": [
+          0.63,
+          0.73
+        ]
+      }
+    }
+  ]
+}

@@ -89,6 +89,7 @@ describe("Design System & Compliance QA Audit (DESIGN_SYSTEM.md & CLAUDE.md)", (
       ...collectFiles(path.join(MOBILE_ROOT, "engine"), [".ts", ".tsx"]),
       ...collectFiles(path.join(MOBILE_ROOT, "hooks"), [".ts", ".tsx"]),
       ...collectFiles(path.join(MOBILE_ROOT, "services"), [".ts", ".tsx"]),
+      path.join(MOBILE_ROOT, "assets", "animations", "animationManifest.ts"),
       path.join(MOBILE_ROOT, "app.json"),
       path.join(MOBILE_ROOT, "global.css"),
     ];

@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_voruebung_kopfstand_delphin",
+  "category": "asana",
+  "loop_duration_ms": 5000,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Unterarmstütz",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.22,
+          0.44
+        ],
+        "neck": [
+          0.3,
+          0.47
+        ],
+        "chest": [
+          0.42,
+          0.49
+        ],
+        "pelvis": [
+          0.6,
+          0.49
+        ],
+        "left_shoulder": [
+          0.34,
+          0.49
+        ],
+        "right_shoulder": [
+          0.36,
+          0.51
+        ],
+        "left_elbow": [
+          0.32,
+          0.79
+        ],
+        "right_elbow": [
+          0.34,
+          0.8
+        ],
+        "left_hand": [
+          0.22,
+          0.8
+        ],
+        "right_hand": [
+          0.24,
+          0.81
+        ],
+        "left_knee": [
+          0.62,
+          0.79
+        ],
+        "right_knee": [
+          0.65,
+          0.8
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.8,
+          0.81
+        ]
+      }
+    },
+    {
+      "label": "Becken anheben",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.3,
+          0.69
+        ],
+        "neck": [
+          0.35,
+          0.62
+        ],
+        "chest": [
+          0.43,
+          0.49
+        ],
+        "pelvis": [
+          0.54,
+          0.32
+        ],
+        "left_shoulder": [
+          0.37,
+          0.61
+        ],
+        "right_shoulder": [
+          0.39,
+          0.63
+        ],
+        "left_elbow": [
+          0.33,
+          0.79
+        ],
+        "right_elbow": [
+          0.35,
+          0.8
+        ],
+        "left_hand": [
+          0.21,
+          0.8
+        ],
+        "right_hand": [
+          0.23,
+          0.81
+        ],
+        "left_knee": [
+          0.66,
+          0.56
+        ],
+        "right_knee": [
+          0.69,
+          0.57
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.81,
+          0.81
+        ]
+      }
+    },
+    {
+      "label": "Stabil halten",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.3,
+          0.69
+        ],
+        "neck": [
+          0.35,
+          0.62
+        ],
+        "chest": [
+          0.43,
+          0.49
+        ],
+        "pelvis": [
+          0.53,
+          0.3
+        ],
+        "left_shoulder": [
+          0.37,
+          0.61
+        ],
+        "right_shoulder": [
+          0.39,
+          0.63
+        ],
+        "left_elbow": [
+          0.33,
+          0.79
+        ],
+        "right_elbow": [
+          0.35,
+          0.8
+        ],
+        "left_hand": [
+          0.21,
+          0.8
+        ],
+        "right_hand": [
+          0.23,
+          0.81
+        ],
+        "left_knee": [
+          0.66,
+          0.56
+        ],
+        "right_knee": [
+          0.69,
+          0.57
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.81,
+          0.81
+        ]
+      }
+    }
+  ]
+}

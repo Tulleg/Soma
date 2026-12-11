@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_eka_pada_adho_mukha_svanasana",
+  "category": "asana",
+  "loop_duration_ms": 4800,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Herabschauender Hund",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.32,
+          0.56
+        ],
+        "neck": [
+          0.36,
+          0.51
+        ],
+        "chest": [
+          0.43,
+          0.43
+        ],
+        "pelvis": [
+          0.53,
+          0.3
+        ],
+        "left_shoulder": [
+          0.38,
+          0.5
+        ],
+        "right_shoulder": [
+          0.4,
+          0.52
+        ],
+        "left_elbow": [
+          0.29,
+          0.65
+        ],
+        "right_elbow": [
+          0.31,
+          0.66
+        ],
+        "left_hand": [
+          0.2,
+          0.8
+        ],
+        "right_hand": [
+          0.22,
+          0.81
+        ],
+        "left_knee": [
+          0.66,
+          0.55
+        ],
+        "right_knee": [
+          0.69,
+          0.56
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.81,
+          0.81
+        ]
+      }
+    },
+    {
+      "label": "Bein nach oben strecken",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.32,
+          0.56
+        ],
+        "neck": [
+          0.36,
+          0.51
+        ],
+        "chest": [
+          0.43,
+          0.43
+        ],
+        "pelvis": [
+          0.53,
+          0.3
+        ],
+        "left_shoulder": [
+          0.38,
+          0.5
+        ],
+        "right_shoulder": [
+          0.4,
+          0.52
+        ],
+        "left_elbow": [
+          0.29,
+          0.65
+        ],
+        "right_elbow": [
+          0.31,
+          0.66
+        ],
+        "left_hand": [
+          0.2,
+          0.8
+        ],
+        "right_hand": [
+          0.22,
+          0.81
+        ],
+        "left_knee": [
+          0.66,
+          0.55
+        ],
+        "right_knee": [
+          0.73,
+          0.23
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.89,
+          0.15
+        ]
+      }
+    },
+    {
+      "label": "Kontrolliert absetzen",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.32,
+          0.56
+        ],
+        "neck": [
+          0.36,
+          0.51
+        ],
+        "chest": [
+          0.43,
+          0.43
+        ],
+        "pelvis": [
+          0.53,
+          0.3
+        ],
+        "left_shoulder": [
+          0.38,
+          0.5
+        ],
+        "right_shoulder": [
+          0.4,
+          0.52
+        ],
+        "left_elbow": [
+          0.29,
+          0.65
+        ],
+        "right_elbow": [
+          0.31,
+          0.66
+        ],
+        "left_hand": [
+          0.2,
+          0.8
+        ],
+        "right_hand": [
+          0.22,
+          0.81
+        ],
+        "left_knee": [
+          0.66,
+          0.55
+        ],
+        "right_knee": [
+          0.69,
+          0.56
+        ],
+        "left_foot": [
+          0.78,
+          0.8
+        ],
+        "right_foot": [
+          0.81,
+          0.81
+        ]
+      }
+    }
+  ]
+}

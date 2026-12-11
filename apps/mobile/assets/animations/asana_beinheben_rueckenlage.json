@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "exercise_id": "asana_beinheben_rueckenlage",
+  "category": "asana",
+  "loop_duration_ms": 4800,
+  "focus_overlay": null,
+  "keyframes": [
+    {
+      "label": "Rückenlage",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.16,
+          0.74
+        ],
+        "neck": [
+          0.23,
+          0.77
+        ],
+        "chest": [
+          0.35,
+          0.76
+        ],
+        "pelvis": [
+          0.5,
+          0.77
+        ],
+        "left_shoulder": [
+          0.27,
+          0.76
+        ],
+        "right_shoulder": [
+          0.29,
+          0.79
+        ],
+        "left_elbow": [
+          0.39,
+          0.8
+        ],
+        "right_elbow": [
+          0.41,
+          0.82
+        ],
+        "left_hand": [
+          0.51,
+          0.81
+        ],
+        "right_hand": [
+          0.53,
+          0.83
+        ],
+        "left_knee": [
+          0.68,
+          0.77
+        ],
+        "right_knee": [
+          0.7,
+          0.79
+        ],
+        "left_foot": [
+          0.86,
+          0.78
+        ],
+        "right_foot": [
+          0.88,
+          0.8
+        ]
+      }
+    },
+    {
+      "label": "Beine kontrolliert heben",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.17,
+          0.74
+        ],
+        "neck": [
+          0.24,
+          0.77
+        ],
+        "chest": [
+          0.36,
+          0.76
+        ],
+        "pelvis": [
+          0.52,
+          0.77
+        ],
+        "left_shoulder": [
+          0.28,
+          0.76
+        ],
+        "right_shoulder": [
+          0.3,
+          0.78
+        ],
+        "left_elbow": [
+          0.4,
+          0.8
+        ],
+        "right_elbow": [
+          0.42,
+          0.82
+        ],
+        "left_hand": [
+          0.53,
+          0.81
+        ],
+        "right_hand": [
+          0.55,
+          0.82
+        ],
+        "left_knee": [
+          0.53,
+          0.56
+        ],
+        "right_knee": [
+          0.56,
+          0.57
+        ],
+        "left_foot": [
+          0.53,
+          0.34
+        ],
+        "right_foot": [
+          0.56,
+          0.35
+        ]
+      }
+    },
+    {
+      "label": "Langsam absenken",
+      "focus_overlay": null,
+      "focus_intensity": 0.0,
+      "joints": {
+        "head": [
+          0.16,
+          0.74
+        ],
+        "neck": [
+          0.23,
+          0.77
+        ],
+        "chest": [
+          0.35,
+          0.76
+        ],
+        "pelvis": [
+          0.5,
+          0.77
+        ],
+        "left_shoulder": [
+          0.27,
+          0.76
+        ],
+        "right_shoulder": [
+          0.29,
+          0.79
+        ],
+        "left_elbow": [
+          0.39,
+          0.8
+        ],
+        "right_elbow": [
+          0.41,
+          0.82
+        ],
+        "left_hand": [
+          0.51,
+          0.81
+        ],
+        "right_hand": [
+          0.53,
+          0.83
+        ],
+        "left_knee": [
+          0.68,
+          0.77
+        ],
+        "right_knee": [
+          0.7,
+          0.79
+        ],
+        "left_foot": [
+          0.86,
+          0.78
+        ],
+        "right_foot": [
+          0.88,
+          0.8
+        ]
+      }
+    }
+  ]
+}
