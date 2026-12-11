@@ -5,13 +5,17 @@ import {
   custom_timer_presets,
   exercises,
   progressions,
+  user_profile,
 } from "./schema";
 import type { AppDatabase } from "./seed";
 import {
   CustomTimerPresetSchema,
+  UserProfileInputSchema,
   type ExerciseCategory,
   type Goal,
+  type SessionMinutes,
   type TimerTargetType,
+  type UserLevel,
 } from "./validation";
 
 export interface ExerciseRecord {
@@ -52,6 +56,23 @@ export interface TimerPresetRecord {
   target_type: TimerTargetType;
   target_value: number;
   is_default: boolean;
+}
+
+export interface UserProfileRecord {
+  id: number;
+  goals: Goal[];
+  session_minutes: SessionMinutes;
+  level: UserLevel;
+  contraindications: string[];
+  disclaimer_accepted_at: string;
+}
+
+export interface SaveUserProfileInput {
+  goals: readonly Goal[];
+  sessionMinutes: SessionMinutes;
+  level: UserLevel;
+  contraindications: readonly string[];
+  disclaimerAcceptedAt: string;
 }
 
 export interface ExerciseFilter {
@@ -372,4 +393,132 @@ export function deleteCustomTimerPreset(
     .run();
 
   return true;
+}
+
+function safeParseStringArray(rawJson: string): string[] | null {
+  try {
+    const parsed: unknown = JSON.parse(rawJson);
+    if (!Array.isArray(parsed)) {
+      return null;
+    }
+    return parsed.filter((item): item is string => typeof item === "string");
+  } catch {
+    return null;
+  }
+}
+
+function deduplicateOrdered<T>(items: readonly T[]): T[] {
+  const seen = new Set<T>();
+  const result: T[] = [];
+  for (const item of items) {
+    if (!seen.has(item)) {
+      seen.add(item);
+      result.push(item);
+    }
+  }
+  return result;
+}
+
+/**
+ * Liest das aktuelle Nutzerprofil aus `user_profile` (oder `null`, falls noch
+ * kein Onboarding vollständig abgeschlossen wurde).
+ */
+export function getUserProfile(db: AppDatabase): UserProfileRecord | null {
+  const row = db
+    .select()
+    .from(user_profile)
+    .orderBy(asc(user_profile.id))
+    .get();
+
+  if (!row || !row.disclaimer_accepted_at) {
+    return null;
+  }
+
+  const parsedGoals = safeParseStringArray(row.goals_json);
+  const parsedContraindications = safeParseStringArray(
+    row.contraindications_json
+  );
+  if (!parsedGoals || !parsedContraindications) {
+    return null;
+  }
+
+  const validated = UserProfileInputSchema.safeParse({
+    goals: parsedGoals,
+    sessionMinutes: row.session_minutes,
+    level: row.level,
+    contraindications: parsedContraindications,
+    disclaimerAcceptedAt: row.disclaimer_accepted_at,
+  });
+
+  if (!validated.success) {
+    return null;
+  }
+
+  return {
+    id: row.id,
+    goals: deduplicateOrdered(validated.data.goals),
+    session_minutes: validated.data.sessionMinutes,
+    level: validated.data.level,
+    contraindications: deduplicateOrdered(validated.data.contraindications),
+    disclaimer_accepted_at: validated.data.disclaimerAcceptedAt,
+  };
+}
+
+/**
+ * Speichert oder aktualisiert das lokale Nutzerprofil in `user_profile`
+ * nach strenger Zod-Validierung gemäß DATA_CONTRACT.md & Play-Store-Compliance.
+ */
+export function saveUserProfile(
+  db: AppDatabase,
+  input: SaveUserProfileInput
+): UserProfileRecord {
+  const validated = UserProfileInputSchema.parse({
+    goals: [...input.goals],
+    sessionMinutes: input.sessionMinutes,
+    level: input.level,
+    contraindications: [...input.contraindications],
+    disclaimerAcceptedAt: input.disclaimerAcceptedAt,
+  });
+
+  const goals = deduplicateOrdered(validated.goals);
+  const contraindications = deduplicateOrdered(validated.contraindications);
+
+  const payload = {
+    goals_json: JSON.stringify(goals),
+    session_minutes: validated.sessionMinutes,
+    level: validated.level,
+    contraindications_json: JSON.stringify(contraindications),
+    disclaimer_accepted_at: validated.disclaimerAcceptedAt,
+  };
+
+  const existing = db
+    .select({ id: user_profile.id })
+    .from(user_profile)
+    .orderBy(asc(user_profile.id))
+    .get();
+
+  if (existing) {
+    db.update(user_profile)
+      .set(payload)
+      .where(eq(user_profile.id, existing.id))
+      .run();
+
+    return {
+      id: existing.id,
+      goals,
+      session_minutes: validated.sessionMinutes,
+      level: validated.level,
+      contraindications,
+      disclaimer_accepted_at: validated.disclaimerAcceptedAt,
+    };
+  }
+
+  db.insert(user_profile).values(payload).run();
+
+  const saved = getUserProfile(db);
+  if (!saved) {
+    throw new Error("Nutzerprofil konnte nach dem Speichern nicht geladen werden.");
+  }
+
+  return saved;
 }

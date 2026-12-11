@@ -32,6 +32,10 @@ export const ALLOWED_SESSION_STATUSES = [
 
 export const ALLOWED_TIMER_TARGET_TYPES = ["minutes", "rounds"] as const;
 
+export const ALLOWED_SESSION_MINUTES = [10, 20, 30] as const;
+
+export const ALLOWED_USER_LEVELS = [1, 2, 3] as const;
+
 export const SNAKE_CASE_REGEX = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
 export const BREATH_RATIO_REGEX = /^(\d+)-(\d+)-(\d+)(?:-(\d+))?$/;
 
@@ -177,3 +181,35 @@ export const CustomTimerPresetSchema = z.object({
   is_default: z.boolean(),
 });
 export type CustomTimerPresetInput = z.infer<typeof CustomTimerPresetSchema>;
+
+export const SessionMinutesSchema = z.union([
+  z.literal(10),
+  z.literal(20),
+  z.literal(30),
+]);
+export type SessionMinutes = z.infer<typeof SessionMinutesSchema>;
+
+export const UserLevelSchema = z.union([
+  z.literal(1),
+  z.literal(2),
+  z.literal(3),
+]);
+export type UserLevel = z.infer<typeof UserLevelSchema>;
+
+export const IsoTimestampSchema = z
+  .string()
+  .trim()
+  .min(1, "Zeitstempel darf nicht leer sein.")
+  .refine(
+    (value) => !Number.isNaN(Date.parse(value)),
+    "Zeitstempel muss ein gültiger ISO-8601-Wert sein."
+  );
+
+export const UserProfileInputSchema = z.object({
+  goals: z.array(GoalSchema).min(1, "Bitte wähle mindestens ein Hauptziel."),
+  sessionMinutes: SessionMinutesSchema,
+  level: UserLevelSchema,
+  contraindications: z.array(SnakeCaseIdSchema),
+  disclaimerAcceptedAt: IsoTimestampSchema,
+});
+export type UserProfileInput = z.infer<typeof UserProfileInputSchema>;

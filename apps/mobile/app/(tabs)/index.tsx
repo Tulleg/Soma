@@ -1,12 +1,23 @@
 import { useFocusEffect, useRouter } from "expo-router";
-import { Compass, Play, Wind } from "lucide-react-native";
+import {
+  ChevronRight,
+  Compass,
+  Play,
+  SlidersHorizontal,
+  Wind,
+} from "lucide-react-native";
 import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@/components/useColorScheme";
 import { getThemePalette } from "@/constants/theme";
-import { getDatabase, type AppDatabase } from "@/db";
+import {
+  getDatabase,
+  getUserProfile,
+  type AppDatabase,
+  type UserProfileRecord,
+} from "@/db";
 import {
   buildStarterSessionFromDb,
   formatDurationMMSS,
@@ -27,11 +38,13 @@ export interface HeuteScreenProps {
   onStartSession?: () => void;
   onOpenFreeTimer?: () => void;
   onOpenSingleExercises?: () => void;
+  onOpenOnboarding?: () => void;
 }
 
 interface HeuteDbState {
   persistedSession: ActiveSessionStateRecord | null;
   starterSession: SessionDefinition | null;
+  userProfile: UserProfileRecord | null;
 }
 
 function readHeuteDbState(injectedDb?: AppDatabase): HeuteDbState {
@@ -39,9 +52,10 @@ function readHeuteDbState(injectedDb?: AppDatabase): HeuteDbState {
     const db = injectedDb ?? getDatabase();
     const persistedSession = getActiveSessionState(db);
     const starterSession = buildStarterSessionFromDb(db);
-    return { persistedSession, starterSession };
+    const userProfile = getUserProfile(db);
+    return { persistedSession, starterSession, userProfile };
   } catch {
-    return { persistedSession: null, starterSession: null };
+    return { persistedSession: null, starterSession: null, userProfile: null };
   }
 }
 
@@ -54,6 +68,7 @@ export default function HeuteScreen({
   onStartSession,
   onOpenFreeTimer,
   onOpenSingleExercises,
+  onOpenOnboarding,
 }: HeuteScreenProps = {}) {
   const colorScheme = useColorScheme();
   const palette = getThemePalette(colorScheme);
@@ -161,6 +176,14 @@ export default function HeuteScreen({
     router?.push("/exercises");
   };
 
+  const handleOpenOnboarding = () => {
+    if (onOpenOnboarding) {
+      onOpenOnboarding();
+      return;
+    }
+    router?.push("/onboarding");
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-canvas" edges={["top"]}>
       <ScrollView
@@ -217,6 +240,39 @@ export default function HeuteScreen({
               {ctaLabel}
             </Text>
           </Pressable>
+
+          {dbState.userProfile === null ? (
+            <Pressable
+              testID="heute-onboarding-cta"
+              accessibilityRole="button"
+              accessibilityLabel="Persönlichen Plan einrichten"
+              onPress={handleOpenOnboarding}
+              className="mt-4 flex-row items-center justify-between rounded-2xl border border-border-subtle bg-canvas px-4 py-3.5 active:opacity-85"
+            >
+              <View className="flex-row items-center flex-1 mr-3">
+                <View className="mr-3 h-9 w-9 items-center justify-center rounded-xl bg-brand-soft">
+                  <SlidersHorizontal
+                    color={palette.brandPrimary}
+                    size={18}
+                    strokeWidth={1.5}
+                  />
+                </View>
+                <View className="flex-1">
+                  <Text className="font-sans-semibold text-sm text-primary">
+                    Persönlichen Plan einrichten
+                  </Text>
+                  <Text className="mt-0.5 font-sans text-xs text-secondary">
+                    5 kurze Fragen für Ziele &amp; Zeitbudget
+                  </Text>
+                </View>
+              </View>
+              <ChevronRight
+                color={palette.textSecondary}
+                size={18}
+                strokeWidth={1.5}
+              />
+            </Pressable>
+          ) : null}
         </View>
 
         {/* Quick-Action-Grid (2 Spalten) */}
