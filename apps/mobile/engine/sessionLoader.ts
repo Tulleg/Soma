@@ -13,6 +13,10 @@ import {
   type SessionBlock,
   type SessionDefinition,
 } from "./sessionMachine";
+import {
+  buildSingleExerciseSession,
+  resolveInitialBreathRatio,
+} from "./singleExerciseHelper";
 
 const FALLBACK_BLOCK_DURATION_SECONDS = 120;
 
@@ -188,6 +192,25 @@ export function resolveSessionById(
   }
 
   if (mode === "single_exercise") {
+    const timedMatch = /^single_([a-z0-9_]+)_(\d+)m$/.exec(sessionId);
+    if (timedMatch) {
+      const exercise = getExerciseById(db, timedMatch[1]);
+      const durationMinutes = Number.parseInt(timedMatch[2], 10);
+      if (exercise && durationMinutes >= 1 && durationMinutes <= 120) {
+        const progressions = getProgressionsForExercise(
+          db,
+          exercise.exercise_id
+        );
+        const breathRatio = resolveInitialBreathRatio(progressions);
+        return buildSingleExerciseSession({
+          exercise,
+          durationMinutes,
+          breathRatio,
+          sessionId,
+        });
+      }
+    }
+
     const exerciseId = sessionId.startsWith("single_")
       ? sessionId.slice("single_".length)
       : sessionId;

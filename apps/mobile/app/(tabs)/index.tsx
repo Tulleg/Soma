@@ -153,6 +153,14 @@ export default function HeuteScreen({
     router?.push("/free-timer");
   };
 
+  const handleOpenSingleExercises = () => {
+    if (onOpenSingleExercises) {
+      onOpenSingleExercises();
+      return;
+    }
+    router?.push("/exercises");
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-canvas" edges={["top"]}>
       <ScrollView
@@ -233,7 +241,7 @@ export default function HeuteScreen({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Einzelübungen"
-            onPress={onOpenSingleExercises}
+            onPress={handleOpenSingleExercises}
             className="flex-1 rounded-3xl border border-border-subtle bg-surface p-5 active:opacity-90"
           >
             <View className="h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft">
