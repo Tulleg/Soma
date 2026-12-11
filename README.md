@@ -6,3 +6,30 @@ Datengetriebene, esoterikfreie Cross-Platform-App (Expo / React Native) für Pra
 - `pipeline/` — Phase 0: Python-Extraktions-Pipeline (`yt-dlp` + Antigravity/Claude CLI) & `pytest`-Tests.
 - `apps/mobile/` — Expo React Native App (Android & iOS).
 - `apps/api/` — Schlankes TypeScript-Backend (Hono) für KI-Onboarding & Plan-Generator.
+
+## Phase 0: Content-Pipeline (Befehle)
+
+Alle Skripte laufen im virtuellen Python-Environment unter `pipeline/.venv`:
+
+1. **YouTube-Playlist extrahieren** (speichert Einzel-Set in `pipeline/sets/<name>.json`):
+   ```bash
+   pipeline/.venv/bin/python pipeline/extract_playlist.py "<YOUTUBE_PLAYLIST_URL>" <set_name>
+   ```
+   Optional kann ein anderes lokales KI-CLI-Kommando per `--cli-cmd` oder Umgebungsvariable `YOGA_LLM_CLI` übergeben werden (Standard: `claude -p`).
+
+2. **Einzel-Sets dedupliziert zusammenführen** (erzeugt `pipeline/yoga_knowledge_base.json`):
+   ```bash
+   pipeline/.venv/bin/python pipeline/merge_sets.py
+   ```
+
+3. **Schema-, Referenz- & Esoterik-Prüfung ausführen** (Exit-Code `0` = OK, `1` = Fehler):
+   ```bash
+   pipeline/.venv/bin/python pipeline/validate_kb.py
+   # oder gezielt einzelne Dateien:
+   pipeline/.venv/bin/python pipeline/validate_kb.py pipeline/sets/pranayama_anfaenger.json
+   ```
+
+4. **Automatisierte Pipeline-Tests (`pytest`) ausführen:**
+   ```bash
+   pipeline/.venv/bin/pytest -v
+   ```
