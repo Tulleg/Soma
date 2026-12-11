@@ -1,6 +1,7 @@
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
 
+import { getDatabase } from "@/db/client";
 import { active_session_state, session_logs } from "@/db/schema";
 import type { AppDatabase } from "@/db/seed";
 import {
@@ -39,6 +40,16 @@ export const RecordCompletedSessionInputSchema = z.object({
 
 export type RecordCompletedSessionInput = z.infer<
   typeof RecordCompletedSessionInputSchema
+>;
+
+export const SessionLogFeedbackInputSchema = z.object({
+  stressBefore: z.number().int().min(1).max(5).nullable().optional(),
+  stressAfter: z.number().int().min(1).max(5).nullable().optional(),
+  hrvNote: z.string().max(280).nullable().optional(),
+});
+
+export type SessionLogFeedbackInput = z.infer<
+  typeof SessionLogFeedbackInputSchema
 >;
 
 export interface SessionLogRecord {
@@ -209,4 +220,71 @@ export function getSessionLogs(
     stress_after: row.stress_after,
     hrv_note: row.hrv_note,
   }));
+}
+
+/**
+ * Aktualisiert optionale Biofeedback-Daten (`stress_before`, `stress_after`, `hrv_note`)
+ * eines bestehenden `session_logs`-Eintrags in SQLite (Phase 4 / P4.3).
+ *
+ * Felder mit `undefined` bleiben unverändert; leere oder reine Whitespace-Strings
+ * für `hrvNote` werden sauber als `null` gespeichert.
+ */
+export function updateSessionLogFeedback(
+  logId: string,
+  feedback: SessionLogFeedbackInput,
+  db?: AppDatabase
+): SessionLogRecord | null {
+  const safeLogId = NonEmptyStringSchema.parse(logId);
+  const parsed = SessionLogFeedbackInputSchema.parse(feedback);
+  const resolvedDb = db ?? getDatabase();
+
+  const existing = resolvedDb
+    .select()
+    .from(session_logs)
+    .where(eq(session_logs.log_id, safeLogId))
+    .get();
+
+  if (!existing) {
+    return null;
+  }
+
+  const nextStressBefore =
+    parsed.stressBefore !== undefined
+      ? parsed.stressBefore
+      : existing.stress_before;
+  const nextStressAfter =
+    parsed.stressAfter !== undefined
+      ? parsed.stressAfter
+      : existing.stress_after;
+
+  let nextHrvNote: string | null = existing.hrv_note;
+  if (parsed.hrvNote !== undefined) {
+    if (parsed.hrvNote === null) {
+      nextHrvNote = null;
+    } else {
+      const trimmed = parsed.hrvNote.trim();
+      nextHrvNote = trimmed.length > 0 ? trimmed : null;
+    }
+  }
+
+  resolvedDb
+    .update(session_logs)
+    .set({
+      stress_before: nextStressBefore,
+      stress_after: nextStressAfter,
+      hrv_note: nextHrvNote,
+    })
+    .where(eq(session_logs.log_id, safeLogId))
+    .run();
+
+  return {
+    log_id: existing.log_id,
+    session_id: existing.session_id,
+    mode: existing.mode,
+    completed_at: existing.completed_at,
+    actual_duration_seconds: existing.actual_duration_seconds,
+    stress_before: nextStressBefore,
+    stress_after: nextStressAfter,
+    hrv_note: nextHrvNote,
+  };
 }

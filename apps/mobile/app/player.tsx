@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
@@ -29,6 +29,7 @@ import { getThemePalette } from "@/constants/theme";
 import { getDatabase, type AppDatabase } from "@/db";
 import type { SessionMode } from "@/db/validation";
 import {
+  STRESS_RATING_VALUES,
   buildStarterSessionFromDb,
   formatDurationMMSS,
   formatDurationSummary,
@@ -36,7 +37,9 @@ import {
   getPendingPlayerSession,
   resolveSessionById,
   setPendingPlayerSession,
+  updateSessionLogFeedback,
   type SessionDefinition,
+  type StressRating,
 } from "@/engine";
 import { useSessionPlayer } from "@/hooks/useSessionPlayer";
 
@@ -103,6 +106,7 @@ export default function PlayerScreen({
     currentBlock,
     breathPattern,
     breathPhase,
+    lastCompletedLog,
     audioMode,
     setAudioMode,
     cycleAudioMode,
@@ -124,6 +128,8 @@ export default function PlayerScreen({
 
   const [showAbortConfirm, setShowAbortConfirm] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [stressAfter, setStressAfter] = useState<StressRating | null>(null);
+  const [hrvNote, setHrvNote] = useState("");
   const initializedRef = useRef(false);
   const keepAwakeActiveRef = useRef(false);
 
@@ -238,6 +244,26 @@ export default function PlayerScreen({
     router.replace("/(tabs)");
   };
 
+  const handleSaveFeedbackAndExit = () => {
+    if (lastCompletedLog) {
+      const trimmedNote = hrvNote.trim();
+      updateSessionLogFeedback(
+        lastCompletedLog.log_id,
+        {
+          stressBefore: state.stressBefore,
+          stressAfter,
+          hrvNote: trimmedNote.length > 0 ? trimmedNote : null,
+        },
+        resolvedDb
+      );
+    }
+    handleExitToHeute();
+  };
+
+  const handleToggleStressAfter = (rating: StressRating) => {
+    setStressAfter((prev) => (prev === rating ? null : rating));
+  };
+
   const handleConfirmAbort = () => {
     setShowAbortConfirm(false);
     setPendingPlayerSession(null);
@@ -278,18 +304,23 @@ export default function PlayerScreen({
     );
   }
 
-  // Ruhiger Abschluss-Zustand (completed)
+  // Ruhiger Abschluss-Zustand (completed) inkl. optionaler Biofeedback-Notiz (P4.3)
   if (state.status === "completed") {
     const blockCount = state.blocks.length;
     return (
       <SafeAreaView className="flex-1 bg-canvas" edges={["top", "bottom"]}>
-        <View className="flex-1 justify-between px-6 py-8">
-          <View className="flex-1 items-center justify-center">
-            <View className="h-20 w-20 items-center justify-center rounded-full bg-brand-soft">
-              <Check color={palette.brandPrimary} size={34} strokeWidth={1.5} />
+        <ScrollView
+          className="flex-1 bg-canvas"
+          contentContainerClassName="flex-grow justify-between px-6 py-8"
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <View className="items-center">
+            <View className="h-16 w-16 items-center justify-center rounded-full bg-brand-soft">
+              <Check color={palette.brandPrimary} size={30} strokeWidth={1.5} />
             </View>
 
-            <Text className="mt-6 font-serif-semibold text-3xl text-primary text-center">
+            <Text className="mt-5 font-serif-semibold text-3xl text-primary text-center">
               Einheit abgeschlossen
             </Text>
 
@@ -299,7 +330,7 @@ export default function PlayerScreen({
               </Text>
             ) : null}
 
-            <View className="mt-8 w-full rounded-3xl border border-border-subtle bg-surface p-6">
+            <View className="mt-6 w-full rounded-3xl border border-border-subtle bg-surface p-5">
               <View className="flex-row items-center justify-between">
                 <Text className="font-sans text-sm text-secondary">
                   Absolvierte Dauer
@@ -314,7 +345,7 @@ export default function PlayerScreen({
                 </Text>
               </View>
 
-              <View className="my-4 h-px bg-border-subtle" />
+              <View className="my-3.5 h-px bg-border-subtle" />
 
               <View className="flex-row items-center justify-between">
                 <Text className="font-sans text-sm text-secondary">
@@ -328,19 +359,108 @@ export default function PlayerScreen({
                 </Text>
               </View>
             </View>
+
+            {/* Optionale Biofeedback- & HRV-Notiz-Karte (P4.3) */}
+            <View
+              testID="completed-biofeedback-card"
+              className="mt-4 w-full rounded-3xl border border-border-subtle bg-surface p-5"
+            >
+              <View className="flex-row items-center justify-between">
+                <Text className="font-serif-medium text-lg text-primary">
+                  Biofeedback-Notiz
+                </Text>
+                <Text className="font-sans text-xs text-secondary">
+                  Optional
+                </Text>
+              </View>
+
+              {state.stressBefore !== null ? (
+                <Text
+                  testID="completed-stress-before-meta"
+                  className="mt-1.5 font-sans text-xs text-secondary"
+                  style={{ fontVariant: ["tabular-nums"] }}
+                >
+                  Stresslevel vor der Einheit: {state.stressBefore}/5
+                </Text>
+              ) : null}
+
+              <Text className="mt-4 font-sans-medium text-xs text-secondary">
+                Stresslevel danach (1 = ruhig · 5 = hoch)
+              </Text>
+
+              <View className="mt-2.5 flex-row gap-2">
+                {STRESS_RATING_VALUES.map((rating) => {
+                  const isSelected = stressAfter === rating;
+                  return (
+                    <Pressable
+                      key={rating}
+                      testID={`biofeedback-stress-after-${rating}`}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Stresslevel danach ${rating}`}
+                      accessibilityState={{ selected: isSelected }}
+                      onPress={() => handleToggleStressAfter(rating)}
+                      className={`flex-1 items-center justify-center rounded-2xl border py-2.5 active:opacity-80 ${
+                        isSelected
+                          ? "border-brand-primary bg-brand-soft"
+                          : "border-border-subtle bg-canvas"
+                      }`}
+                    >
+                      <Text
+                        className={`font-sans-semibold text-sm ${
+                          isSelected ? "text-brand-primary" : "text-secondary"
+                        }`}
+                        style={{ fontVariant: ["tabular-nums"] }}
+                      >
+                        {rating}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+
+              <Text className="mt-4 font-sans-medium text-xs text-secondary">
+                HRV- oder Sportuhr-Notiz (optional)
+              </Text>
+              <TextInput
+                testID="biofeedback-hrv-note-input"
+                accessibilityLabel="HRV- oder Sportuhr-Notiz"
+                value={hrvNote}
+                onChangeText={setHrvNote}
+                placeholder="z. B. Garmin HRV 64 ms, Puls ruhig"
+                placeholderTextColor={palette.textSecondary}
+                maxLength={240}
+                returnKeyType="done"
+                className="mt-2 rounded-2xl border border-border-subtle bg-canvas px-4 py-3 font-sans text-sm text-primary"
+              />
+            </View>
           </View>
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Zurück zu Heute"
-            onPress={handleExitToHeute}
-            className="w-full items-center justify-center rounded-2xl bg-brand-primary px-6 py-4 active:opacity-90"
-          >
-            <Text className="font-sans-semibold text-base text-bg-canvas">
-              Zurück zu Heute
-            </Text>
-          </Pressable>
-        </View>
+          <View className="mt-6">
+            <Pressable
+              testID="completed-save-button"
+              accessibilityRole="button"
+              accessibilityLabel="Speichern & fertig"
+              onPress={handleSaveFeedbackAndExit}
+              className="w-full items-center justify-center rounded-2xl bg-brand-primary px-6 py-4 active:opacity-90"
+            >
+              <Text className="font-sans-semibold text-base text-bg-canvas">
+                Speichern &amp; fertig
+              </Text>
+            </Pressable>
+
+            <Pressable
+              testID="completed-skip-button"
+              accessibilityRole="button"
+              accessibilityLabel="Ohne Notiz beenden"
+              onPress={handleExitToHeute}
+              className="mt-3 w-full items-center justify-center rounded-2xl border border-border-subtle bg-surface px-6 py-3.5 active:opacity-80"
+            >
+              <Text className="font-sans-medium text-sm text-secondary">
+                Ohne Notiz beenden
+              </Text>
+            </Pressable>
+          </View>
+        </ScrollView>
       </SafeAreaView>
     );
   }

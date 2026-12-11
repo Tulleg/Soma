@@ -28,6 +28,7 @@ import {
   recordCompletedSession,
   saveSessionStateSnapshot,
   sessionReducer,
+  updateSessionLogFeedback,
   type ActiveSessionStateRecord,
   type BreathPattern,
   type BreathPhaseState,
@@ -35,6 +36,7 @@ import {
   type RestorableSessionSnapshot,
   type SessionBlock,
   type SessionDefinition,
+  type SessionLogFeedbackInput,
   type SessionLogRecord,
   type SessionState,
   type WeeklyProgressionResult,
@@ -101,6 +103,9 @@ export interface UseSessionPlayerResult {
     actualDurationSeconds?: number
   ) => boolean;
   refreshPersistedSession: () => ActiveSessionStateRecord | null;
+  saveCompletedLogFeedback: (
+    feedback: SessionLogFeedbackInput
+  ) => SessionLogRecord | null;
 }
 
 /**
@@ -224,6 +229,7 @@ export function useSessionPlayer(
           mode: state.mode,
           completed_at: nowIso,
           actual_duration_seconds: state.actualDurationSeconds,
+          stress_before: state.stressBefore,
         });
         if (state.mode === "plan") {
           const parsedPlanRef = parsePlanSessionId(state.sessionId);
@@ -443,6 +449,24 @@ export function useSessionPlayer(
     return active;
   }, [resolvedDb]);
 
+  const saveCompletedLogFeedback = useCallback(
+    (feedback: SessionLogFeedbackInput): SessionLogRecord | null => {
+      if (!lastCompletedLog) {
+        return null;
+      }
+      const updated = updateSessionLogFeedback(
+        lastCompletedLog.log_id,
+        feedback,
+        resolvedDb
+      );
+      if (updated) {
+        setLastCompletedLog(updated);
+      }
+      return updated;
+    },
+    [lastCompletedLog, resolvedDb]
+  );
+
   const restoreSession = useCallback(
     (
       session: SessionDefinition,
@@ -540,5 +564,6 @@ export function useSessionPlayer(
     abort,
     restoreSession,
     refreshPersistedSession,
+    saveCompletedLogFeedback,
   };
 }

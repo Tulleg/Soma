@@ -14,10 +14,18 @@ import {
 } from "@/db";
 import {
   MANDATORY_HEALTH_DISCLAIMER,
+  formatDurationSummary,
   formatOnboardingContraindicationLabel,
   formatOnboardingGoalTitle,
+  formatSessionLogDate,
+  formatSessionModeLabel,
+  formatStressSummary,
   formatUserLevelLabel,
+  getSessionLogs,
+  type SessionLogRecord,
 } from "@/engine";
+
+const RECENT_SESSIONS_LIMIT = 5;
 
 export interface ProfileScreenProps {
   /** Optionale Drizzle-DB-Instanz (Standard: lokale Expo-SQLite-Instanz). */
@@ -26,12 +34,23 @@ export interface ProfileScreenProps {
   onOpenOnboarding?: () => void;
 }
 
-function readProfileFromDb(injectedDb?: AppDatabase): UserProfileRecord | null {
+interface ProfileDbState {
+  profile: UserProfileRecord | null;
+  recentLogs: SessionLogRecord[];
+}
+
+function readProfileStateFromDb(injectedDb?: AppDatabase): ProfileDbState {
   try {
     const db = injectedDb ?? getDatabase();
-    return getUserProfile(db);
+    return {
+      profile: getUserProfile(db),
+      recentLogs: getSessionLogs(db, RECENT_SESSIONS_LIMIT),
+    };
   } catch {
-    return null;
+    return {
+      profile: null,
+      recentLogs: [],
+    };
   }
 }
 
@@ -43,12 +62,13 @@ export default function ProfileScreen({
   const palette = getThemePalette(colorScheme);
   const router = typeof useRouter === "function" ? useRouter() : null;
 
-  const [profile, setProfile] = useState<UserProfileRecord | null>(() =>
-    readProfileFromDb(injectedDb)
+  const [dbState, setDbState] = useState<ProfileDbState>(() =>
+    readProfileStateFromDb(injectedDb)
   );
+  const { profile, recentLogs } = dbState;
 
   const refreshProfile = useCallback(() => {
-    setProfile(readProfileFromDb(injectedDb));
+    setDbState(readProfileStateFromDb(injectedDb));
   }, [injectedDb]);
 
   useEffect(() => {
@@ -200,6 +220,91 @@ export default function ProfileScreen({
               Onboarding / Ziele neu einstellen
             </Text>
           </Pressable>
+        </View>
+
+        {/* Ruhige Liste der letzten 5 absolvierten Einheiten (P4.3 — keine Graphen/Streaks) */}
+        <View
+          testID="profile-recent-sessions-card"
+          className="mt-4 rounded-3xl border border-border-subtle bg-surface p-6"
+        >
+          <Text className="font-serif-medium text-xl text-primary">
+            Letzte Einheiten
+          </Text>
+
+          {recentLogs.length === 0 ? (
+            <Text
+              testID="profile-recent-sessions-empty"
+              className="mt-2 font-sans text-sm leading-6 text-secondary"
+            >
+              Noch keine abgeschlossenen Einheiten protokolliert.
+            </Text>
+          ) : (
+            <View className="mt-4">
+              {recentLogs.map((log, index) => {
+                const stressSummary = formatStressSummary(
+                  log.stress_before,
+                  log.stress_after
+                );
+                const stressImproved =
+                  log.stress_before !== null &&
+                  log.stress_after !== null &&
+                  log.stress_after < log.stress_before;
+
+                return (
+                  <View key={log.log_id} testID={`profile-session-log-${index}`}>
+                    {index > 0 ? (
+                      <View className="my-3.5 h-px bg-border-subtle" />
+                    ) : null}
+
+                    <View className="flex-row items-center justify-between gap-3">
+                      <View className="flex-1">
+                        <Text className="font-sans-semibold text-sm text-primary">
+                          {formatSessionModeLabel(log.mode)}
+                        </Text>
+                        <Text
+                          className="mt-0.5 font-sans text-xs text-secondary"
+                          style={{ fontVariant: ["tabular-nums"] }}
+                        >
+                          {formatSessionLogDate(log.completed_at)}
+                        </Text>
+                      </View>
+
+                      <Text
+                        testID={`profile-session-duration-${index}`}
+                        className="font-sans-semibold text-sm text-primary"
+                        style={{ fontVariant: ["tabular-nums"] }}
+                      >
+                        {formatDurationSummary(log.actual_duration_seconds)}
+                      </Text>
+                    </View>
+
+                    {stressSummary ? (
+                      <Text
+                        testID={`profile-session-stress-${index}`}
+                        className={`mt-1.5 font-sans-medium text-xs ${
+                          stressImproved
+                            ? "text-brand-primary"
+                            : "text-secondary"
+                        }`}
+                        style={{ fontVariant: ["tabular-nums"] }}
+                      >
+                        {stressSummary}
+                      </Text>
+                    ) : null}
+
+                    {log.hrv_note ? (
+                      <Text
+                        testID={`profile-session-hrv-${index}`}
+                        className="mt-1 font-sans text-xs leading-5 text-secondary"
+                      >
+                        {log.hrv_note}
+                      </Text>
+                    ) : null}
+                  </View>
+                );
+              })}
+            </View>
+          )}
         </View>
 
         <View className="mt-4 rounded-3xl border border-border-subtle bg-surface p-6">

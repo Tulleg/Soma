@@ -41,6 +41,7 @@ export {
 export {
   ActiveSessionStateInputSchema,
   RecordCompletedSessionInputSchema,
+  SessionLogFeedbackInputSchema,
   clearActiveSessionState,
   getActiveSessionState,
   getSessionLogs,
@@ -48,8 +49,10 @@ export {
   recordCompletedSession,
   saveActiveSessionState,
   saveSessionStateSnapshot,
+  updateSessionLogFeedback,
   type ActiveSessionStateRecord,
   type RecordCompletedSessionInput,
+  type SessionLogFeedbackInput,
   type SessionLogRecord,
 } from "./sessionPersistence";
 export {
@@ -123,3 +126,19 @@ export {
   type SessionLogLike,
   type WeeklyProgressionResult,
 } from "./progressionEngine";
+export {
+  DAILY_MOOD_OPTIONS,
+  HIGH_STRESS_MAX_ASANA_DIFFICULTY,
+  MAX_LOW_TIME_SECONDS,
+  STRESS_RATING_LABELS,
+  STRESS_RATING_VALUES,
+  adaptSessionForMood,
+  formatSessionLogDate,
+  formatSessionModeLabel,
+  formatStressSummary,
+  type AdaptSessionOptions,
+  type AdaptedSessionResult,
+  type DailyMood,
+  type DailyMoodOption,
+  type StressRating,
+} from "./dailyAdaptation";

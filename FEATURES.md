@@ -50,5 +50,5 @@ Status-Legende: `[ ]` Offen | `[~]` In Arbeit | `[x]` Abgeschlossen
 *Ziel: Öffentlicher Play-Store-Release & tagesaktuelle Anpassung.*
 
 - [ ] **P4.1 Test-Feedback & Release:** Bugfixes aus Closed Testing einarbeiten und Produktions-Release im Google Play Store ausrollen.
-- [ ] **P4.2 Tagesform-Check:** Optionale 1-Klick-Abfrage vor Session-Start (*Normal*, *Stress hoch*, *Wenig Zeit*).
-- [ ] **P4.3 Biofeedback-Notiz:** Optionales Feld nach der Session für subjektives Stresslevel / manuelle HRV-Notiz.
+- [x] **P4.2 Tagesform-Check:** Optionale 1-Klick-Abfrage vor Session-Start (*Normal*, *Stress hoch*, *Wenig Zeit*).
+- [x] **P4.3 Biofeedback-Notiz:** Optionales Feld nach der Session für subjektives Stresslevel / manuelle HRV-Notiz.

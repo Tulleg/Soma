@@ -40,6 +40,7 @@ export interface SessionDefinition {
   blocks: SessionBlock[];
   transitionDurationSeconds?: number;
   audioMode?: FreeTimerAudioMode;
+  stressBefore?: number | null;
 }
 
 export interface RestorableSessionSnapshot {
@@ -65,6 +66,7 @@ export interface SessionState {
   transitionRemainingSeconds: number;
   pausedFromStatus: "running" | "transition" | null;
   actualDurationSeconds: number;
+  stressBefore: number | null;
 }
 
 export type SessionAction =
@@ -97,7 +99,19 @@ export const INITIAL_SESSION_STATE: SessionState = {
   transitionRemainingSeconds: 0,
   pausedFromStatus: null,
   actualDurationSeconds: 0,
+  stressBefore: null,
 };
+
+function sanitizeStressRating(value: number | null | undefined): number | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    return null;
+  }
+  const rounded = Math.trunc(value);
+  if (rounded < 1 || rounded > 5) {
+    return null;
+  }
+  return rounded;
+}
 
 function sanitizeDuration(seconds: number): number {
   if (!Number.isFinite(seconds)) {
@@ -246,6 +260,7 @@ export function sessionReducer(
         transitionRemainingSeconds: 0,
         pausedFromStatus: null,
         actualDurationSeconds: 0,
+        stressBefore: sanitizeStressRating(action.session.stressBefore),
       };
     }
 
@@ -404,6 +419,7 @@ export function sessionReducer(
           transitionRemainingSeconds: 0,
           pausedFromStatus: null,
           actualDurationSeconds: action.actualDurationSeconds ?? totalPlanned,
+          stressBefore: sanitizeStressRating(action.session.stressBefore),
         };
       }
 
@@ -449,6 +465,7 @@ export function sessionReducer(
         actualDurationSeconds:
           action.actualDurationSeconds ??
           previousBlocksDuration + blockElapsedSeconds,
+        stressBefore: sanitizeStressRating(action.session.stressBefore),
       };
     }
   }

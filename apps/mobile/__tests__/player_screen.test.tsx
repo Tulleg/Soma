@@ -334,9 +334,9 @@ describe("BreathCircle, PlayerScreen & Heute Integration (P1.4 & P1.5)", () => {
         PLAYER_KEEP_AWAKE_TAG
       );
 
-      // Exit button returns to Heute
+      // Exit button returns to Heute without requiring biofeedback input
       await fireEvent.press(
-        view.getByRole("button", { name: "Zurück zu Heute" })
+        view.getByRole("button", { name: "Ohne Notiz beenden" })
       );
       expect(onExit).toHaveBeenCalledTimes(1);
     });

@@ -6,7 +6,7 @@ import {
   SlidersHorizontal,
   Wind,
 } from "lucide-react-native";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -14,13 +14,20 @@ import { useColorScheme } from "@/components/useColorScheme";
 import { getThemePalette } from "@/constants/theme";
 import {
   getActiveUserPlan,
+  getAllExercises,
+  getAllProgressions,
   getDatabase,
   getUserProfile,
   type AppDatabase,
+  type ExerciseRecord,
+  type ProgressionRecord,
   type UserPlanRecord,
   type UserProfileRecord,
 } from "@/db";
 import {
+  DAILY_MOOD_OPTIONS,
+  STRESS_RATING_VALUES,
+  adaptSessionForMood,
   buildStarterSessionFromDb,
   formatDurationMMSS,
   getActiveSessionState,
@@ -30,7 +37,9 @@ import {
   resolveSessionById,
   setPendingPlayerSession,
   type ActiveSessionStateRecord,
+  type DailyMood,
   type SessionDefinition,
+  type StressRating,
 } from "@/engine";
 
 export interface HeuteScreenProps {
@@ -54,6 +63,8 @@ interface HeuteDbState {
   nextPlanWeekFocus: string | null;
   nextPlanBreathRatio: string | null;
   userProfile: UserProfileRecord | null;
+  allExercises: ExerciseRecord[];
+  allProgressions: ProgressionRecord[];
 }
 
 function readHeuteDbState(injectedDb?: AppDatabase): HeuteDbState {
@@ -62,6 +73,8 @@ function readHeuteDbState(injectedDb?: AppDatabase): HeuteDbState {
     const persistedSession = getActiveSessionState(db);
     const activePlan = getActiveUserPlan(db);
     const userProfile = getUserProfile(db);
+    const allExercises = getAllExercises(db);
+    const allProgressions = getAllProgressions(db);
 
     let nextPlanSession: SessionDefinition | null = null;
     let nextPlanSessionFocus: string | null = null;
@@ -95,6 +108,8 @@ function readHeuteDbState(injectedDb?: AppDatabase): HeuteDbState {
       nextPlanWeekFocus,
       nextPlanBreathRatio,
       userProfile,
+      allExercises,
+      allProgressions,
     };
   } catch {
     return {
@@ -106,6 +121,8 @@ function readHeuteDbState(injectedDb?: AppDatabase): HeuteDbState {
       nextPlanWeekFocus: null,
       nextPlanBreathRatio: null,
       userProfile: null,
+      allExercises: [],
+      allProgressions: [],
     };
   }
 }
@@ -128,6 +145,9 @@ export default function HeuteScreen({
   const [dbState, setDbState] = useState<HeuteDbState>(() =>
     readHeuteDbState(injectedDb)
   );
+  const [selectedMood, setSelectedMood] = useState<DailyMood>("normal");
+  const [stressBefore, setStressBefore] = useState<StressRating | null>(null);
+  const [stressManuallySelected, setStressManuallySelected] = useState(false);
 
   const refreshFromDb = useCallback(() => {
     setDbState(readHeuteDbState(injectedDb));
@@ -160,6 +180,43 @@ export default function HeuteScreen({
   const activeSessionCandidate =
     dbState.nextPlanSession ?? dbState.starterSession;
 
+  const adaptedSessionResult = useMemo(() => {
+    if (!activeSessionCandidate || hasPausedSession) {
+      return null;
+    }
+    return adaptSessionForMood(
+      activeSessionCandidate,
+      selectedMood,
+      dbState.allExercises,
+      dbState.userProfile?.contraindications ?? [],
+      { progressions: dbState.allProgressions }
+    );
+  }, [
+    activeSessionCandidate,
+    hasPausedSession,
+    selectedMood,
+    dbState.allExercises,
+    dbState.allProgressions,
+    dbState.userProfile?.contraindications,
+  ]);
+
+  const effectiveSessionToStart =
+    adaptedSessionResult?.session ?? activeSessionCandidate;
+
+  const isMoodAdapted =
+    !hasPausedSession && selectedMood !== "normal" && adaptedSessionResult !== null;
+
+  const fallbackAdaptedSummary =
+    !hasPausedSession && selectedMood !== "normal" && adaptedSessionResult === null
+      ? selectedMood === "high_stress"
+        ? "Angepasst: 10 Min. · Fokus Nervensystem-Reset"
+        : "Angepasst: 10 Min. · Fokus Kompakte Kernroutine"
+      : null;
+
+  const resolvedAdaptedSummary = isMoodAdapted
+    ? adaptedSessionResult.summaryLabel
+    : fallbackAdaptedSummary;
+
   const resolvedPlanWeek = planWeek ?? dbState.activePlan?.current_week ?? 1;
 
   const resolvedPlanFocus =
@@ -168,16 +225,55 @@ export default function HeuteScreen({
     dbState.starterSession?.title ??
     "Grundlagen Atmung & Mobilität";
 
-  const resolvedSessionMinutes =
-    sessionMinutes ??
-    (activeSessionCandidate
-      ? getSessionDurationMinutes(activeSessionCandidate)
-      : 15);
+  const resolvedSessionMinutes = isMoodAdapted
+    ? adaptedSessionResult.durationMinutes
+    : (sessionMinutes ??
+      (activeSessionCandidate
+        ? getSessionDurationMinutes(activeSessionCandidate)
+        : 15));
 
-  const resolvedHeroDescription =
-    dbState.nextPlanSession && dbState.nextPlanSessionFocus
+  const resolvedBreathRatio = useMemo(() => {
+    if (hasPausedSession) {
+      return null;
+    }
+    if (isMoodAdapted) {
+      return (
+        adaptedSessionResult.session.blocks.find(
+          (block) => block.breathRatio !== null
+        )?.breathRatio ?? null
+      );
+    }
+    return dbState.nextPlanBreathRatio;
+  }, [
+    hasPausedSession,
+    isMoodAdapted,
+    adaptedSessionResult,
+    dbState.nextPlanBreathRatio,
+  ]);
+
+  const resolvedHeroDescription = isMoodAdapted
+    ? selectedMood === "high_stress"
+      ? "Anstrengende Haltungen sind heute pausiert — ruhige Atemführung und gezielte Entspannung stehen im Fokus."
+      : "Kompakt gekürzte Kernsequenz mit mindestens einer Atem- und einer Fokusübung für wenig Zeit."
+    : dbState.nextPlanSession && dbState.nextPlanSessionFocus
       ? dbState.nextPlanSessionFocus
       : "Geführte Atemregulation, ruhige Gelenkmobilisation und bewusste Entspannung — vollständig offline verfügbar.";
+
+  const handleSelectMood = (mood: DailyMood) => {
+    setSelectedMood(mood);
+    if (mood === "high_stress") {
+      if (!stressManuallySelected || stressBefore === null) {
+        setStressBefore(4);
+      }
+    } else if (!stressManuallySelected) {
+      setStressBefore(null);
+    }
+  };
+
+  const handleToggleStressBefore = (rating: StressRating) => {
+    setStressManuallySelected(true);
+    setStressBefore((prev) => (prev === rating ? null : rating));
+  };
 
   const ctaLabel = resolvedPausedLabel
     ? `Fortsetzen bei ${resolvedPausedLabel}`
@@ -211,8 +307,11 @@ export default function HeuteScreen({
         return;
       }
 
-      if (dbState.nextPlanSession) {
-        setPendingPlayerSession(dbState.nextPlanSession);
+      if (effectiveSessionToStart) {
+        setPendingPlayerSession({
+          ...effectiveSessionToStart,
+          stressBefore,
+        });
         router?.push("/player");
         return;
       }
@@ -220,7 +319,17 @@ export default function HeuteScreen({
       const starter =
         dbState.starterSession ?? buildStarterSessionFromDb(db);
       if (starter) {
-        setPendingPlayerSession(starter);
+        const adaptedStarter = adaptSessionForMood(
+          starter,
+          selectedMood,
+          dbState.allExercises,
+          dbState.userProfile?.contraindications ?? [],
+          { progressions: dbState.allProgressions }
+        );
+        setPendingPlayerSession({
+          ...adaptedStarter.session,
+          stressBefore,
+        });
       }
       router?.push("/player");
     } catch {
@@ -284,27 +393,40 @@ export default function HeuteScreen({
                 Tagesfokus · Woche {resolvedPlanWeek}
               </Text>
             </View>
-            {dbState.nextPlanBreathRatio && !hasPausedSession ? (
+            {resolvedBreathRatio && !hasPausedSession ? (
               <View className="self-start rounded-full border border-border-subtle bg-canvas px-3 py-1.5">
                 <Text
                   testID="heute-breath-ratio-badge"
                   className="font-sans-medium text-xs text-secondary"
                   style={{ fontVariant: ["tabular-nums"] }}
                 >
-                  Takt {dbState.nextPlanBreathRatio}
+                  Takt {resolvedBreathRatio}
                 </Text>
               </View>
             ) : null}
           </View>
 
           <Text
+            testID="heute-hero-title"
             className="mt-4 font-serif-semibold text-2xl leading-8 text-primary"
             style={{ fontVariant: ["tabular-nums"] }}
           >
             Deine heutige Einheit · {resolvedSessionMinutes} Min.
           </Text>
 
-          {dbState.nextPlanSession?.title && !hasPausedSession ? (
+          {resolvedAdaptedSummary ? (
+            <View className="mt-2 self-start rounded-2xl bg-brand-soft px-3.5 py-1.5">
+              <Text
+                testID="heute-adapted-summary"
+                className="font-sans-medium text-xs text-brand-primary"
+                style={{ fontVariant: ["tabular-nums"] }}
+              >
+                {resolvedAdaptedSummary}
+              </Text>
+            </View>
+          ) : null}
+
+          {!isMoodAdapted && dbState.nextPlanSession?.title && !hasPausedSession ? (
             <Text
               testID="heute-plan-session-title"
               className="mt-1.5 font-sans-medium text-sm text-primary"
@@ -410,6 +532,81 @@ export default function HeuteScreen({
               Nach Ziel &amp; Kategorie filtern
             </Text>
           </Pressable>
+        </View>
+
+        {/* Tagesform-Check (DESIGN_SYSTEM.md Abschnitt 3A): schmale, ruhige Zeile */}
+        <View
+          testID="heute-daily-mood-section"
+          className="mt-5 rounded-3xl border border-border-subtle bg-surface p-5"
+        >
+          <Text className="font-sans-medium text-xs uppercase tracking-wider text-secondary">
+            Tagesform
+          </Text>
+
+          <View className="mt-3 flex-row gap-2.5">
+            {DAILY_MOOD_OPTIONS.map((option) => {
+              const isSelected = selectedMood === option.value;
+              return (
+                <Pressable
+                  key={option.value}
+                  testID={`heute-mood-chip-${option.value}`}
+                  accessibilityRole="button"
+                  accessibilityLabel={option.label}
+                  accessibilityState={{ selected: isSelected }}
+                  onPress={() => handleSelectMood(option.value)}
+                  className={`flex-1 items-center justify-center rounded-2xl border px-3 py-2.5 active:opacity-85 ${
+                    isSelected
+                      ? "border-brand-primary bg-brand-soft"
+                      : "border-border-subtle bg-canvas"
+                  }`}
+                >
+                  <Text
+                    className={`font-sans-medium text-xs ${
+                      isSelected ? "text-brand-primary" : "text-secondary"
+                    }`}
+                  >
+                    {option.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
+          {/* Optionaler 1-Tipp-Wert für stress_before (1–5) */}
+          <View className="mt-3.5 flex-row items-center justify-between border-t border-border-subtle pt-3">
+            <Text className="font-sans text-xs text-secondary">
+              Stresslevel davor (optional)
+            </Text>
+            <View className="flex-row items-center gap-1.5">
+              {STRESS_RATING_VALUES.map((rating) => {
+                const isSelected = stressBefore === rating;
+                return (
+                  <Pressable
+                    key={rating}
+                    testID={`heute-stress-before-${rating}`}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Stresslevel davor ${rating}`}
+                    accessibilityState={{ selected: isSelected }}
+                    onPress={() => handleToggleStressBefore(rating)}
+                    className={`h-8 w-8 items-center justify-center rounded-full border active:opacity-80 ${
+                      isSelected
+                        ? "border-brand-primary bg-brand-soft"
+                        : "border-border-subtle bg-canvas"
+                    }`}
+                  >
+                    <Text
+                      className={`font-sans-medium text-xs ${
+                        isSelected ? "text-brand-primary" : "text-secondary"
+                      }`}
+                      style={{ fontVariant: ["tabular-nums"] }}
+                    >
+                      {rating}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
