@@ -133,3 +133,46 @@ Das Skript `pipeline/generate_audio_assets.py` erzeugt einmalig alle lokalen `.w
      --force
    ```
    *(Alternativ kann der Modellpfad als `PIPER_MODEL_PATH` gesetzt oder optional `--provider openai` mit der Umgebungsvariable `OPENAI_API_KEY` genutzt werden.)*
+
+## Phase 3.4: App-Branding, EAS Cloud-Builds & Google Play Store
+
+Alle Play-Store-Unterlagen liegen sofort nutzbar unter `docs/play-store/`:
+- `docs/play-store/STORE_LISTING_DE.md` — Compliance-geprüfter App-Titel, Kurz- & Langbeschreibung (Deutsch)
+- `docs/play-store/PRIVACY_POLICY_DE.md` — DSGVO-Datenschutzerklärung inkl. direkt hostbarer HTML-Vorlage
+- `docs/play-store/RELEASE_CHECKLIST.md` — Schritt-für-Schritt-Checkliste für Google Play Console & 14-tägiges Closed Testing
+
+> **Hinweis zum Package-Namen:** In `apps/mobile/app.json` ist aktuell `de.atemfokus.app` (`android.package` & `ios.bundleIdentifier`) als sauberer Platzhalter eingetragen. Prüfe bzw. passe ihn vor dem allerersten Upload in die Google Play Console final an.
+
+1. **Minimalistische App-Icons & Splash-Grafiken neu generieren (optional, Pure Python ohne Zusatzpakete):**
+   ```bash
+   pipeline/.venv/bin/python pipeline/generate_brand_assets.py
+   ```
+
+2. **EAS CLI anmelden & Projekt einmalig verknüpfen:**
+   ```bash
+   cd apps/mobile
+   npx eas-cli login
+   npx eas-cli init
+   ```
+
+3. **EAS Builds für alle 3 Profile aus `apps/mobile/eas.json` starten:**
+   ```bash
+   cd apps/mobile
+
+   # 1. Development Client (lokales Debuggen nativer Module wie react-native-track-player)
+   npx eas-cli build --platform android --profile development
+
+   # 2. Preview APK (direkt auf das eigene Android-Handy installieren & testen)
+   npx eas-cli build --platform android --profile preview
+
+   # 3. Production App Bundle (.aab für Google Play Console & Closed Testing, autoIncrement aktiv)
+   npx eas-cli build --platform android --profile production
+   ```
+
+4. **Vor jedem Build lokal gegenprüfen:**
+   ```bash
+   cd apps/mobile
+   npx tsc --noEmit
+   npm test
+   npx expo-doctor
+   ```

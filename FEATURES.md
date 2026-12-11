@@ -42,7 +42,7 @@ Status-Legende: `[ ]` Offen | `[~]` In Arbeit | `[x]` Abgeschlossen
 
 - [x] **P3.1 & P3.3 TTS-Batch-Generator & Takt-Signale:** Einmaliges Skript zur Generierung lokaler Audio-Snippets für alle Übungsnamen (`audio_asset_key`) und sanfter Takt-Signale.
 - [x] **P3.2 Background-Audio:** Integration von `react-native-track-player` inkl. Foreground Service, Sperrbildschirm-Steuerung und Bluetooth-Kopfhörer-Pause/Play.
-- [ ] **P3.4 EAS & Play Store Prep:** EAS-Build-Profil (`.aab` & `.apk`), App-Icon, Datenschutz-Seite, Store-Texte (Compliance-geprüft) und Start der 14-tägigen Closed-Testing-Phase.
+- [x] **P3.4 EAS & Play Store Prep:** EAS-Build-Profil (`.aab` & `.apk`), App-Icon, Datenschutz-Seite, Store-Texte (Compliance-geprüft) und Start der 14-tägigen Closed-Testing-Phase.
 
 ---
 

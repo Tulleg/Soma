@@ -1,14 +1,16 @@
 {
   "expo": {
-    "name": "Atem & Mobilität",
-    "slug": "yoga-breath-mobile",
+    "name": "Atemfokus",
+    "slug": "atemfokus",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "yogabreath",
+    "scheme": "atemfokus",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
+      "bundleIdentifier": "de.atemfokus.app",
+      "buildNumber": "1",
       "infoPlist": {
         "UIBackgroundModes": [
           "audio"
@@ -16,6 +18,8 @@
       }
     },
     "android": {
+      "package": "de.atemfokus.app",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#F8F7F4",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -40,9 +44,11 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#F8F7F4",
           "dark": {
+            "image": "./assets/images/splash-icon-dark.png",
             "backgroundColor": "#121715"
           }
         }
