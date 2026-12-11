@@ -61,7 +61,7 @@ Alle Skripte laufen im virtuellen Python-Environment unter `pipeline/.venv`:
    npm test
    ```
 
-> **Hinweis zur Wissensdatenbank:** Die lokale App lädt `apps/mobile/assets/data/yoga_knowledge_base.json` vollständig offline und befüllt beim App-Start idempotent die lokale SQLite-Datenbank (`yoga_app.db`) inkl. der 4 Standard-Atemtimer-Presets.
+> **Hinweis zur Wissensdatenbank & Plan-API:** Die lokale App lädt `apps/mobile/assets/data/yoga_knowledge_base.json` vollständig offline und befüllt beim App-Start idempotent die lokale SQLite-Datenbank (`yoga_app.db`) inkl. der 4 Standard-Atemtimer-Presets. Für die Plan-Generierung ruft die App `POST /api/generate-plan` über `EXPO_PUBLIC_API_URL` (Standard: `http://localhost:3000`, z. B. `EXPO_PUBLIC_API_URL=http://localhost:3001` für das lokale Backend) auf — ist das Backend nicht erreichbar, erstellt der eingebaute deterministische Offline-Fallback sofort lokal aus SQLite einen Kontraindikations-gefilterten 4-Wochen-Plan.
 
 ## Phase 2: KI-Plan-Backend (`apps/api`, Hono + Zod + Vitest)
 

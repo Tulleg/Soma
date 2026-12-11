@@ -7,14 +7,17 @@ import {
   useState,
 } from "react";
 
-import { getDatabase, type AppDatabase } from "@/db";
+import { getActiveUserPlan, getDatabase, type AppDatabase } from "@/db";
 import {
   INITIAL_SESSION_STATE,
   clearActiveSessionState,
+  evaluateWeeklyProgression,
   getActiveSessionState,
   getCurrentBlock,
   getCurrentBreathPattern,
   getCurrentBreathPhase,
+  getSessionLogs,
+  parsePlanSessionId,
   recordCompletedSession,
   saveSessionStateSnapshot,
   sessionReducer,
@@ -26,6 +29,7 @@ import {
   type SessionDefinition,
   type SessionLogRecord,
   type SessionState,
+  type WeeklyProgressionResult,
 } from "@/engine";
 
 const DEFAULT_TICK_POLL_MS = 250;
@@ -48,6 +52,7 @@ export interface UseSessionPlayerResult {
   breathPhase: BreathPhaseState | null;
   persistedSession: ActiveSessionStateRecord | null;
   lastCompletedLog: SessionLogRecord | null;
+  lastProgressionResult: WeeklyProgressionResult | null;
   loadSession: (session: SessionDefinition) => void;
   start: () => void;
   pause: () => void;
@@ -92,6 +97,8 @@ export function useSessionPlayer(
     );
   const [lastCompletedLog, setLastCompletedLog] =
     useState<SessionLogRecord | null>(null);
+  const [lastProgressionResult, setLastProgressionResult] =
+    useState<WeeklyProgressionResult | null>(null);
 
   const nowRef = useRef(now);
   nowRef.current = now;
@@ -157,6 +164,20 @@ export function useSessionPlayer(
           completed_at: nowIso,
           actual_duration_seconds: state.actualDurationSeconds,
         });
+        if (state.mode === "plan") {
+          const parsedPlanRef = parsePlanSessionId(state.sessionId);
+          const targetPlanId =
+            parsedPlanRef?.planId ?? getActiveUserPlan(resolvedDb)?.plan_id;
+          if (targetPlanId) {
+            const allLogs = getSessionLogs(resolvedDb);
+            const progressionResult = evaluateWeeklyProgression(
+              targetPlanId,
+              allLogs,
+              { db: resolvedDb }
+            );
+            setLastProgressionResult(progressionResult);
+          }
+        }
         setLastCompletedLog(log);
         setPersistedSession(null);
       }
@@ -194,6 +215,7 @@ export function useSessionPlayer(
 
   const loadSession = useCallback((session: SessionDefinition) => {
     setLastCompletedLog(null);
+    setLastProgressionResult(null);
     dispatch({ type: "LOAD_SESSION", session });
   }, []);
 
@@ -264,6 +286,7 @@ export function useSessionPlayer(
     breathPhase,
     persistedSession,
     lastCompletedLog,
+    lastProgressionResult,
     loadSession,
     start,
     pause,

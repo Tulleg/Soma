@@ -1,17 +1,20 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, sql } from "drizzle-orm";
 
 import {
   course_templates,
   custom_timer_presets,
   exercises,
   progressions,
+  user_plans,
   user_profile,
 } from "./schema";
 import type { AppDatabase } from "./seed";
 import {
   CustomTimerPresetSchema,
+  GeneratedPlanSchema,
   UserProfileInputSchema,
   type ExerciseCategory,
+  type GeneratedPlan,
   type Goal,
   type SessionMinutes,
   type TimerTargetType,
@@ -73,6 +76,14 @@ export interface SaveUserProfileInput {
   level: UserLevel;
   contraindications: readonly string[];
   disclaimerAcceptedAt: string;
+}
+
+export interface UserPlanRecord {
+  plan_id: string;
+  created_at: string;
+  total_weeks: number;
+  current_week: number;
+  plan: GeneratedPlan;
 }
 
 export interface ExerciseFilter {
@@ -199,6 +210,14 @@ export function getProgressionsForExercise(
     .from(progressions)
     .where(eq(progressions.exercise_id, exerciseId))
     .orderBy(asc(progressions.week_number))
+    .all();
+}
+
+export function getAllProgressions(db: AppDatabase): ProgressionRecord[] {
+  return db
+    .select()
+    .from(progressions)
+    .orderBy(asc(progressions.exercise_id), asc(progressions.week_number))
     .all();
 }
 
@@ -521,4 +540,160 @@ export function saveUserProfile(
   }
 
   return saved;
+}
+
+function parseUserPlanRow(
+  row: typeof user_plans.$inferSelect
+): UserPlanRecord | null {
+  try {
+    const rawParsed: unknown = JSON.parse(row.plan_json);
+    const validated = GeneratedPlanSchema.safeParse(rawParsed);
+    if (!validated.success) {
+      return null;
+    }
+
+    const totalWeeks = Math.max(1, validated.data.total_weeks);
+    const safeCurrentWeek = Math.min(
+      totalWeeks,
+      Math.max(1, Math.floor(row.current_week))
+    );
+
+    const syncedPlan: GeneratedPlan = {
+      ...validated.data,
+      plan_id: row.plan_id,
+      created_at: row.created_at,
+      total_weeks: totalWeeks,
+      current_week: safeCurrentWeek,
+    };
+
+    return {
+      plan_id: row.plan_id,
+      created_at: row.created_at,
+      total_weeks: totalWeeks,
+      current_week: safeCurrentWeek,
+      plan: syncedPlan,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Speichert einen Zod-validierten Mehrwochenplan in SQLite (`user_plans`).
+ * Bei erneutem Speichern derselben `plan_id` wird der Datensatz atomar aktualisiert.
+ */
+export function saveUserPlan(
+  db: AppDatabase,
+  plan: GeneratedPlan
+): UserPlanRecord {
+  const validated = GeneratedPlanSchema.parse(plan);
+
+  const rowPayload = {
+    plan_id: validated.plan_id,
+    created_at: validated.created_at,
+    total_weeks: validated.total_weeks,
+    current_week: validated.current_week,
+    plan_json: JSON.stringify(validated),
+  };
+
+  db.insert(user_plans)
+    .values(rowPayload)
+    .onConflictDoUpdate({
+      target: user_plans.plan_id,
+      set: {
+        created_at: rowPayload.created_at,
+        total_weeks: rowPayload.total_weeks,
+        current_week: rowPayload.current_week,
+        plan_json: rowPayload.plan_json,
+      },
+    })
+    .run();
+
+  return {
+    plan_id: validated.plan_id,
+    created_at: validated.created_at,
+    total_weeks: validated.total_weeks,
+    current_week: validated.current_week,
+    plan: validated,
+  };
+}
+
+/**
+ * Liefert den zuletzt erstellten, aktiven Wochenplan aus `user_plans`
+ * (oder `null`, falls noch kein valider Plan existiert).
+ */
+export function getActiveUserPlan(db: AppDatabase): UserPlanRecord | null {
+  const rows = db
+    .select()
+    .from(user_plans)
+    .orderBy(desc(user_plans.created_at), desc(sql`rowid`))
+    .all();
+
+  for (const row of rows) {
+    const parsed = parseUserPlanRow(row);
+    if (parsed) {
+      return parsed;
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Lädt einen konkreten Wochenplan anhand seiner `plan_id` aus `user_plans`.
+ */
+export function getUserPlanById(
+  db: AppDatabase,
+  planId: string
+): UserPlanRecord | null {
+  const row = db
+    .select()
+    .from(user_plans)
+    .where(eq(user_plans.plan_id, planId))
+    .get();
+
+  if (!row) {
+    return null;
+  }
+
+  return parseUserPlanRow(row);
+}
+
+/**
+ * Aktualisiert `current_week` (sicher gekappt auf `[1, total_weeks]`) für einen
+ * gespeicherten Wochenplan in SQLite (`user_plans`) und synchronisiert `plan_json`.
+ */
+export function updateUserPlanCurrentWeek(
+  db: AppDatabase,
+  planId: string,
+  nextWeek: number
+): UserPlanRecord | null {
+  const existing = getUserPlanById(db, planId);
+  if (!existing) {
+    return null;
+  }
+
+  const clampedWeek = Math.min(
+    existing.total_weeks,
+    Math.max(1, Math.floor(nextWeek))
+  );
+
+  const updatedPlan: GeneratedPlan = {
+    ...existing.plan,
+    current_week: clampedWeek,
+  };
+
+  db.update(user_plans)
+    .set({
+      current_week: clampedWeek,
+      plan_json: JSON.stringify(updatedPlan),
+    })
+    .where(eq(user_plans.plan_id, planId))
+    .run();
+
+  return {
+    ...existing,
+    current_week: clampedWeek,
+    plan: updatedPlan,
+  };
 }

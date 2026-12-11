@@ -2,6 +2,7 @@ import { useRouter } from "expo-router";
 import { ArrowLeft, Check, Plus, ShieldCheck, X } from "lucide-react-native";
 import { type ComponentRef, useMemo, useRef, useState } from "react";
 import {
+  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -40,12 +41,22 @@ import {
   toggleGoalSelection,
   type OnboardingStep,
 } from "@/engine";
+import {
+  generateAndSavePlan,
+  type GenerateAndSavePlanResult,
+  type PlanApiOptions,
+} from "@/services/planApi";
 
 export interface OnboardingScreenProps {
   /** Optionale Drizzle-DB-Instanz (Standard: lokale Expo-SQLite-Instanz). */
   db?: AppDatabase;
+  /** Optionale API-Optionen für die Plan-Generierung (z. B. für Tests). */
+  planApiOptions?: PlanApiOptions;
   /** Optionaler Abschluss-Callback (Standard: Navigation zurück zu Heute). */
-  onComplete?: (profile: UserProfileRecord) => void;
+  onComplete?: (
+    profile: UserProfileRecord,
+    planResult?: GenerateAndSavePlanResult
+  ) => void;
   /** Optionaler Abbruch-/Zurück-Callback auf Schritt 1 (Standard: router.back()). */
   onClose?: () => void;
 }
@@ -61,6 +72,7 @@ function readExistingProfile(injectedDb?: AppDatabase): UserProfileRecord | null
 
 export default function OnboardingScreen({
   db: injectedDb,
+  planApiOptions,
   onComplete,
   onClose,
 }: OnboardingScreenProps = {}) {
@@ -92,6 +104,7 @@ export default function OnboardingScreen({
     null
   );
   const [disclaimerAccepted, setDisclaimerAccepted] = useState(false);
+  const [isGeneratingPlan, setIsGeneratingPlan] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
   const progressPercent = Math.round((step / ONBOARDING_TOTAL_STEPS) * 100);
@@ -225,8 +238,9 @@ export default function OnboardingScreen({
     }
   };
 
-  const handleFinish = () => {
+  const handleFinish = async () => {
     if (
+      isGeneratingPlan ||
       !disclaimerAccepted ||
       selectedGoals.length === 0 ||
       selectedMinutes === null ||
@@ -234,6 +248,9 @@ export default function OnboardingScreen({
     ) {
       return;
     }
+
+    setIsGeneratingPlan(true);
+    setSaveError(null);
 
     try {
       const db = injectedDb ?? getDatabase();
@@ -245,18 +262,24 @@ export default function OnboardingScreen({
         disclaimerAcceptedAt: new Date().toISOString(),
       });
 
-      setSaveError(null);
+      const planResult = await generateAndSavePlan(
+        db,
+        savedProfile,
+        planApiOptions
+      );
 
       if (onComplete) {
-        onComplete(savedProfile);
+        onComplete(savedProfile, planResult);
         return;
       }
 
       router?.replace("/(tabs)");
     } catch {
       setSaveError(
-        "Profil konnte nicht gespeichert werden. Bitte prüfe deine Angaben und versuche es erneut."
+        "Profil oder Wochenplan konnte nicht erstellt werden. Bitte prüfe deine Angaben und versuche es erneut."
       );
+    } finally {
+      setIsGeneratingPlan(false);
     }
   };
 
@@ -857,6 +880,28 @@ export default function OnboardingScreen({
                 </View>
               </View>
 
+              {isGeneratingPlan ? (
+                <View
+                  testID="onboarding-generating-state"
+                  className="mt-4 flex-row items-center rounded-3xl border border-brand-primary bg-brand-soft p-4"
+                >
+                  <ActivityIndicator
+                    size="small"
+                    color={palette.brandPrimary}
+                    style={{ marginRight: 12 }}
+                  />
+                  <View className="flex-1">
+                    <Text className="font-sans-semibold text-sm text-brand-primary">
+                      Wochenplan wird zusammengestellt
+                    </Text>
+                    <Text className="mt-0.5 font-sans text-xs text-secondary">
+                      Übungen und Progressionsstufen werden auf dein Profil und
+                      deine Sicherheitshinweise abgestimmt.
+                    </Text>
+                  </View>
+                </View>
+              ) : null}
+
               {saveError ? (
                 <Text
                   testID="onboarding-save-error"
@@ -877,8 +922,11 @@ export default function OnboardingScreen({
                 testID="onboarding-back-button"
                 accessibilityRole="button"
                 accessibilityLabel="Zurück"
+                disabled={isGeneratingPlan}
                 onPress={handleBack}
-                className="rounded-2xl border border-border-subtle bg-surface px-5 py-4 active:opacity-80"
+                className={`rounded-2xl border border-border-subtle bg-surface px-5 py-4 active:opacity-80 ${
+                  isGeneratingPlan ? "opacity-40" : ""
+                }`}
               >
                 <Text className="font-sans-semibold text-base text-primary">
                   Zurück
@@ -906,16 +954,34 @@ export default function OnboardingScreen({
               <Pressable
                 testID="onboarding-submit-button"
                 accessibilityRole="button"
-                accessibilityLabel="Profil speichern & Plan vorbereiten"
-                accessibilityState={{ disabled: !canProceed }}
-                disabled={!canProceed}
-                onPress={handleFinish}
-                className={`flex-1 items-center justify-center rounded-2xl bg-brand-primary px-5 py-4 active:opacity-90 ${
-                  !canProceed ? "opacity-40" : ""
+                accessibilityLabel={
+                  isGeneratingPlan
+                    ? "Wochenplan wird erstellt"
+                    : "Profil speichern & Plan erstellen"
+                }
+                accessibilityState={{
+                  disabled: !canProceed || isGeneratingPlan,
+                  busy: isGeneratingPlan,
+                }}
+                disabled={!canProceed || isGeneratingPlan}
+                onPress={() => {
+                  void handleFinish();
+                }}
+                className={`flex-1 flex-row items-center justify-center rounded-2xl bg-brand-primary px-5 py-4 active:opacity-90 ${
+                  !canProceed || isGeneratingPlan ? "opacity-40" : ""
                 }`}
               >
+                {isGeneratingPlan ? (
+                  <ActivityIndicator
+                    size="small"
+                    color={palette.bgCanvas}
+                    style={{ marginRight: 10 }}
+                  />
+                ) : null}
                 <Text className="font-sans-semibold text-base text-bg-canvas">
-                  Profil speichern &amp; Plan vorbereiten
+                  {isGeneratingPlan
+                    ? "Wochenplan wird erstellt …"
+                    : "Profil speichern & Plan erstellen"}
                 </Text>
               </Pressable>
             )}

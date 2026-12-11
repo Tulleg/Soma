@@ -1,12 +1,18 @@
 import {
+  getActiveUserPlan,
   getCourseTemplates,
   getExerciseById,
   getProgressionsForExercise,
   getTimerPresets,
+  getUserPlanById,
   type AppDatabase,
 } from "@/db";
 import type { SessionMode } from "@/db/validation";
 
+import {
+  buildPlanSessionDefinition,
+  parsePlanSessionId,
+} from "./progressionEngine";
 import {
   DEFAULT_TRANSITION_SECONDS,
   createFreeTimerSession,
@@ -177,6 +183,34 @@ export function resolveSessionById(
   mode: SessionMode
 ): SessionDefinition | null {
   if (mode === "plan") {
+    const parsedPlanSession = parsePlanSessionId(sessionId);
+    const candidatePlan = parsedPlanSession
+      ? (getUserPlanById(db, parsedPlanSession.planId) ?? getActiveUserPlan(db))
+      : getActiveUserPlan(db);
+
+    if (candidatePlan) {
+      const targetSessionId = parsedPlanSession?.sessionId ?? sessionId;
+      for (const week of candidatePlan.plan.weeks) {
+        const matchedSession = week.sessions.find(
+          (session) => session.session_id === targetSessionId
+        );
+        if (matchedSession) {
+          const built = buildPlanSessionDefinition(
+            db,
+            candidatePlan,
+            week.week_number,
+            matchedSession
+          );
+          if (built) {
+            return {
+              ...built,
+              sessionId,
+            };
+          }
+        }
+      }
+    }
+
     const templateId = sessionId.startsWith("plan_")
       ? sessionId.slice("plan_".length)
       : sessionId;

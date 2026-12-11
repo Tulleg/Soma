@@ -13,16 +13,20 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useColorScheme } from "@/components/useColorScheme";
 import { getThemePalette } from "@/constants/theme";
 import {
+  getActiveUserPlan,
   getDatabase,
   getUserProfile,
   type AppDatabase,
+  type UserPlanRecord,
   type UserProfileRecord,
 } from "@/db";
 import {
   buildStarterSessionFromDb,
   formatDurationMMSS,
   getActiveSessionState,
+  getNextPlanSessionDefinition,
   getSessionDurationMinutes,
+  getSessionLogs,
   resolveSessionById,
   setPendingPlayerSession,
   type ActiveSessionStateRecord,
@@ -44,6 +48,11 @@ export interface HeuteScreenProps {
 interface HeuteDbState {
   persistedSession: ActiveSessionStateRecord | null;
   starterSession: SessionDefinition | null;
+  activePlan: UserPlanRecord | null;
+  nextPlanSession: SessionDefinition | null;
+  nextPlanSessionFocus: string | null;
+  nextPlanWeekFocus: string | null;
+  nextPlanBreathRatio: string | null;
   userProfile: UserProfileRecord | null;
 }
 
@@ -51,16 +60,58 @@ function readHeuteDbState(injectedDb?: AppDatabase): HeuteDbState {
   try {
     const db = injectedDb ?? getDatabase();
     const persistedSession = getActiveSessionState(db);
-    const starterSession = buildStarterSessionFromDb(db);
+    const activePlan = getActiveUserPlan(db);
     const userProfile = getUserProfile(db);
-    return { persistedSession, starterSession, userProfile };
+
+    let nextPlanSession: SessionDefinition | null = null;
+    let nextPlanSessionFocus: string | null = null;
+    let nextPlanWeekFocus: string | null = null;
+    let nextPlanBreathRatio: string | null = null;
+
+    if (activePlan) {
+      const logs = getSessionLogs(db);
+      const next = getNextPlanSessionDefinition(db, activePlan, logs);
+      if (next) {
+        nextPlanSession = next.sessionDefinition;
+        nextPlanSessionFocus = next.planSession.focus;
+        nextPlanWeekFocus = next.weekFocus;
+        nextPlanBreathRatio =
+          next.sessionDefinition.blocks.find(
+            (block) => block.breathRatio !== null
+          )?.breathRatio ?? null;
+      }
+    }
+
+    const starterSession = nextPlanSession
+      ? null
+      : buildStarterSessionFromDb(db);
+
+    return {
+      persistedSession,
+      starterSession,
+      activePlan,
+      nextPlanSession,
+      nextPlanSessionFocus,
+      nextPlanWeekFocus,
+      nextPlanBreathRatio,
+      userProfile,
+    };
   } catch {
-    return { persistedSession: null, starterSession: null, userProfile: null };
+    return {
+      persistedSession: null,
+      starterSession: null,
+      activePlan: null,
+      nextPlanSession: null,
+      nextPlanSessionFocus: null,
+      nextPlanWeekFocus: null,
+      nextPlanBreathRatio: null,
+      userProfile: null,
+    };
   }
 }
 
 export default function HeuteScreen({
-  planWeek = 1,
+  planWeek,
   planFocus,
   sessionMinutes,
   pausedRemainingLabel,
@@ -106,16 +157,27 @@ export default function HeuteScreen({
         ? formatDurationMMSS(persisted.remaining_seconds)
         : null;
 
+  const activeSessionCandidate =
+    dbState.nextPlanSession ?? dbState.starterSession;
+
+  const resolvedPlanWeek = planWeek ?? dbState.activePlan?.current_week ?? 1;
+
   const resolvedPlanFocus =
     planFocus ??
+    dbState.nextPlanWeekFocus ??
     dbState.starterSession?.title ??
     "Grundlagen Atmung & Mobilität";
 
   const resolvedSessionMinutes =
     sessionMinutes ??
-    (dbState.starterSession
-      ? getSessionDurationMinutes(dbState.starterSession)
+    (activeSessionCandidate
+      ? getSessionDurationMinutes(activeSessionCandidate)
       : 15);
+
+  const resolvedHeroDescription =
+    dbState.nextPlanSession && dbState.nextPlanSessionFocus
+      ? dbState.nextPlanSessionFocus
+      : "Geführte Atemregulation, ruhige Gelenkmobilisation und bewusste Entspannung — vollständig offline verfügbar.";
 
   const ctaLabel = resolvedPausedLabel
     ? `Fortsetzen bei ${resolvedPausedLabel}`
@@ -146,6 +208,12 @@ export default function HeuteScreen({
             mode: persisted.mode,
           },
         });
+        return;
+      }
+
+      if (dbState.nextPlanSession) {
+        setPendingPlayerSession(dbState.nextPlanSession);
+        router?.push("/player");
         return;
       }
 
@@ -193,8 +261,12 @@ export default function HeuteScreen({
       >
         {/* Header: Kurze, nüchterne Begrüßung + aktuelle Plan-Woche */}
         <View className="mb-8">
-          <Text className="font-sans-medium text-sm tracking-wide text-secondary">
-            Woche {planWeek} · {resolvedPlanFocus}
+          <Text
+            testID="heute-week-header"
+            className="font-sans-medium text-sm tracking-wide text-secondary"
+            style={{ fontVariant: ["tabular-nums"] }}
+          >
+            Woche {resolvedPlanWeek} · {resolvedPlanFocus}
           </Text>
           <Text className="mt-1.5 font-serif-semibold text-3xl text-primary">
             Heute
@@ -203,10 +275,26 @@ export default function HeuteScreen({
 
         {/* Hero-Fokus-Karte */}
         <View className="rounded-3xl border border-border-subtle bg-surface p-6">
-          <View className="self-start rounded-full bg-brand-soft px-3.5 py-1.5">
-            <Text className="font-sans-medium text-xs text-brand-primary">
-              Tagesfokus · Woche {planWeek}
-            </Text>
+          <View className="flex-row flex-wrap items-center gap-2">
+            <View className="self-start rounded-full bg-brand-soft px-3.5 py-1.5">
+              <Text
+                className="font-sans-medium text-xs text-brand-primary"
+                style={{ fontVariant: ["tabular-nums"] }}
+              >
+                Tagesfokus · Woche {resolvedPlanWeek}
+              </Text>
+            </View>
+            {dbState.nextPlanBreathRatio && !hasPausedSession ? (
+              <View className="self-start rounded-full border border-border-subtle bg-canvas px-3 py-1.5">
+                <Text
+                  testID="heute-breath-ratio-badge"
+                  className="font-sans-medium text-xs text-secondary"
+                  style={{ fontVariant: ["tabular-nums"] }}
+                >
+                  Takt {dbState.nextPlanBreathRatio}
+                </Text>
+              </View>
+            ) : null}
           </View>
 
           <Text
@@ -216,9 +304,17 @@ export default function HeuteScreen({
             Deine heutige Einheit · {resolvedSessionMinutes} Min.
           </Text>
 
+          {dbState.nextPlanSession?.title && !hasPausedSession ? (
+            <Text
+              testID="heute-plan-session-title"
+              className="mt-1.5 font-sans-medium text-sm text-primary"
+            >
+              {dbState.nextPlanSession.title}
+            </Text>
+          ) : null}
+
           <Text className="mt-2 font-sans text-sm leading-6 text-secondary">
-            Geführte Atemregulation, ruhige Gelenkmobilisation und bewusste
-            Entspannung — vollständig offline verfügbar.
+            {resolvedHeroDescription}
           </Text>
 
           <Pressable

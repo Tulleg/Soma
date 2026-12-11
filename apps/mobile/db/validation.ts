@@ -213,3 +213,113 @@ export const UserProfileInputSchema = z.object({
   disclaimerAcceptedAt: IsoTimestampSchema,
 });
 export type UserProfileInput = z.infer<typeof UserProfileInputSchema>;
+
+export const ALLOWED_PLAN_GENERATOR_MODES = [
+  "llm",
+  "offline_fallback",
+] as const;
+
+export const PlanGeneratorModeSchema = z.enum(ALLOWED_PLAN_GENERATOR_MODES);
+export type PlanGeneratorMode = z.infer<typeof PlanGeneratorModeSchema>;
+
+export const GeneratePlanRequestSchema = z.object({
+  goals: z
+    .array(GoalSchema)
+    .min(1, "Mindestens ein Ziel (goals) muss angegeben werden.")
+    .transform((items) => Array.from(new Set(items))),
+  sessionMinutes: SessionMinutesSchema,
+  level: UserLevelSchema,
+  contraindications: z
+    .array(
+      z
+        .string()
+        .trim()
+        .min(1, "Kontraindikationen dürfen keine leeren Einträge enthalten.")
+    )
+    .default([])
+    .transform((items) => Array.from(new Set(items))),
+});
+export type GeneratePlanRequest = z.infer<typeof GeneratePlanRequestSchema>;
+
+export const PlanBlockSchema = z.object({
+  exercise_id: SnakeCaseIdSchema,
+  duration_seconds: z.number().int().min(30).max(3600),
+  breath_ratio: BreathRatioSchema.nullable(),
+});
+export type PlanBlock = z.infer<typeof PlanBlockSchema>;
+
+export const PlanSessionSchema = z.object({
+  session_id: SnakeCaseIdSchema,
+  day_of_week: z.number().int().min(1).max(7),
+  title: NonEmptyStringSchema,
+  focus: NonEmptyStringSchema,
+  estimated_minutes: z.number().int().min(1).max(90),
+  blocks: z.array(PlanBlockSchema).min(1),
+});
+export type PlanSession = z.infer<typeof PlanSessionSchema>;
+
+export const PlanWeekSchema = z.object({
+  week_number: z.number().int().min(1).max(12),
+  week_focus: NonEmptyStringSchema,
+  progression_note: NonEmptyStringSchema,
+  sessions: z.array(PlanSessionSchema).min(1),
+});
+export type PlanWeek = z.infer<typeof PlanWeekSchema>;
+
+export const PlanProfileSummarySchema = z.object({
+  goals: z.array(GoalSchema).min(1),
+  session_minutes: SessionMinutesSchema,
+  level: UserLevelSchema,
+  applied_contraindications: z.array(z.string()),
+});
+export type PlanProfileSummary = z.infer<typeof PlanProfileSummarySchema>;
+
+export const GeneratedPlanSchema = z
+  .object({
+    plan_id: SnakeCaseIdSchema,
+    created_at: IsoTimestampSchema,
+    total_weeks: z.number().int().min(1).max(12),
+    current_week: z.number().int().min(1).max(12),
+    profile_summary: PlanProfileSummarySchema,
+    generator_mode: PlanGeneratorModeSchema,
+    weeks: z.array(PlanWeekSchema).min(1),
+  })
+  .superRefine((data, ctx) => {
+    if (data.weeks.length !== data.total_weeks) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["weeks"],
+        message: `Anzahl der Wochen (${data.weeks.length}) muss total_weeks (${data.total_weeks}) entsprechen.`,
+      });
+    }
+    if (data.current_week > data.total_weeks) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["current_week"],
+        message: `current_week (${data.current_week}) darf total_weeks (${data.total_weeks}) nicht überschreiten.`,
+      });
+    }
+
+    const seenSessionIds = new Set<string>();
+    data.weeks.forEach((week, weekIdx) => {
+      const expectedWeekNumber = weekIdx + 1;
+      if (week.week_number !== expectedWeekNumber) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["weeks", weekIdx, "week_number"],
+          message: `Woche an Index ${weekIdx} muss week_number ${expectedWeekNumber} haben.`,
+        });
+      }
+      week.sessions.forEach((session, sessionIdx) => {
+        if (seenSessionIds.has(session.session_id)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["weeks", weekIdx, "sessions", sessionIdx, "session_id"],
+            message: `Doppelte session_id '${session.session_id}'.`,
+          });
+        }
+        seenSessionIds.add(session.session_id);
+      });
+    });
+  });
+export type GeneratedPlan = z.infer<typeof GeneratedPlanSchema>;
