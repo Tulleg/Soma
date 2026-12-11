@@ -37,3 +37,28 @@ Alle Skripte laufen im virtuellen Python-Environment unter `pipeline/.venv`:
    ```bash
    pipeline/.venv/bin/pytest -v
    ```
+
+## Phase 1: Mobile App (`apps/mobile`, Expo + NativeWind + SQLite/Drizzle)
+
+1. **Abhängigkeiten installieren:**
+   ```bash
+   cd apps/mobile
+   npm install
+   ```
+
+2. **Entwicklungsserver starten (Android / iOS / Expo Go):**
+   ```bash
+   cd apps/mobile
+   npm run start
+   # oder direkt für Android:
+   npm run android
+   ```
+
+3. **TypeScript-Prüfung (`strict: true`) & automatisierte Jest-Tests ausführen:**
+   ```bash
+   cd apps/mobile
+   npx tsc --noEmit
+   npm test
+   ```
+
+> **Hinweis zur Wissensdatenbank:** Die lokale App lädt `apps/mobile/assets/data/yoga_knowledge_base.json` vollständig offline und befüllt beim App-Start idempotent die lokale SQLite-Datenbank (`yoga_app.db`) inkl. der 4 Standard-Atemtimer-Presets.
