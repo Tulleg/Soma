@@ -99,3 +99,35 @@ Alle Skripte laufen im virtuellen Python-Environment unter `pipeline/.venv`:
    npx tsc --noEmit
    npm test
    ```
+
+## Phase 3: Offline-Audio-Assets (Takt-Signale & Batch-TTS)
+
+Das Skript `pipeline/generate_audio_assets.py` erzeugt einmalig alle lokalen `.wav`-Dateien und das typsichere Expo-/Metro-Manifest (`apps/mobile/assets/audio/audioManifest.ts`):
+- **5 sanfte Takt-Signale (reine Python-Synthese, keine Audio-Abhängigkeiten):** `cue_inhale.wav`, `cue_hold.wav`, `cue_exhale.wav`, `cue_transition.wav`, `cue_complete.wav` unter `apps/mobile/assets/audio/cues/`.
+- **92 Sprach-Ansagen (4 Standard-Atemansagen + alle 88 Übungen aus `pipeline/yoga_knowledge_base.json`):** unter `apps/mobile/assets/audio/voice/`.
+- **Idempotent & inkrementell:** Bereits vorhandene, gültige `.wav`-Dateien werden übersprungen (mit `--force` können alle Dateien neu erzeugt werden).
+
+1. **Schnellstart für Entwicklung & Tests (ohne installiertes TTS-Modell):**
+   ```bash
+   pipeline/.venv/bin/python pipeline/generate_audio_assets.py --provider mock
+   ```
+
+2. **Echte deutsche Offline-Sprachausgabe auf Pop!_OS mit lokalem Piper TTS (kostenlos & komplett offline):**
+   Einmalig `piper-tts` in das Pipeline-Environment installieren und die deutsche Stimme `de_DE-thorsten-high` (`.onnx` + `.onnx.json`) herunterladen:
+   ```bash
+   pipeline/.venv/bin/pip install piper-tts
+   mkdir -p ~/.local/share/piper/voices
+   curl -L -o ~/.local/share/piper/voices/de_DE-thorsten-high.onnx \
+     "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx"
+   curl -L -o ~/.local/share/piper/voices/de_DE-thorsten-high.onnx.json \
+     "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json"
+   ```
+   Danach alle Sprachansagen lokal generieren (`--force` ersetzt die bisherigen Mock-Platzhalter):
+   ```bash
+   pipeline/.venv/bin/python pipeline/generate_audio_assets.py \
+     --provider piper \
+     --piper-bin pipeline/.venv/bin/piper \
+     --piper-model ~/.local/share/piper/voices/de_DE-thorsten-high.onnx \
+     --force
+   ```
+   *(Alternativ kann der Modellpfad als `PIPER_MODEL_PATH` gesetzt oder optional `--provider openai` mit der Umgebungsvariable `OPENAI_API_KEY` genutzt werden.)*
