@@ -1,16 +1,19 @@
 export { getDatabase, initializeDatabase } from "./client";
 export { DEFAULT_TIMER_PRESETS } from "./presets";
 export {
+  deleteCustomTimerPreset,
   getAllExercises,
   getCourseTemplates,
   getExerciseById,
   getExercisesByFilter,
   getProgressionsForExercise,
   getTimerPresets,
+  saveCustomTimerPreset,
   type CourseTemplateRecord,
   type ExerciseFilter,
   type ExerciseRecord,
   type ProgressionRecord,
+  type SaveCustomTimerPresetInput,
   type TimerPresetRecord,
 } from "./queries";
 export {

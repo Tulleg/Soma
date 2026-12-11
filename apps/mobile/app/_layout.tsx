@@ -78,6 +78,10 @@ function RootLayoutNav() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
+          name="free-timer"
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
           name="player"
           options={{ headerShown: false, gestureEnabled: false }}
         />

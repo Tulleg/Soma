@@ -31,12 +31,15 @@ export interface SessionBlock {
   audioAssetKey?: string | null;
 }
 
+export type FreeTimerAudioMode = "chime_vibration" | "subtle_voice";
+
 export interface SessionDefinition {
   sessionId: string;
   mode: SessionMode;
   title?: string;
   blocks: SessionBlock[];
   transitionDurationSeconds?: number;
+  audioMode?: FreeTimerAudioMode;
 }
 
 export interface RestorableSessionSnapshot {
@@ -504,6 +507,7 @@ export interface FreeTimerConfig {
   holdOutSec: number;
   targetType: TimerTargetType;
   targetValue: number;
+  audioMode?: FreeTimerAudioMode;
 }
 
 /**
@@ -529,6 +533,7 @@ export function createFreeTimerSession(
     mode: "free_timer",
     title: config.label,
     transitionDurationSeconds: 0,
+    audioMode: config.audioMode,
     blocks: [
       {
         blockId: `${config.sessionId}_block_0`,

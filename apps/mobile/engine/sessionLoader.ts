@@ -205,6 +205,35 @@ export function resolveSessionById(
   }
 
   // free_timer
+  const customMatch =
+    /^timer_custom_(\d+)_(\d+)_(\d+)_(\d+)_(minutes|rounds)_(\d+)$/.exec(
+      sessionId
+    );
+  if (customMatch) {
+    const inhaleSec = Number.parseInt(customMatch[1], 10);
+    const holdInSec = Number.parseInt(customMatch[2], 10);
+    const exhaleSec = Number.parseInt(customMatch[3], 10);
+    const holdOutSec = Number.parseInt(customMatch[4], 10);
+    const targetType = customMatch[5] as "minutes" | "rounds";
+    const targetValue = Number.parseInt(customMatch[6], 10);
+    if (inhaleSec > 0 && exhaleSec > 0 && targetValue > 0) {
+      const ratioLabel =
+        holdOutSec > 0
+          ? `${inhaleSec}-${holdInSec}-${exhaleSec}-${holdOutSec}`
+          : `${inhaleSec}-${holdInSec}-${exhaleSec}`;
+      return createFreeTimerSession({
+        sessionId,
+        label: `Freier Atemtimer (${ratioLabel})`,
+        inhaleSec,
+        holdInSec,
+        exhaleSec,
+        holdOutSec,
+        targetType,
+        targetValue,
+      });
+    }
+  }
+
   const presets = getTimerPresets(db);
   const presetId = sessionId.startsWith("timer_")
     ? sessionId.slice("timer_".length)

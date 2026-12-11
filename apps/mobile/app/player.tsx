@@ -63,6 +63,7 @@ export default function PlayerScreen({
     resume?: string;
     sessionId?: string;
     mode?: string;
+    audioMode?: string;
   }>();
 
   const resolvedDb = useMemo(() => injectedDb ?? getDatabase(), [injectedDb]);

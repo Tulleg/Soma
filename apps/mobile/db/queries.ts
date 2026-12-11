@@ -1,4 +1,4 @@
-import { asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 
 import {
   course_templates,
@@ -7,10 +7,11 @@ import {
   progressions,
 } from "./schema";
 import type { AppDatabase } from "./seed";
-import type {
-  ExerciseCategory,
-  Goal,
-  TimerTargetType,
+import {
+  CustomTimerPresetSchema,
+  type ExerciseCategory,
+  type Goal,
+  type TimerTargetType,
 } from "./validation";
 
 export interface ExerciseRecord {
@@ -240,4 +241,135 @@ export function getTimerPresets(
     target_value: row.target_value,
     is_default: row.is_default,
   }));
+}
+
+export interface SaveCustomTimerPresetInput {
+  preset_id?: string;
+  label: string;
+  inhale_sec: number;
+  hold_in_sec: number;
+  exhale_sec: number;
+  hold_out_sec: number;
+  target_type: TimerTargetType;
+  target_value: number;
+}
+
+function slugifyPresetLabel(label: string): string {
+  const normalized = label
+    .trim()
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+
+  return normalized.length > 0 ? normalized : "preset";
+}
+
+function buildUniqueCustomPresetId(db: AppDatabase, label: string): string {
+  const baseId = `custom_${slugifyPresetLabel(label)}`;
+  const existing = db
+    .select({ preset_id: custom_timer_presets.preset_id })
+    .from(custom_timer_presets)
+    .all();
+  const takenIds = new Set(existing.map((row) => row.preset_id));
+
+  if (!takenIds.has(baseId)) {
+    return baseId;
+  }
+
+  let suffix = 2;
+  while (takenIds.has(`${baseId}_${suffix}`)) {
+    suffix += 1;
+  }
+  return `${baseId}_${suffix}`;
+}
+
+/**
+ * Speichert ein benutzerdefiniertes Atemtimer-Preset (immer mit `is_default: false`)
+ * nach strenger Zod-Validierung in SQLite (`custom_timer_presets`).
+ */
+export function saveCustomTimerPreset(
+  db: AppDatabase,
+  input: SaveCustomTimerPresetInput
+): TimerPresetRecord {
+  const trimmedLabel = input.label.trim();
+  const presetId =
+    input.preset_id?.trim() || buildUniqueCustomPresetId(db, trimmedLabel);
+
+  const existing = db
+    .select()
+    .from(custom_timer_presets)
+    .where(eq(custom_timer_presets.preset_id, presetId))
+    .get();
+
+  if (existing?.is_default) {
+    throw new Error(
+      `Standard-Preset '${presetId}' darf nicht überschrieben werden.`
+    );
+  }
+
+  const validated = CustomTimerPresetSchema.parse({
+    preset_id: presetId,
+    label: trimmedLabel,
+    inhale_sec: input.inhale_sec,
+    hold_in_sec: input.hold_in_sec,
+    exhale_sec: input.exhale_sec,
+    hold_out_sec: input.hold_out_sec,
+    target_type: input.target_type,
+    target_value: input.target_value,
+    is_default: false,
+  });
+
+  db.insert(custom_timer_presets)
+    .values(validated)
+    .onConflictDoUpdate({
+      target: custom_timer_presets.preset_id,
+      set: {
+        label: validated.label,
+        inhale_sec: validated.inhale_sec,
+        hold_in_sec: validated.hold_in_sec,
+        exhale_sec: validated.exhale_sec,
+        hold_out_sec: validated.hold_out_sec,
+        target_type: validated.target_type,
+        target_value: validated.target_value,
+        is_default: false,
+      },
+    })
+    .run();
+
+  return validated;
+}
+
+/**
+ * Löscht ein eigenes Atemtimer-Preset aus SQLite.
+ * Standard-Presets (`is_default: true`) sind geschützt und werden niemals gelöscht.
+ * Gibt `true` zurück, wenn ein eigenes Preset entfernt wurde, sonst `false`.
+ */
+export function deleteCustomTimerPreset(
+  db: AppDatabase,
+  presetId: string
+): boolean {
+  const existing = db
+    .select()
+    .from(custom_timer_presets)
+    .where(eq(custom_timer_presets.preset_id, presetId))
+    .get();
+
+  if (!existing || existing.is_default) {
+    return false;
+  }
+
+  db.delete(custom_timer_presets)
+    .where(
+      and(
+        eq(custom_timer_presets.preset_id, presetId),
+        eq(custom_timer_presets.is_default, false)
+      )
+    )
+    .run();
+
+  return true;
 }

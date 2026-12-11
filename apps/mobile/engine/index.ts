@@ -17,6 +17,7 @@ export {
   getCurrentBreathPattern,
   getCurrentBreathPhase,
   sessionReducer,
+  type FreeTimerAudioMode,
   type FreeTimerConfig,
   type PlayerStatus,
   type RestorableSessionSnapshot,
@@ -25,6 +26,18 @@ export {
   type SessionDefinition,
   type SessionState,
 } from "./sessionMachine";
+export {
+  FREE_TIMER_LIMITS,
+  buildFreeTimerSession,
+  calculateFreeTimer,
+  clampStepperValue,
+  formatPresetBreathRatio,
+  stepFreeTimerValue,
+  type BuildFreeTimerSessionOptions,
+  type FreeTimerCalculation,
+  type FreeTimerField,
+  type FreeTimerInput,
+} from "./freeTimerHelper";
 export {
   ActiveSessionStateInputSchema,
   RecordCompletedSessionInputSchema,
