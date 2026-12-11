@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import json
 import subprocess
 from pathlib import Path
@@ -179,6 +180,218 @@ class TestCollectTranscripts:
         )
         with pytest.raises(ValueError, match="keinen verwertbaren Text"):
             extract_playlist.collect_transcripts(tmp_path)
+
+    def test_multi_video_fair_budget_preserves_all_videos_with_head_and_tail(
+        self, tmp_path: Path
+    ) -> None:
+        for idx in range(1, 4):
+            body = (
+                f"START_V{idx} " + (f"Mittelteil{idx} " * 40) + f"ENDE_V{idx}"
+            )
+            (tmp_path / f"00{idx}_woche_{idx}.de.vtt").write_text(
+                f"WEBVTT\n\n00:00:01.000 --> 00:00:02.000\n{body}\n",
+                encoding="utf-8",
+            )
+
+        max_chars = 360
+        combined = extract_playlist.collect_transcripts(tmp_path, max_chars=max_chars)
+
+        assert len(combined) <= max_chars
+        assert "\n[... Transkript gekürzt ...]" not in combined
+        for idx in range(1, 4):
+            assert f"=== Video: 00{idx}_woche_{idx} ===" in combined
+            assert f"START_V{idx}" in combined
+            assert f"ENDE_V{idx}" in combined
+        assert combined.count("\n[... gekürzt ...]\n") == 3
+
+    def test_multi_video_redistributes_unused_budget_from_short_videos(
+        self, tmp_path: Path
+    ) -> None:
+        # Video 1 is very short, video 2 is medium (fits after redistribution), video 3 is very long.
+        short_body = "Kurzes Intro Video 1."
+        medium_body = "Mittleres Video 2 " + ("Text " * 12) + "MED_END"
+        long_body = "LANG_START " + ("Wiederholung " * 80) + "LANG_END"
+
+        (tmp_path / "001_short.de.vtt").write_text(
+            f"WEBVTT\n\n00:00:01.000 --> 00:00:02.000\n{short_body}\n",
+            encoding="utf-8",
+        )
+        (tmp_path / "002_medium.de.vtt").write_text(
+            f"WEBVTT\n\n00:00:01.000 --> 00:00:02.000\n{medium_body}\n",
+            encoding="utf-8",
+        )
+        (tmp_path / "003_long.de.vtt").write_text(
+            f"WEBVTT\n\n00:00:01.000 --> 00:00:02.000\n{long_body}\n",
+            encoding="utf-8",
+        )
+
+        # Fair initial share for 3 videos is ~108 chars.
+        # Video 1 (~46 chars) fits immediately -> remaining budget (~278) / 2 = 139 chars.
+        # Video 2 (~112 chars) now also fits completely -> Video 3 gets ~166 chars (> 108)!
+        max_chars = 330
+        combined = extract_playlist.collect_transcripts(tmp_path, max_chars=max_chars)
+
+        assert len(combined) <= max_chars
+        assert short_body in combined
+        assert medium_body in combined
+        assert "LANG_START" in combined
+        assert "LANG_END" in combined
+        # Only the long video should be trimmed
+        assert combined.count("\n[... gekürzt ...]\n") == 1
+
+    def test_multi_video_small_cap_slices_without_marker(
+        self, tmp_path: Path
+    ) -> None:
+        for idx in (1, 2):
+            (tmp_path / f"00{idx}_vid.de.vtt").write_text(
+                f"WEBVTT\n\n00:00:01.000 --> 00:00:02.000\n" + (f"V{idx} " * 40) + "\n",
+                encoding="utf-8",
+            )
+
+        # cap per video = (80 - 2) // 2 = 39 <= len("\n[... gekürzt ...]\n") + 40 (59)
+        combined = extract_playlist.collect_transcripts(tmp_path, max_chars=80)
+
+        assert len(combined) <= 80
+        assert "\n[... gekürzt ...]\n" not in combined
+        assert "=== Video: 001_vid ===" in combined
+        assert "=== Video: 002_vid ===" in combined
+
+    def test_max_chars_zero_disables_truncation(self, tmp_path: Path) -> None:
+        for idx in (1, 2):
+            (tmp_path / f"00{idx}_vid.de.vtt").write_text(
+                f"WEBVTT\n\n00:00:01.000 --> 00:00:02.000\n" + ("Atmung " * 50) + "\n",
+                encoding="utf-8",
+            )
+        combined = extract_playlist.collect_transcripts(tmp_path, max_chars=0)
+        assert "[... gekürzt ...]" not in combined
+        assert "[... Transkript gekürzt ...]" not in combined
+        assert combined.count("Atmung") == 100
+
+
+# ---------------------------------------------------------------------------
+# Invoke LLM CLI (stdin, {prompt}, {prompt_file}, OSError handling)
+# ---------------------------------------------------------------------------
+
+
+class TestInvokeLlmCli:
+    def test_stdin_mode_when_no_placeholder(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        captured: dict[str, Any] = {}
+
+        def fake_run(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+            captured["cmd"] = cmd
+            captured["input"] = kwargs.get("input")
+            return subprocess.CompletedProcess(cmd, 0, stdout='{"ok": true}', stderr="")
+
+        monkeypatch.setattr(extract_playlist.subprocess, "run", fake_run)
+
+        out = extract_playlist.invoke_llm_cli("Hallo Prompt", cli_cmd="claude -p")
+        assert out == '{"ok": true}'
+        assert captured["cmd"] == ["claude", "-p"]
+        assert captured["input"] == "Hallo Prompt"
+
+    @pytest.mark.parametrize(
+        ("cli_cmd", "expected_cmd"),
+        [
+            ("agy -p {prompt}", ["agy", "-p", "Übung: Wechselatmung"]),
+            ("tool --prompt={prompt}", ["tool", "--prompt=Übung: Wechselatmung"]),
+        ],
+    )
+    def test_prompt_placeholder_injects_argument_and_passes_no_stdin(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        cli_cmd: str,
+        expected_cmd: list[str],
+    ) -> None:
+        captured: dict[str, Any] = {}
+
+        def fake_run(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+            captured["cmd"] = cmd
+            captured["input"] = kwargs.get("input")
+            return subprocess.CompletedProcess(cmd, 0, stdout="{}", stderr="")
+
+        monkeypatch.setattr(extract_playlist.subprocess, "run", fake_run)
+
+        out = extract_playlist.invoke_llm_cli("Übung: Wechselatmung", cli_cmd=cli_cmd)
+        assert out == "{}"
+        assert captured["cmd"] == expected_cmd
+        assert captured["input"] is None
+
+    @pytest.mark.parametrize(
+        "cli_cmd",
+        ["local-llm --file {prompt_file}", "local-llm --input={prompt_file}"],
+    )
+    def test_prompt_file_placeholder_writes_utf8_temp_file_and_cleans_up(
+        self, monkeypatch: pytest.MonkeyPatch, cli_cmd: str
+    ) -> None:
+        seen_path: Path | None = None
+        seen_content: str | None = None
+        seen_stdin: Any = "UNSET"
+
+        def fake_run(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+            nonlocal seen_path, seen_content, seen_stdin
+            seen_stdin = kwargs.get("input")
+            raw_arg = cmd[-1]
+            file_str = raw_arg.split("=", 1)[1] if "=" in raw_arg else raw_arg
+            seen_path = Path(file_str)
+            assert seen_path.is_file()
+            seen_content = seen_path.read_text(encoding="utf-8")
+            return subprocess.CompletedProcess(cmd, 0, stdout='{"ok": 1}', stderr="")
+
+        monkeypatch.setattr(extract_playlist.subprocess, "run", fake_run)
+
+        prompt_text = "Extrahiere Übungen mit ÄÖÜß und 4-8-8 Takt."
+        out = extract_playlist.invoke_llm_cli(prompt_text, cli_cmd=cli_cmd)
+
+        assert out == '{"ok": 1}'
+        assert seen_stdin is None
+        assert seen_content == prompt_text
+        assert seen_path is not None
+        # Temporary directory and prompt file must be cleaned up after CLI finishes
+        assert not seen_path.exists()
+        assert not seen_path.parent.exists()
+
+    def test_prompt_file_takes_precedence_over_prompt_arg(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        captured: dict[str, Any] = {}
+
+        def fake_run(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+            captured["cmd"] = cmd
+            captured["input"] = kwargs.get("input")
+            assert Path(cmd[2]).is_file()
+            return subprocess.CompletedProcess(cmd, 0, stdout="{}", stderr="")
+
+        monkeypatch.setattr(extract_playlist.subprocess, "run", fake_run)
+
+        extract_playlist.invoke_llm_cli(
+            "Testprompt", cli_cmd="tool --file {prompt_file} --unused {prompt}"
+        )
+        assert captured["input"] is None
+        assert captured["cmd"][2].endswith("prompt.txt")
+        # {prompt} was not substituted because {prompt_file} branch took precedence
+        assert captured["cmd"][4] == "{prompt}"
+
+    def test_oserror_e2big_raises_helpful_runtime_error(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        def fake_run(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+            raise OSError(errno.E2BIG, "Argument list too long")
+
+        monkeypatch.setattr(extract_playlist.subprocess, "run", fake_run)
+
+        with pytest.raises(RuntimeError) as exc_info:
+            extract_playlist.invoke_llm_cli("X" * 1000, cli_cmd="agy -p {prompt}")
+
+        msg = str(exc_info.value)
+        assert "konnte nicht gestartet werden" in msg
+        assert "--max-chars" in msg
+        assert "{prompt_file}" in msg
+
+    def test_empty_cli_cmd_raises_value_error(self) -> None:
+        with pytest.raises(ValueError, match="nicht leer"):
+            extract_playlist.invoke_llm_cli("Hallo", cli_cmd="   ")
 
 
 # ---------------------------------------------------------------------------
@@ -541,3 +754,36 @@ class TestEndToEndMocked:
             ]
         )
         assert rc == 1
+
+    def test_oserror_from_llm_cli_returns_exit_code_1_with_hint(
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        def fake_subprocess_run(
+            cmd: list[str], **kwargs: Any
+        ) -> subprocess.CompletedProcess[str]:
+            if "yt_dlp" in cmd:
+                out_idx = cmd.index("--output") + 1
+                temp_dir = Path(cmd[out_idx]).parent
+                (temp_dir / "001_ok.de.vtt").write_text(SAMPLE_VTT, encoding="utf-8")
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+            raise OSError(errno.E2BIG, "Argument list too long")
+
+        monkeypatch.setattr(extract_playlist.subprocess, "run", fake_subprocess_run)
+
+        rc = extract_playlist.main(
+            [
+                "https://www.youtube.com/playlist?list=PL_MOCK",
+                "oserror_set",
+                "--output-dir",
+                str(tmp_path / "sets"),
+                "--cli-cmd",
+                "agy -p {prompt}",
+            ]
+        )
+        assert rc == 1
+        err_out = capsys.readouterr().err
+        assert "--max-chars" in err_out
+        assert "{prompt_file}" in err_out

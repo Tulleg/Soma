@@ -9,8 +9,8 @@ Status-Legende: `[ ]` Offen | `[~]` In Arbeit | `[x]` Abgeschlossen
 
 - [x] **P0.1 Pipeline-Skripte:** `pipeline/extract_playlist.py` (speichert Einzel-Sets in `pipeline/sets/<name>.json` inkl. `bandha` & `goals`) und `pipeline/merge_sets.py` (dedupliziert in `pipeline/yoga_knowledge_base.json`) erstellen.
 - [x] **P0.2 Schema-Validator:** `pipeline/validate_kb.py` + `pytest`-Tests für Pflichtfelder, eindeutige `exercise_id`s und Esoterik-Blacklist bauen.
-- [ ] **P0.3 Daten-Extraktion:** Die 4 definierten YouTube-Playlists extrahieren (`pranayama_anfaenger`, `hatha_anfaenger_10w`, `entspannung_8w`, `office_yoga`) und zusammenführen.
-- [ ] **P0.4 Manuelles Review:** Anatomische Cues, Kontraindikationen und Progressions-Stufen prüfen und freigeben.
+- [x] **P0.3 Daten-Extraktion:** Die 4 definierten YouTube-Playlists extrahieren (`pranayama_anfaenger`, `hatha_anfaenger_10w`, `entspannung_8w`, `office_yoga`) und zusammenführen.
+- [x] **P0.4 Manuelles Review:** Anatomische Cues, Kontraindikationen und Progressions-Stufen prüfen und freigeben.
 
 ---
 

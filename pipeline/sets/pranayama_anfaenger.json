@@ -1,0 +1,639 @@
+{
+  "schema_version": "1.0.0",
+  "exercises": [
+    {
+      "exercise_id": "pranayama_bauchatmung",
+      "name_de": "Zwerchfell- und Bauchatmung",
+      "name_sanskrit": "Adhama Shvasa",
+      "category": "pranayama",
+      "goals": [
+        "stress_relief",
+        "sleep",
+        "male_stamina",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Zwerchfell",
+        "Vagusnerv",
+        "Bauchwand"
+      ],
+      "difficulty": 1,
+      "contraindications": [],
+      "anatomical_cues": [
+        "Aufrecht sitzen oder entspannt auf dem Rücken liegen, Wirbelsäule lang und Schultern locker nach hinten unten senken.",
+        "Eine Hand flach auf die Nabelgegend legen, um die Atembewegung taktil zu kontrollieren.",
+        "Beim ruhigen Einatmen durch die Nase senkt sich das Zwerchfell, sodass sich die Bauchdecke spürbar nach vorne wölbt.",
+        "Beim vollständigen Ausatmen durch die Nase zieht sich die Bauchdecke sanft Richtung Wirbelsäule zurück."
+      ],
+      "audio_asset_key": "pranayama_bauchatmung"
+    },
+    {
+      "exercise_id": "pranayama_nadi_shodhana",
+      "name_de": "Wechselatmung",
+      "name_sanskrit": "Nadi Shodhana",
+      "category": "pranayama",
+      "goals": [
+        "stress_relief",
+        "sleep",
+        "male_stamina"
+      ],
+      "target_areas": [
+        "Vagusnerv",
+        "Zwerchfell",
+        "Nasenatmungswege"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_nasennebenhoehlenentzuendung",
+        "akute_nasenatmungsbehinderung",
+        "bluthochdruck_unbehandelt"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen, Brustkorb leicht angehoben, Schultern entspannt und Kopf mittig ausrichten.",
+        "Zeige- und Mittelfinger der rechten Hand beugen; Daumen liegt am rechten, Ringfinger am linken Nasenflügel oberhalb der Nasenmulde.",
+        "Rechtes Nasenloch sanft schließen und ruhig über 4 Sekunden durch das linke Nasenloch in den Bauch einatmen.",
+        "Beide Nasenlöcher für die vorgegebene Haltephase schließen, dann rechts doppelt so lange (8 Sekunden) kontrolliert ausatmen und direkt rechts wieder einatmen."
+      ],
+      "audio_asset_key": "pranayama_nadi_shodhana"
+    },
+    {
+      "exercise_id": "pranayama_bhramari",
+      "name_de": "Summ-Atmung (Bienenatmung)",
+      "name_sanskrit": "Bhramari",
+      "category": "pranayama",
+      "goals": [
+        "stress_relief",
+        "sleep",
+        "male_stamina"
+      ],
+      "target_areas": [
+        "Vagusnerv",
+        "Kehlkopf",
+        "Brustkorb",
+        "Nasennebenhöhlen"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_mittelohrentzuendung",
+        "akute_nasennebenhoehlenentzuendung"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen, Kiefer entspannen und Lippen locker geschlossen halten.",
+        "Langsam und tief durch die Nase einatmen, optional mit leicht verengter Stimmritze für einen sanften Reibelaut im Rachen.",
+        "Beim langen, gleichmäßigen Ausatmen durch die Nase einen tiefen, ruhigen Summton erzeugen und die Vibration im Brustkorb und Schädelraum wahrnehmen.",
+        "Ausatmung vollständig abschließen, bevor der nächste ruhige Einatemzug in den Bauchraum beginnt."
+      ],
+      "audio_asset_key": "pranayama_bhramari"
+    },
+    {
+      "exercise_id": "relaxation_shavasana_anspannen_loslassen",
+      "name_de": "Rückenlage-Entspannung mit progressiver Muskelanspannung",
+      "name_sanskrit": "Savasana",
+      "category": "relaxation",
+      "goals": [
+        "stress_relief",
+        "sleep",
+        "male_stamina"
+      ],
+      "target_areas": [
+        "Gesamtkörpermuskulatur",
+        "Parasympathikus",
+        "Zwerchfell"
+      ],
+      "difficulty": 1,
+      "contraindications": [],
+      "anatomical_cues": [
+        "Auf dem Rücken liegen, Beine hüftbreit geöffnet, Arme leicht abgespreizt mit Handflächen nach oben; bei Bedarf ein Kissen unter die Kniekehlen legen.",
+        "Nacheinander rechtes Bein, linkes Bein, Gesäß und Becken, oberen Rücken, Arme mit Fäusten sowie Schultern kurz anheben, gezielt anspannen und vollständig loslassen.",
+        "Kopf langsam von Seite zu Seite rollen und zurück in die neutrale Mitte legen, um die Nackenmuskulatur zu entlasten.",
+        "Anschließend einige Minuten ruhig in die Bauchdecke ein- und ausatmen und den Muskeltonus im gesamten Körper abbauen."
+      ],
+      "audio_asset_key": "relaxation_shavasana_anspannen_loslassen"
+    },
+    {
+      "exercise_id": "bandha_uddiyana_bandha",
+      "name_de": "Bauchverschluss (Zwerchfell-Hochzug)",
+      "name_sanskrit": "Uddiyana Bandha",
+      "category": "bandha",
+      "goals": [
+        "core_stability",
+        "male_stamina",
+        "mobility"
+      ],
+      "target_areas": [
+        "Zwerchfell",
+        "Querer Bauchmuskel",
+        "Bauchorgane"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "schwangerschaft",
+        "bluthochdruck_unbehandelt",
+        "bauchwandhernie",
+        "akute_bauchoperation",
+        "akute_magendarmerkrankung"
+      ],
+      "anatomical_cues": [
+        "Hüftbreit stehen oder knien, Knie leicht beugen und Hände stabil auf den Oberschenkeln oberhalb der Knie abstützen.",
+        "Tief durch die Nase einatmen und anschließend vollständig und kräftig durch den Mund ausatmen, bis die Lungen leer sind.",
+        "Bei angehaltenem Atem mit leeren Lungen den Brustkorb leicht nach vorne öffnen und die Bauchdecke tief nach innen und oben unter den Rippenbogen saugen.",
+        "Position nur so lange halten, bis der erste Einatemimpuls entsteht; erst die Bauchdecke vollständig lösen und dann ruhig durch die Nase einatmen."
+      ],
+      "audio_asset_key": "bandha_uddiyana_bandha"
+    },
+    {
+      "exercise_id": "warmup_agni_sara",
+      "name_de": "Dynamische Bauchdecken-Mobilisation",
+      "name_sanskrit": "Agni Sara",
+      "category": "warmup",
+      "goals": [
+        "core_stability",
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Bauchmuskulatur",
+        "Zwerchfell",
+        "Verdauungstrakt"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "schwangerschaft",
+        "bluthochdruck_unbehandelt",
+        "bauchwandhernie",
+        "akute_bauchoperation",
+        "akute_magendarmerkrankung"
+      ],
+      "anatomical_cues": [
+        "Hüftbreit stehen, Knie leicht gebeugt, Oberkörper leicht vorgeneigt und Hände auf den Oberschenkeln oberhalb der Knie abstützen.",
+        "Tief durch die Nase einatmen und vollständig durch den Mund ausatmen.",
+        "Bei leeren Lungen und angehaltenem Atem die Bauchdecke rhythmisch und kontrolliert nach innen ziehen und wieder nach vorne schnellen lassen.",
+        "Vor dem Einsetzen von Atemnot die Bewegung stoppen, Bauch entspannen und ruhig durch die Nase einatmen; zwischen den Runden ein bis zwei normale Atemzüge einschieben."
+      ],
+      "audio_asset_key": "warmup_agni_sara"
+    },
+    {
+      "exercise_id": "warmup_gorilla_brustkorb",
+      "name_de": "Brustkorb-Klopfmassage mit stoßweiser Ausatmung",
+      "name_sanskrit": "Vakshasthala Kriya",
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Brustkorb",
+        "Zwischenrippenmuskulatur",
+        "Lungenbelüftung"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "bluthochdruck_unbehandelt",
+        "schwindelneigung",
+        "akute_rippenverletzung",
+        "schwere_herz_kreislauf_erkrankung"
+      ],
+      "anatomical_cues": [
+        "Aufrecht stehen, vollständig ausatmen und anschließend die Lungen ruhig zu etwa drei Vierteln füllen (bei Schwindelneigung niemals überfüllen).",
+        "Atem kurz anhalten und den gesamten Brustkorb vorne, seitlich und soweit erreichbar hinten mit Fingerspitzen, flachen Handflächen oder lockeren Fäusten zügig abklopfen.",
+        "Lippen leicht schürzen und die Luft in kurzen, kontrollierten Stößen nach vorne unten durch den Mund vollständig ausatmen.",
+        "Hände auf den Knien abstützen, Bauchdecke kurz nach innen ziehen, anschließend lösen und ruhig durch die Nase einatmen."
+      ],
+      "audio_asset_key": "warmup_gorilla_brustkorb"
+    },
+    {
+      "exercise_id": "warmup_stehende_rumpfmobilisation",
+      "name_de": "Stehende Atem- und Rumpfmobilisation",
+      "name_sanskrit": "Tadasana Vinyasa",
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "core_stability",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Brustwirbelsäule",
+        "Schultergürtel",
+        "Zwischenrippenmuskulatur"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akuter_bandscheibenvorfall",
+        "schwindelneigung"
+      ],
+      "anatomical_cues": [
+        "Hüftbreit und stabil stehen, Knie minimal gebeugt, Hände vor dem Unterbauch positionieren.",
+        "Mit einem tiefen Einatemzug die Arme gestreckt über vorne nach oben führen und die Finger über dem Kopf ineinander falten oder verhaken.",
+        "Bei kurz angehaltenem Atem den Oberkörper kontrolliert zur rechten und linken Seite neigen oder in der zweiten Variante nach rechts und links hinten rotieren.",
+        "Zur Mitte zurückkehren, Handflächen nach außen drehen und mit einer langen, gleichmäßigen Ausatmung die Arme seitlich absenken."
+      ],
+      "audio_asset_key": "warmup_stehende_rumpfmobilisation"
+    },
+    {
+      "exercise_id": "pranayama_kapalabhati",
+      "name_de": "Schnellatmung mit forcierter Bauchexspiration",
+      "name_sanskrit": "Kapalabhati",
+      "category": "pranayama",
+      "goals": [
+        "core_stability",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Bauchmuskulatur",
+        "Zwerchfell",
+        "Obere Atemwege"
+      ],
+      "difficulty": 3,
+      "contraindications": [
+        "schwangerschaft",
+        "bluthochdruck_unbehandelt",
+        "epilepsie",
+        "schwere_herz_kreislauf_erkrankung",
+        "erhoehter_augeninnendruck",
+        "bauchwandhernie"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen, Brustkorb gehoben, Schultern und Gesichtsmuskulatur locker halten.",
+        "Kräftig, kurz und rhythmisch durch die Nase ausatmen, indem die Bauchdecke impulsartig nach innen gezogen wird; das Einatmen geschieht rein passiv durch das Lösen der Bauchdecke.",
+        "Nach 30 bis 50 Atemstößen vollständig ausatmen, einmal tief ein- und wieder vollständig ausatmen.",
+        "Anschließend bequem zu etwa drei Vierteln einatmen und den Atem entspannt so lange anhalten, wie es ohne Druckgefühl angenehm bleibt, bevor langsam ausgeatmet wird."
+      ],
+      "audio_asset_key": "pranayama_kapalabhati"
+    },
+    {
+      "exercise_id": "pranayama_shitali_sitkari",
+      "name_de": "Kühlende Zungenatmung",
+      "name_sanskrit": "Shitali / Sitkari",
+      "category": "pranayama",
+      "goals": [
+        "stress_relief",
+        "male_stamina",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Mund- und Rachenraum",
+        "Parasympathikus",
+        "Zwerchfell"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "niedriger_blutdruck",
+        "akuter_atemwegsinfekt",
+        "asthma_kaelteempfindlich"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen und vollständig durch die Nase ausatmen.",
+        "Zunge längs zu einer Rinne rollen (Shitali) oder alternativ die Zungenunterseite locker an die Schneidezähne legen (Sitkari).",
+        "Langsam und mit leisem Zischlaut über die feuchte Zunge durch den Mund einatmen, sodass die einströmende Luft spürbar kühlt.",
+        "Mund schließen und ruhig, verlängert durch die Nase ausatmen."
+      ],
+      "audio_asset_key": "pranayama_shitali_sitkari"
+    },
+    {
+      "exercise_id": "bandha_mula_bandha",
+      "name_de": "Beckenbodenverschluss und Beckenboden-Kontrolle",
+      "name_sanskrit": "Mula Bandha",
+      "category": "bandha",
+      "goals": [
+        "male_stamina",
+        "core_stability"
+      ],
+      "target_areas": [
+        "Beckenbodenmuskulatur",
+        "Tiefe Rumpfmuskulatur",
+        "Steißbeinbereich"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "akute_beckenbodenverspannung",
+        "frische_operation_im_beckenbereich"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen, Wirbelsäule neutral ausrichten und Gesäß- sowie Oberschenkelmuskulatur entspannt lassen.",
+        "Die Beckenbodenmuskulatur zwischen Schambein, Steißbein und Sitzbeinhöckern gezielt und sanft nach innen oben anspannen.",
+        "Die Kontraktion während der Ausatmung oder einer ruhigen Atempause stabil halten, ohne Kiefer oder Schultern anzuspannen.",
+        "Anschließend den Beckenboden bewusst vollständig lösen und entspannen, um die elastische Kontrolle zwischen Anspannung und Entspannung zu schulen."
+      ],
+      "audio_asset_key": "bandha_mula_bandha"
+    },
+    {
+      "exercise_id": "pranayama_kevala_kumbhaka",
+      "name_de": "Ruhige reduzierte Nasenatmung",
+      "name_sanskrit": "Kevala Kumbhaka",
+      "category": "pranayama",
+      "goals": [
+        "stress_relief",
+        "sleep",
+        "male_stamina"
+      ],
+      "target_areas": [
+        "Nasenatmungswege",
+        "Parasympathikus",
+        "Atemzentrum"
+      ],
+      "difficulty": 2,
+      "contraindications": [],
+      "anatomical_cues": [
+        "Aufrecht und entspannt sitzen, Augen locker schließen und den Blick hinter den geschlossenen Lidern weich in die Ferne richten.",
+        "Zunächst zwei bis drei ruhige, tiefe Atemzüge durch die Nase nehmen und den Temperaturunterschied (kühler beim Einatmen, wärmer beim Ausatmen) an den Nasenflügeln wahrnehmen.",
+        "Das Atemvolumen schrittweise sanft reduzieren und gleichmäßig etwa 4 Sekunden sehr leise ein- und 4 Sekunden sehr leise ausatmen, ohne Lufthunger zu erzeugen.",
+        "Sobald ein Bedürfnis nach tieferem Atmen auftritt, zwei entspannte tiefe Atemzüge einlegen und danach wieder in die ruhige Nasenatmung zurückkehren."
+      ],
+      "audio_asset_key": "pranayama_kevala_kumbhaka"
+    },
+    {
+      "exercise_id": "pranayama_vollstaendige_atmung",
+      "name_de": "Vollständige Bauch- und Brustkorbatmung",
+      "name_sanskrit": "Dirga Shvasa",
+      "category": "pranayama",
+      "goals": [
+        "general_wellbeing",
+        "stress_relief",
+        "mobility"
+      ],
+      "target_areas": [
+        "Zwerchfell",
+        "Zwischenrippenmuskulatur",
+        "Brustkorb"
+      ],
+      "difficulty": 1,
+      "contraindications": [],
+      "anatomical_cues": [
+        "Aufrecht sitzen, Schultern entspannt und Wirbelsäule gestreckt halten.",
+        "Langsam durch die Nase einatmen: Zuerst wölbt sich die Bauchdecke nach vorne, anschließend weitet sich der Brustkorb gleichmäßig zu den Seiten und nach vorne.",
+        "Ohne die Schultern hochzuziehen die Lungen gleichmäßig füllen.",
+        "Beim kontrollierten Ausatmen durch die Nase zuerst den Brustkorb sanft absenken lassen und abschließend die Bauchdecke Richtung Wirbelsäule einziehen."
+      ],
+      "audio_asset_key": "pranayama_vollstaendige_atmung"
+    }
+  ],
+  "progressions": [
+    {
+      "exercise_id": "pranayama_bauchatmung",
+      "week_number": 1,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-4"
+    },
+    {
+      "exercise_id": "pranayama_nadi_shodhana",
+      "week_number": 1,
+      "duration_seconds": 300,
+      "breath_ratio": "4-4-8"
+    },
+    {
+      "exercise_id": "pranayama_bhramari",
+      "week_number": 1,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-8"
+    },
+    {
+      "exercise_id": "relaxation_shavasana_anspannen_loslassen",
+      "week_number": 2,
+      "duration_seconds": 300,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "pranayama_bauchatmung",
+      "week_number": 2,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "bandha_uddiyana_bandha",
+      "week_number": 2,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_agni_sara",
+      "week_number": 2,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_gorilla_brustkorb",
+      "week_number": 2,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_stehende_rumpfmobilisation",
+      "week_number": 2,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "pranayama_nadi_shodhana",
+      "week_number": 2,
+      "duration_seconds": 360,
+      "breath_ratio": "4-8-8"
+    },
+    {
+      "exercise_id": "pranayama_bhramari",
+      "week_number": 2,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-8"
+    },
+    {
+      "exercise_id": "warmup_agni_sara",
+      "week_number": 3,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "bandha_uddiyana_bandha",
+      "week_number": 3,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_stehende_rumpfmobilisation",
+      "week_number": 3,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "pranayama_kapalabhati",
+      "week_number": 3,
+      "duration_seconds": 240,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "pranayama_nadi_shodhana",
+      "week_number": 3,
+      "duration_seconds": 360,
+      "breath_ratio": "4-10-8"
+    },
+    {
+      "exercise_id": "pranayama_bhramari",
+      "week_number": 3,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-8"
+    },
+    {
+      "exercise_id": "pranayama_shitali_sitkari",
+      "week_number": 3,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "warmup_agni_sara",
+      "week_number": 4,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_gorilla_brustkorb",
+      "week_number": 4,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "pranayama_kapalabhati",
+      "week_number": 4,
+      "duration_seconds": 300,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "bandha_mula_bandha",
+      "week_number": 4,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-4"
+    },
+    {
+      "exercise_id": "pranayama_nadi_shodhana",
+      "week_number": 4,
+      "duration_seconds": 420,
+      "breath_ratio": "4-12-8"
+    },
+    {
+      "exercise_id": "pranayama_shitali_sitkari",
+      "week_number": 4,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "pranayama_kevala_kumbhaka",
+      "week_number": 4,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-4"
+    },
+    {
+      "exercise_id": "warmup_agni_sara",
+      "week_number": 5,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "bandha_uddiyana_bandha",
+      "week_number": 5,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "pranayama_kapalabhati",
+      "week_number": 5,
+      "duration_seconds": 360,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "bandha_mula_bandha",
+      "week_number": 5,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "pranayama_nadi_shodhana",
+      "week_number": 5,
+      "duration_seconds": 480,
+      "breath_ratio": "4-16-8"
+    },
+    {
+      "exercise_id": "pranayama_vollstaendige_atmung",
+      "week_number": 5,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "pranayama_bhramari",
+      "week_number": 5,
+      "duration_seconds": 180,
+      "breath_ratio": "5-0-10"
+    },
+    {
+      "exercise_id": "pranayama_kevala_kumbhaka",
+      "week_number": 5,
+      "duration_seconds": 240,
+      "breath_ratio": "4-0-4"
+    }
+  ],
+  "course_templates": [
+    {
+      "template_id": "pranayama_anfaenger_w1",
+      "week_number": 1,
+      "session_focus": "Grundlagen Zwerchfellatmung & sanfte Wechselatmung (4-4-8)",
+      "exercise_ids": [
+        "pranayama_bauchatmung",
+        "pranayama_nadi_shodhana",
+        "pranayama_bhramari"
+      ]
+    },
+    {
+      "template_id": "pranayama_anfaenger_w2",
+      "week_number": 2,
+      "session_focus": "Entspannung, Rumpf- und Atemmobilisation & Wechselatmung (4-8-8)",
+      "exercise_ids": [
+        "relaxation_shavasana_anspannen_loslassen",
+        "bandha_uddiyana_bandha",
+        "warmup_agni_sara",
+        "warmup_gorilla_brustkorb",
+        "warmup_stehende_rumpfmobilisation",
+        "pranayama_nadi_shodhana",
+        "pranayama_bhramari"
+      ]
+    },
+    {
+      "template_id": "pranayama_anfaenger_w3",
+      "week_number": 3,
+      "session_focus": "Atemphysiologie, forcierte Bauchexspiration & Wechselatmung (4-10-8)",
+      "exercise_ids": [
+        "warmup_agni_sara",
+        "bandha_uddiyana_bandha",
+        "warmup_stehende_rumpfmobilisation",
+        "pranayama_kapalabhati",
+        "pranayama_nadi_shodhana",
+        "pranayama_bhramari",
+        "pranayama_shitali_sitkari"
+      ]
+    },
+    {
+      "template_id": "pranayama_anfaenger_w4",
+      "week_number": 4,
+      "session_focus": "Beckenboden-Kontrolle, Atemausdauer (4-12-8) & ruhige Nasenatmung",
+      "exercise_ids": [
+        "warmup_agni_sara",
+        "warmup_gorilla_brustkorb",
+        "pranayama_kapalabhati",
+        "bandha_mula_bandha",
+        "pranayama_nadi_shodhana",
+        "pranayama_shitali_sitkari",
+        "pranayama_kevala_kumbhaka"
+      ]
+    },
+    {
+      "template_id": "pranayama_anfaenger_w5",
+      "week_number": 5,
+      "session_focus": "Vollständige Atmung, Beckenboden-Integration & Wechselatmung (4-16-8)",
+      "exercise_ids": [
+        "warmup_agni_sara",
+        "bandha_uddiyana_bandha",
+        "pranayama_kapalabhati",
+        "bandha_mula_bandha",
+        "pranayama_nadi_shodhana",
+        "pranayama_vollstaendige_atmung",
+        "pranayama_bhramari",
+        "pranayama_kevala_kumbhaka"
+      ]
+    }
+  ]
+}

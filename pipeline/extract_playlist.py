@@ -161,7 +161,49 @@ def collect_transcripts(vtt_dir: Path, max_chars: int = DEFAULT_MAX_CHARS) -> st
         )
 
     if max_chars > 0 and len(combined) > max_chars:
-        combined = combined[:max_chars] + "\n[... Transkript gekürzt ...]"
+        if len(sections) > 1:
+            # Distribute budget across all videos so later weeks in a playlist are never dropped.
+            separator_overhead = 2 * (len(sections) - 1)
+            available = max(0, max_chars - separator_overhead)
+            # Iteratively allocate unused budget from shorter videos to longer ones.
+            remaining_indices = list(range(len(sections)))
+            caps: dict[int, int] = {}
+            budget_left = available
+            while remaining_indices:
+                fair_share = budget_left // len(remaining_indices)
+                short_indices = [
+                    i for i in remaining_indices if len(sections[i]) <= fair_share
+                ]
+                if not short_indices:
+                    for i in remaining_indices:
+                        caps[i] = fair_share
+                    break
+                for i in short_indices:
+                    caps[i] = len(sections[i])
+                    budget_left -= len(sections[i])
+                remaining_indices = [
+                    i for i in remaining_indices if i not in caps
+                ]
+
+            trimmed_sections: list[str] = []
+            marker = "\n[... gekürzt ...]\n"
+            for idx, sec in enumerate(sections):
+                cap = caps.get(idx, 0)
+                if len(sec) <= cap:
+                    trimmed_sections.append(sec)
+                elif cap > len(marker) + 40:
+                    # Keep head (60%) and tail (40%) of each long video to preserve
+                    # both initial technique explanations and final practice/relaxation.
+                    usable = cap - len(marker)
+                    head_len = int(usable * 0.6)
+                    tail_len = usable - head_len
+                    trimmed_sections.append(sec[:head_len] + marker + sec[-tail_len:])
+                else:
+                    trimmed_sections.append(sec[:cap])
+            combined = "\n\n".join(trimmed_sections).strip()
+
+        if len(combined) > max_chars:
+            combined = combined[:max_chars] + "\n[... Transkript gekürzt ...]"
 
     return combined
 
@@ -327,24 +369,53 @@ def extract_json_from_llm_output(raw_output: str) -> dict[str, Any]:
 
 
 def invoke_llm_cli(prompt: str, cli_cmd: str = DEFAULT_CLI_CMD) -> str:
-    """Invoke the configured local AI CLI, passing the prompt via stdin."""
+    """Invoke the configured local AI CLI, passing the prompt via stdin or placeholders.
+
+    Supported placeholders inside ``cli_cmd``:
+    - ``{prompt}``: injects the full prompt string into the CLI argument (useful for ``agy -p {prompt}``).
+    - ``{prompt_file}``: writes the prompt to a temporary UTF-8 file and passes its path.
+    If neither placeholder is present, the prompt is piped via ``stdin`` (e.g. ``claude -p``).
+    """
     cmd_parts = shlex.split(cli_cmd)
     if not cmd_parts:
         raise ValueError("cli_cmd darf nicht leer sein.")
 
-    try:
-        result = subprocess.run(
-            cmd_parts,
-            input=prompt,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-    except FileNotFoundError as exc:
-        raise RuntimeError(
-            f"Lokale KI-CLI nicht gefunden: '{cmd_parts[0]}'. "
-            "Bitte installiere die CLI oder übergib --cli-cmd."
-        ) from exc
+    uses_prompt_file = any("{prompt_file}" in part for part in cmd_parts)
+    uses_prompt_arg = any("{prompt}" in part for part in cmd_parts)
+
+    def _run_cmd(resolved_cmd: list[str], stdin_data: str | None) -> subprocess.CompletedProcess[str]:
+        try:
+            return subprocess.run(
+                resolved_cmd,
+                input=stdin_data,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        except FileNotFoundError as exc:
+            raise RuntimeError(
+                f"Lokale KI-CLI nicht gefunden: '{resolved_cmd[0]}'. "
+                "Bitte installiere die CLI oder übergib --cli-cmd."
+            ) from exc
+        except OSError as exc:
+            raise RuntimeError(
+                f"KI-CLI ({cli_cmd}) konnte nicht gestartet werden: {exc}. "
+                "Bei sehr großen Prompts bitte --max-chars reduzieren oder {prompt_file} nutzen."
+            ) from exc
+
+    if uses_prompt_file:
+        with tempfile.TemporaryDirectory(prefix="yoga_prompt_") as tmp:
+            prompt_path = Path(tmp) / "prompt.txt"
+            prompt_path.write_text(prompt, encoding="utf-8")
+            resolved = [
+                part.replace("{prompt_file}", str(prompt_path)) for part in cmd_parts
+            ]
+            result = _run_cmd(resolved, stdin_data=None)
+    elif uses_prompt_arg:
+        resolved = [part.replace("{prompt}", prompt) for part in cmd_parts]
+        result = _run_cmd(resolved, stdin_data=None)
+    else:
+        result = _run_cmd(cmd_parts, stdin_data=prompt)
 
     if result.returncode != 0:
         stderr_msg = (result.stderr or "").strip()

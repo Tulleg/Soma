@@ -15,7 +15,11 @@ Alle Skripte laufen im virtuellen Python-Environment unter `pipeline/.venv`:
    ```bash
    pipeline/.venv/bin/python pipeline/extract_playlist.py "<YOUTUBE_PLAYLIST_URL>" <set_name>
    ```
-   Optional kann ein anderes lokales KI-CLI-Kommando per `--cli-cmd` oder Umgebungsvariable `YOGA_LLM_CLI` übergeben werden (Standard: `claude -p`).
+   Optional kann ein anderes lokales KI-CLI-Kommando per `--cli-cmd` oder Umgebungsvariable `YOGA_LLM_CLI` übergeben werden (Standard: `claude -p` via `stdin`). Für CLIs, die den Prompt als Argument erwarten (wie Antigravity CLI `agy`), werden die Platzhalter `{prompt}` und `{prompt_file}` unterstützt:
+   ```bash
+   pipeline/.venv/bin/python pipeline/extract_playlist.py "<YOUTUBE_PLAYLIST_URL>" <set_name> \
+     --max-chars 100000 --cli-cmd "agy -p {prompt} --disable-slash-commands"
+   ```
 
 2. **Einzel-Sets dedupliziert zusammenführen** (erzeugt `pipeline/yoga_knowledge_base.json`):
    ```bash

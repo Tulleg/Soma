@@ -1,0 +1,1362 @@
+{
+  "schema_version": "1.0.0",
+  "exercises": [
+    {
+      "exercise_id": "warmup_rumpfdrehung_stehend",
+      "name_de": "Stehende Rumpfdrehung mit lockerem Armschwung",
+      "name_sanskrit": null,
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "general_wellbeing",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Brustwirbelsäule",
+        "Lendenwirbelsäule",
+        "Schultergürtel"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akuter_bandscheibenvorfall",
+        "schwindel_akut"
+      ],
+      "anatomical_cues": [
+        "Hüftbreit und stabil stehen, Knie minimal entriegeln.",
+        "Den Oberkörper dynamisch um die Längsachse nach links und rechts drehen, dabei die Arme passiv mitschwingen lassen.",
+        "Bei jeder Rotation die entgegengesetzte Ferse vom Boden lösen, um das Kniegelenk vor Scherkräften zu schützen, und den Kopf locker mitführen.",
+        "Nach einigen dynamischen Durchgängen die Bewegung langsam auspendeln lassen und im neutralen Stand nachspüren."
+      ],
+      "audio_asset_key": "warmup_rumpfdrehung_stehend"
+    },
+    {
+      "exercise_id": "warmup_streckung_zehenspitzen",
+      "name_de": "Ganzkörperstreckung in den Zehenstand",
+      "name_sanskrit": "Urdhva Hastasana",
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "core_stability",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Wadenmuskulatur",
+        "Schultergürtel",
+        "Rumpfstrecker",
+        "Sprunggelenke"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_sprunggelenksverletzung",
+        "schwindel_akut"
+      ],
+      "anatomical_cues": [
+        "Füße hüftbreit und parallel aufstellen, Rumpf leicht stabilisieren.",
+        "Mit der Einatmung beide Arme gestreckt über vorne nach oben führen und gleichzeitig kontrolliert auf die Fußballen heben.",
+        "Am höchsten Punkt kurz innehalten und die Wirbelsäule bis in die Fingerspitzen axial verlängern.",
+        "Mit der Ausatmung in Zeitlupe Fersen und Arme synchron wieder absenken."
+      ],
+      "audio_asset_key": "warmup_streckung_zehenspitzen"
+    },
+    {
+      "exercise_id": "warmup_armkreisen_gegenlaeufig",
+      "name_de": "Gegenläufiges Armkreisen im Stand",
+      "name_sanskrit": null,
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Schultergelenke",
+        "Rotatorenmanschette",
+        "Interhemisphärische Koordination"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "akute_schulterverletzung",
+        "impingement_syndrom_akut"
+      ],
+      "anatomical_cues": [
+        "Aus dem hüftbreiten Stand mit leicht federnden Knien beide Arme nach oben strecken, Handflächen zueinander drehen.",
+        "Den rechten Arm nach vorne und gleichzeitig den linken Arm nach hinten in großen Kreisen aus dem Schultergelenk rotieren.",
+        "Bewegung kontrolliert oben stoppen und anschließend die Drehrichtung umkehren (linker Arm nach vorne, rechter Arm nach hinten).",
+        "Gleichmäßig weiteratmen und zum Abschluss die Arme ausatmend senken."
+      ],
+      "audio_asset_key": "warmup_armkreisen_gegenlaeufig"
+    },
+    {
+      "exercise_id": "asana_utkatasana",
+      "name_de": "Stuhlstellung",
+      "name_sanskrit": "Utkatasana",
+      "category": "asana",
+      "goals": [
+        "core_stability",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Quadrizeps",
+        "Gesäßmuskulatur",
+        "Rückenstrecker",
+        "Rumpf"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "akute_kniebeschwerden",
+        "akute_lws_beschwerden"
+      ],
+      "anatomical_cues": [
+        "Füße hüftbreit aufstellen, einatmend die Arme gestreckt nach oben anheben.",
+        "Ausatmend die Knie beugen und das Gesäß nach hinten unten absenken, als würdest du dich auf einen Stuhl setzen.",
+        "Den Oberkörper aufgerichtet halten, Brustbein leicht heben und bei Schulterenge die Arme etwas weiter als schulterbreit öffnen.",
+        "Gewicht gleichmäßig über die Fußsohlen verteilen, ruhig weiteratmen und einatmend wieder in den Stand aufrichten."
+      ],
+      "audio_asset_key": "asana_utkatasana"
+    },
+    {
+      "exercise_id": "asana_uttanasana",
+      "name_de": "Stehende Vorwärtsbeuge mit gebeugten Knien",
+      "name_sanskrit": "Uttanasana",
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "stress_relief",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Ischiocrurale Muskulatur",
+        "Wirbelsäule",
+        "Nackenmuskulatur"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akuter_bandscheibenvorfall",
+        "bluthochdruck_unbehandelt",
+        "glaukom",
+        "schwindel_akut"
+      ],
+      "anatomical_cues": [
+        "Mit der Ausatmung das Kinn zum Brustbein führen, die Knie leicht beugen und Wirbel für Wirbel nach unten abrollen.",
+        "Kopf, Nacken und Arme vollständig der Schwerkraft überlassen; optional die gegenüberliegenden Ellenbogen greifen.",
+        "Durch sanftes Nicken und Kopfschütteln Restspannung in der Halswirbelsäule lösen und mehrere ruhige Atemzüge halten.",
+        "Mit gebeugten Knien und der nächsten Einatmung langsam Wirbel für Wirbel in den aufrechten Stand aufrollen."
+      ],
+      "audio_asset_key": "asana_uttanasana"
+    },
+    {
+      "exercise_id": "asana_virabhadrasana_1_brustoeffnung",
+      "name_de": "Ausfallschritt mit Brustöffnung",
+      "name_sanskrit": "Virabhadrasana I",
+      "category": "asana",
+      "goals": [
+        "core_stability",
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Oberschenkelmuskulatur",
+        "Wadenmuskulatur",
+        "Brustmuskulatur",
+        "Brustwirbelsäule"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "akute_kniebeschwerden",
+        "akute_schulterverletzung"
+      ],
+      "anatomical_cues": [
+        "Einen Schritt nach vorne setzen, das vordere Knie über dem Sprunggelenk beugen und das hintere Bein gestreckt halten, während die hintere Ferse aktiv Richtung Boden drückt.",
+        "Die Finger hinter dem Rücken verschränken, die Schulterblätter nach hinten unten zueinander führen und die Arme leicht anheben, um den Brustkorb zu weiten.",
+        "In eine sanfte obere Rückbeuge gehen und gleichmäßig weiteratmen, um die Dehnung der hinteren Beinrückseite und der Brustmuskulatur zu spüren.",
+        "Finger lösen, die Arme für einige Atemzüge nach oben strecken, danach ausatmend auflösen und die Seite wechseln."
+      ],
+      "audio_asset_key": "asana_virabhadrasana_1_brustoeffnung"
+    },
+    {
+      "exercise_id": "asana_drehung_stehend_gekreuzt",
+      "name_de": "Stehende Wirbelsäulendrehung mit überkreuzten Beinen",
+      "name_sanskrit": null,
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "core_stability"
+      ],
+      "target_areas": [
+        "Brustwirbelsäule",
+        "Schräge Bauchmuskulatur",
+        "Gleichgewichtssinn"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "akuter_bandscheibenvorfall",
+        "schwindel_akut"
+      ],
+      "anatomical_cues": [
+        "Den rechten Fuß an die Außenseite des linken Fußes stellen, sodass die Beine überkreuzt sind und beide Fußsohlen stabilen Bodenkontakt haben.",
+        "Die Arme seitlich auf Schulterhöhe anheben, Schultern entspannt lassen und die Wirbelsäule einatmend axial aufrichten.",
+        "Ausatmend den Oberkörper nach rechts drehen; der Blick folgt dem rechten Daumen nur so weit, wie es für die Halswirbelsäule angenehm ist.",
+        "Einige ruhige Atemzüge halten, ausatmend zur Mitte zurückdrehen, Stand lösen und gegengleich zur linken Seite wiederholen."
+      ],
+      "audio_asset_key": "asana_drehung_stehend_gekreuzt"
+    },
+    {
+      "exercise_id": "asana_vrikshasana",
+      "name_de": "Baumstellung",
+      "name_sanskrit": "Vrikshasana",
+      "category": "asana",
+      "goals": [
+        "core_stability",
+        "general_wellbeing",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Sprunggelenksstabilisatoren",
+        "Hüftabduktoren",
+        "Tiefenrumpfmuskulatur",
+        "Propriozeption"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "akute_sprunggelenksverletzung",
+        "schwindel_akut"
+      ],
+      "anatomical_cues": [
+        "Das Körpergewicht vollständig auf das Standbein verlagern; bei Bedarf eine Stuhllehne zur Stabilisierung nutzen.",
+        "Das freie Bein anheben, im Hüftgelenk nach außen rotieren und die Fußsohle oberhalb oder unterhalb des Kniegelenks an der Innenseite des Standbeins platzieren (niemals direkt gegen das Kniegelenk drücken).",
+        "Die Wirbelsäule bis zum Scheitel aufrichten, Arme zum Ausbalancieren nutzen oder gestreckt über den Kopf führen und den Atem ruhig fließen lassen.",
+        "Nach einigen Atemzügen ausatmend kontrolliert auflösen und die Übung auf dem anderen Standbein wiederholen."
+      ],
+      "audio_asset_key": "asana_vrikshasana"
+    },
+    {
+      "exercise_id": "relaxation_schulter_anspannung_loesen",
+      "name_de": "Progressive Schulter-Nacken-Entspannung",
+      "name_sanskrit": null,
+      "category": "relaxation",
+      "goals": [
+        "stress_relief",
+        "general_wellbeing",
+        "male_stamina"
+      ],
+      "target_areas": [
+        "Oberer Trapezmuskel",
+        "Schulterheber",
+        "Nackenmuskulatur",
+        "Vegetatives Nervensystem"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_halswirbelsaeulenverletzung"
+      ],
+      "anatomical_cues": [
+        "Aufrecht auf dem vorderen Drittel des Stuhls sitzen oder stabil stehen, Kopf in neutraler Verlängerung der Wirbelsäule.",
+        "Einatmend beide Schultern kräftig zu den Ohren hochziehen und die Spannung im Schulter-Nacken-Bereich mehrere Sekunden halten, während der Atem weiterfließt.",
+        "Mit der nächsten Ausatmung die Schultern bewusst in Zeitlupe nach hinten unten gleiten lassen und die Muskulatur vollständig lösen.",
+        "Kurz nachspüren und den Wechsel aus maximaler Kontraktion und langsamer Entspannung dreimal wiederholen."
+      ],
+      "audio_asset_key": "relaxation_schulter_anspannung_loesen"
+    },
+    {
+      "exercise_id": "warmup_katze_kuh",
+      "name_de": "Katze-Kuh im Vierfüßlerstand",
+      "name_sanskrit": "Marjaryasana Bitilasana",
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "general_wellbeing",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Gesamte Wirbelsäule",
+        "Rückenstrecker",
+        "Bauchmuskulatur",
+        "Becken"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_handgelenksverletzung",
+        "akute_kniebeschwerden"
+      ],
+      "anatomical_cues": [
+        "Im Vierfüßlerstand Hände mit gespreizten Fingern unter den Schultern (bei Handgelenksbelastung leicht weiter vorne) und Knie unter den Hüftgelenken platzieren.",
+        "Ausgehend vom Steißbein ausatmend das Becken kippen und die Wirbelsäule segmentweise in einen runden Katzenbuckel aufwölben.",
+        "Einatmend erneut vom Steißbein beginnend das Becken nach vorne kippen, die Brustwirbelsäule kontrolliert absenken und den Blick leicht heben.",
+        "Die wellenförmige Mobilisation im eigenen ruhigen Atemrhythmus fließend wiederholen."
+      ],
+      "audio_asset_key": "warmup_katze_kuh"
+    },
+    {
+      "exercise_id": "asana_vierfuessler_diagonale",
+      "name_de": "Diagonaler Vierfüßlerstand",
+      "name_sanskrit": "Dandayamana Bharmanasana",
+      "category": "asana",
+      "goals": [
+        "core_stability",
+        "mobility"
+      ],
+      "target_areas": [
+        "Rückenstrecker",
+        "Multifidi",
+        "Gesäßmuskulatur",
+        "Schultermuskulatur"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "akute_handgelenksverletzung",
+        "akute_kniebeschwerden",
+        "akuter_bandscheibenvorfall"
+      ],
+      "anatomical_cues": [
+        "Aus dem neutralen Vierfüßlerstand die Wirbelsäule lang ausrichten und den Blick senkrecht zur Matte halten.",
+        "Mit der Einatmung gleichzeitig den rechten Arm nach vorne und das linke Bein nach hinten in die horizontale Streckung führen, ohne im unteren Rücken auszuweichen.",
+        "Mit der Ausatmung Hand und Knie kontrolliert zurück zur Matte absetzen.",
+        "Im ruhigen Wechsel mit dem linken Arm und dem rechten Bein wiederholen."
+      ],
+      "audio_asset_key": "asana_vierfuessler_diagonale"
+    },
+    {
+      "exercise_id": "relaxation_balasana",
+      "name_de": "Stellung des Kindes",
+      "name_sanskrit": "Balasana",
+      "category": "relaxation",
+      "goals": [
+        "stress_relief",
+        "sleep",
+        "mobility",
+        "male_stamina"
+      ],
+      "target_areas": [
+        "Unterer Rücken",
+        "Hüftgelenke",
+        "Beckenboden",
+        "Parasympathikus"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_kniebeschwerden",
+        "bluthochdruck_unbehandelt"
+      ],
+      "anatomical_cues": [
+        "Aus dem Vierfüßlerstand die Knie parallel oder leicht geöffnet positionieren und das Gesäß ausatmend Richtung Fersen absenken.",
+        "Die Stirn direkt auf der Matte oder auf den übereinandergelegten Händen ablegen, sodass Nacken und Schultern vollständig entlastet sind.",
+        "Den unteren Rücken und den Beckenraum passiv weich werden lassen und den Atem ruhig bis in den Bauch- und Lendenbereich fließen lassen.",
+        "Nach mehreren Atemzügen einatmend langsam Wirbel für Wirbel in den Fersensitz aufrollen."
+      ],
+      "audio_asset_key": "relaxation_balasana"
+    },
+    {
+      "exercise_id": "asana_adho_mukha_svanasana",
+      "name_de": "Herabschauender Hund",
+      "name_sanskrit": "Adho Mukha Svanasana",
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "core_stability",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Ischiocrurale Muskulatur",
+        "Wadenmuskulatur",
+        "Schultergürtel",
+        "Wirbelsäule"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "bluthochdruck_unbehandelt",
+        "glaukom",
+        "akute_handgelenksverletzung",
+        "akute_schulterverletzung"
+      ],
+      "anatomical_cues": [
+        "Aus dem Vierfüßlerstand Finger weit spreizen, Zehen aufstellen und die Hüften ausatmend nach hinten oben anheben.",
+        "Die Knie zunächst deutlich beugen, die Matte mit den Händen kraftvoll wegschieben und die Sitzbeinhöcker nach hinten oben strecken, um maximale Länge in der Wirbelsäule zu erzeugen.",
+        "Erst bei langem Rücken die Fersen schrittweise Richtung Boden senken, um die Beinrückseite zu dehnen.",
+        "Kopf entspannt zwischen den Oberarmen hängen lassen, ruhig weiteratmen und ausatmend über die Knie in die Stellung des Kindes absenken."
+      ],
+      "audio_asset_key": "asana_adho_mukha_svanasana"
+    },
+    {
+      "exercise_id": "asana_eka_pada_adho_mukha_svanasana",
+      "name_de": "Dreibeiniger Hund",
+      "name_sanskrit": "Eka Pada Adho Mukha Svanasana",
+      "category": "asana",
+      "goals": [
+        "core_stability",
+        "mobility"
+      ],
+      "target_areas": [
+        "Gesäßmuskulatur",
+        "Rückenstrecker",
+        "Schulterstabilisatoren",
+        "Ischiocrurale Muskulatur"
+      ],
+      "difficulty": 3,
+      "contraindications": [
+        "bluthochdruck_unbehandelt",
+        "glaukom",
+        "akute_handgelenksverletzung",
+        "akute_schulterverletzung"
+      ],
+      "anatomical_cues": [
+        "Aus einem stabilen herabschauenden Hund beide Hände gleichmäßig und kraftvoll in die Matte drücken.",
+        "Mit der Einatmung das rechte Bein gestreckt nach hinten oben anheben, während die Wirbelsäule lang und der Schultergürtel stabil bleibt.",
+        "Position für einen bis zwei ruhige Atemzüge halten, ohne den Atem anzuhalten.",
+        "Ausatmend den rechten Fuß kontrolliert zurücksetzen, einen Zwischenatemzug nehmen und die Übung mit dem linken Bein wiederholen."
+      ],
+      "audio_asset_key": "asana_eka_pada_adho_mukha_svanasana"
+    },
+    {
+      "exercise_id": "warmup_handgelenk_mobilisation",
+      "name_de": "Handgelenks-Mobilisation und Kreisen",
+      "name_sanskrit": null,
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Handgelenke",
+        "Unterarmbeuger",
+        "Unterarmstrecker"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_handgelenksverletzung",
+        "akute_karpaltunnel_beschwerden"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen, die Arme auf Schulterhöhe nach vorne strecken und die Schultern entspannt von den Ohren weghalten.",
+        "Im Atemfluss einatmend die Handflächen nach oben klappen (Dorsalextension) und ausatmend nach unten beugen (Palmarflexion).",
+        "Anschließend lockere Fäuste bilden und beide Handgelenke langsam und mit vollem Bewegungsumfang erst in die eine, dann in die andere Richtung kreisen.",
+        "Optional zum Abschluss die Finger verschränken und eine sanfte gemeinsame Achter- oder Kreisbewegung ausführen."
+      ],
+      "audio_asset_key": "warmup_handgelenk_mobilisation"
+    },
+    {
+      "exercise_id": "pranayama_bauchatmung",
+      "name_de": "Zwerchfell- und Bauchatmung",
+      "name_sanskrit": null,
+      "category": "pranayama",
+      "goals": [
+        "stress_relief",
+        "sleep",
+        "male_stamina",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Zwerchfell",
+        "Vagusnerv",
+        "Beckenboden",
+        "Bauchdecke"
+      ],
+      "difficulty": 1,
+      "contraindications": [],
+      "anatomical_cues": [
+        "Aufrecht und entspannt sitzen, Schultern, Kiefer und Stirn weich lassen und beide Hände als taktiles Feedback locker auf den Unterbauch legen.",
+        "Langsam über drei Sekunden durch die Nase tief einatmen und wahrnehmen, wie das Zwerchfell absinkt und sich die Bauchdecke sanft nach außen wölbt.",
+        "Nach einer kurzen, spannungsfreien Atempause von etwa einer Sekunde gleichmäßig über mindestens drei Sekunden ausatmen, sodass die Bauchdecke passiv zurücksinkt.",
+        "Erneut eine kurze natürliche Pause nach der Ausatmung zulassen und den ruhigen Rhythmus über mehrere Minuten beibehalten."
+      ],
+      "audio_asset_key": "pranayama_bauchatmung"
+    },
+    {
+      "exercise_id": "warmup_fussgelenk_mobilisation_sitzend",
+      "name_de": "Fuß- und Sprunggelenkmobilisation im Sitzen",
+      "name_sanskrit": null,
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Sprunggelenke",
+        "Wadenmuskulatur",
+        "Schienbeinmuskulatur",
+        "Venenpumpe"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_sprunggelenksverletzung"
+      ],
+      "anatomical_cues": [
+        "Auf das vordere Drittel des Stuhls setzen, die Wirbelsäule aufrichten und den linken Fuß flach am Boden verankern.",
+        "Das rechte Bein nach vorne ausstrecken und im Atemrhythmus den Fuß abwechselnd weit wegstrecken (Plantarflexion) und aktiv heranziehen (Dorsalflexion).",
+        "Danach große, langsame Kreise aus dem Sprunggelenk zeichnen und nach einigen Runden die Drehrichtung wechseln.",
+        "Den Fuß abstellen, kurz den Seitenunterschied wahrnehmen und die Sequenz vollständig mit dem linken Bein wiederholen."
+      ],
+      "audio_asset_key": "warmup_fussgelenk_mobilisation_sitzend"
+    },
+    {
+      "exercise_id": "warmup_hueftkreisen_stuhl",
+      "name_de": "Rumpf- und Hüftkreisen auf dem Stuhl",
+      "name_sanskrit": null,
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "male_stamina",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Hüftgelenke",
+        "Lendenwirbelsäule",
+        "Beckenboden",
+        "Brustkorb"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akuter_bandscheibenvorfall"
+      ],
+      "anatomical_cues": [
+        "Auf dem vorderen Stuhldrittel mit festem Fußkontakt sitzen, Hände locker auf den Oberschenkeln ablegen.",
+        "Aus den Hüftgelenken heraus den Oberkörper in weiten Kreisen bewegen: einatmend mit geöffnetem Brustkorb nach vorne lehnen, ausatmend mit gerundetem Rücken nach hinten rollen.",
+        "Das Becken bewusst über beide Sitzbeinhöcker abrollen lassen, um die tiefe Hüft- und Lendenmuskulatur zu mobilisieren.",
+        "Nach mehreren gleichmäßigen Kreisen die Drehrichtung wechseln und abschließend wieder mittig aufrichten."
+      ],
+      "audio_asset_key": "warmup_hueftkreisen_stuhl"
+    },
+    {
+      "exercise_id": "warmup_schulterkreisen_sitzend",
+      "name_de": "Schulterkreisen mit aufgelegten Fingerspitzen",
+      "name_sanskrit": null,
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "stress_relief",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Schultergelenke",
+        "Schulterblätter",
+        "Brustmuskulatur",
+        "Oberer Rücken"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_schulterverletzung"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen und die Fingerspitzen locker auf den jeweiligen Schulterdächern platzieren.",
+        "Mit den Ellenbogen große, langsame Kreise nach hinten, oben, vorne und unten zeichnen, sodass die Schulterblätter voll über den Brustkorb gleiten.",
+        "Die Bewegung mit ruhiger Atmung koppeln, zum Beispiel einatmend die Ellenbogen anheben und ausatmend absenken.",
+        "Nach einigen Runden die Bewegungsrichtung umkehren und anschließend die Arme locker ablegen."
+      ],
+      "audio_asset_key": "warmup_schulterkreisen_sitzend"
+    },
+    {
+      "exercise_id": "asana_garudasana_arme",
+      "name_de": "Adlerarme im Sitzen",
+      "name_sanskrit": "Garudasana",
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Rhomboiden",
+        "Hintere Schultermuskulatur",
+        "Schultergürtel",
+        "Oberarme"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_schulterverletzung"
+      ],
+      "anatomical_cues": [
+        "Im aufrechten Sitz den rechten Oberarm über den linken kreuzen, Unterarme anwinkeln und die Handflächen (oder Handrücken) aneinanderlegen.",
+        "Die Ellenbogen zunächst sanft nach unten senken und dann langsam etwas nach oben schieben, um die Dehnung zwischen den Schulterblättern gezielt zu dosieren.",
+        "Einige ruhige Atemzüge in die Dehnung des oberen Rückens halten, ohne die Schultern zu den Ohren zu ziehen.",
+        "Ausatmend auflösen, kurz nachspüren und die Arme gegengleich (links über rechts) wiederholen."
+      ],
+      "audio_asset_key": "asana_garudasana_arme"
+    },
+    {
+      "exercise_id": "warmup_nacken_halbkreis",
+      "name_de": "Vorderer Nacken-Halbkreis im Sitzen",
+      "name_sanskrit": null,
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Halswirbelsäule",
+        "Seitliche Nackenmuskulatur",
+        "Nackenstrecker"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_halswirbelsaeulenverletzung",
+        "akuter_hws_bandscheibenvorfall",
+        "schwindel_akut"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen, Schultern entspannt nach hinten unten sinken lassen.",
+        "Das rechte Ohr langsam Richtung rechte Schulter neigen und das Kinn anschließend in einem langsamen Halbkreis über das Brustbein bis zur linken Schulter rollen.",
+        "Die Bewegung kontrolliert auf demselben vorderen Weg zurückführen und den Kopf dabei nicht in den Nacken überstrecken.",
+        "Nach wenigen langsamen Wiederholungen den Kopf wieder neutral über der Wirbelsäule ausrichten."
+      ],
+      "audio_asset_key": "warmup_nacken_halbkreis"
+    },
+    {
+      "exercise_id": "relaxation_gesichtsmuskulatur_pmr",
+      "name_de": "Progressive Gesichtsmuskel-Entspannung",
+      "name_sanskrit": null,
+      "category": "relaxation",
+      "goals": [
+        "stress_relief",
+        "general_wellbeing",
+        "sleep"
+      ],
+      "target_areas": [
+        "Mimische Muskulatur",
+        "Stirnmuskulatur",
+        "Augenringmuskel",
+        "Kieferbereich"
+      ],
+      "difficulty": 1,
+      "contraindications": [],
+      "anatomical_cues": [
+        "Im aufrechten, bequemen Sitz alle Gesichtsmuskeln gleichzeitig fest Richtung Nasenspitze zusammenziehen (Stirn runzeln, Augen zukneifen, Lippen pressen).",
+        "Die maximale Kontraktion für einige Sekunden halten, während die Schultern entspannt bleiben und der Atem weiterfließt.",
+        "Mit der nächsten Ausatmung alle Gesichtszüge schlagartig vollständig lösen, Stirn glätten und Unterkiefer locker hängen lassen.",
+        "Die nachfolgende Entspannung und Durchblutung im Gesicht für mehrere ruhige Atemzüge wahrnehmen."
+      ],
+      "audio_asset_key": "relaxation_gesichtsmuskulatur_pmr"
+    },
+    {
+      "exercise_id": "asana_drehsitz_stuhl",
+      "name_de": "Sitzende Wirbelsäulendrehung auf dem Stuhl",
+      "name_sanskrit": "Ardha Matsyendrasana Variation",
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Brustwirbelsäule",
+        "Schräge Bauchmuskulatur",
+        "Rückenstrecker"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akuter_bandscheibenvorfall"
+      ],
+      "anatomical_cues": [
+        "Aufrecht auf dem vorderen Drittel des Stuhls mit beiden Füßen flach am Boden sitzen.",
+        "Die linke Hand außen auf den rechten Oberschenkel legen, einatmend den rechten Arm anheben und die Wirbelsäule lang aufrichten.",
+        "Ausatmend den Oberkörper sanft nach rechts rotieren, rechte Hand hinter dem Körper oder an der Stuhllehne ablegen und Schultern entspannt halten.",
+        "Einige ruhige Atemzüge halten, ausatmend zur Mitte zurückkehren und gegengleich nach links wiederholen."
+      ],
+      "audio_asset_key": "asana_drehsitz_stuhl"
+    },
+    {
+      "exercise_id": "warmup_augen_akkommodation",
+      "name_de": "Akkommodationstraining (Nah-Fern-Fokus)",
+      "name_sanskrit": null,
+      "category": "warmup",
+      "goals": [
+        "stress_relief",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Ziliarmuskel",
+        "Augenlinsen-Akkommodation",
+        "Äußere Augenmuskulatur"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_augenentzuendung",
+        "frische_augenoperation"
+      ],
+      "anatomical_cues": [
+        "Brille abnehmen, aufrecht sitzen und den rechten Arm mit ausgestrecktem Daumen auf Augenhöhe nach vorne strecken.",
+        "Den Blick im langsamen Wechsel scharf auf den Daumen, dann auf einen fernen Punkt im Raum, zurück zum Daumen und anschließend zur Nasenspitze fokussieren.",
+        "In jeder Fokusstufe kurz verweilen, bis das Bild klar eingestellt ist, während Kopf und Nacken ruhig bleiben.",
+        "Nach mehreren Durchgängen den Arm senken und die Augen kurz schließen, um die Muskulatur zu entlasten."
+      ],
+      "audio_asset_key": "warmup_augen_akkommodation"
+    },
+    {
+      "exercise_id": "warmup_augenmuskel_mobilisation",
+      "name_de": "Augenmuskel-Mobilisation in allen Blickrichtungen",
+      "name_sanskrit": null,
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "stress_relief",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Äußere Augenmuskeln",
+        "Peripheres Blickfeld"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_augenentzuendung",
+        "frische_augenoperation",
+        "schwindel_akut"
+      ],
+      "anatomical_cues": [
+        "Brille abnehmen, Kopf gerade und absolut unbewegt halten; nur die Augäpfel bewegen.",
+        "Zunächst den ausgestreckten Daumen in Zeitlupe zur jeweiligen Seite ins periphere Blickfeld und zurück verfolgen (rechts und links getrennt).",
+        "Anschließend ohne Daumen im Wechsel langsam nach oben und unten, nach rechts und links sowie entlang beider Diagonalen blicken.",
+        "Abschließend zwei langsame volle Augenkreise im Uhrzeigersinn und zwei gegen den Uhrzeigersinn ausführen, dann Augen schließen und entspannen."
+      ],
+      "audio_asset_key": "warmup_augenmuskel_mobilisation"
+    },
+    {
+      "exercise_id": "relaxation_augen_palmieren",
+      "name_de": "Palmieren zur Augenentspannung",
+      "name_sanskrit": null,
+      "category": "relaxation",
+      "goals": [
+        "stress_relief",
+        "general_wellbeing",
+        "sleep"
+      ],
+      "target_areas": [
+        "Augenmuskulatur",
+        "Periorbitale Muskulatur",
+        "Visueller Kortex"
+      ],
+      "difficulty": 1,
+      "contraindications": [],
+      "anatomical_cues": [
+        "Brille abnehmen und beide Handflächen kräftig aneinanderreiben, bis deutliche Reibungswärme entsteht.",
+        "Die Augen schließen und die gewölbten Handflächen sanft ohne Druck über die geschlossenen Augenlider legen, sodass kein Licht eindringt.",
+        "Die Wärme der Hände und die Dunkelheit zur Entspannung der Augenmuskulatur mehrere ruhige Atemzüge lang wirken lassen.",
+        "Die Hände wieder auf den Oberschenkeln ablegen, bei Bedarf den Vorgang einmal wiederholen und die Augen langsam öffnen."
+      ],
+      "audio_asset_key": "relaxation_augen_palmieren"
+    },
+    {
+      "exercise_id": "asana_nackendehnung_sitzend",
+      "name_de": "Seitliche und ventrale Nackendehnung im Sitzen",
+      "name_sanskrit": null,
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Oberer Trapezmuskel",
+        "Schulterheber",
+        "Nackenstrecker",
+        "Halswirbelsäule"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_halswirbelsaeulenverletzung",
+        "akuter_hws_bandscheibenvorfall"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen und das rechte Ohr sanft Richtung rechte Schulter neigen, während die linke Hand aktiv Richtung Boden schiebt.",
+        "Optional die rechte Hand locker auf die linke Kopfseite legen und ausschließlich das Eigengewicht des Arms ohne aktiven Zug nutzen; nach einigen Atemzügen einatmend aufrichten und Seite wechseln.",
+        "Für die hintere Nackendehnung das Kinn bei gerader Brustwirbelsäule Richtung Brustbein senken und optional die verschränkten Hände sanft auf den Hinterkopf legen.",
+        "Hände lösen, einatmend den Kopf kontrolliert in die neutrale Position aufrichten und die Schultern locker nach hinten unten kreisen."
+      ],
+      "audio_asset_key": "asana_nackendehnung_sitzend"
+    },
+    {
+      "exercise_id": "relaxation_kiefer_mobilisation",
+      "name_de": "Kiefergelenkmobilisation und Gähndehnung",
+      "name_sanskrit": null,
+      "category": "relaxation",
+      "goals": [
+        "stress_relief",
+        "sleep",
+        "male_stamina"
+      ],
+      "target_areas": [
+        "Kiefergelenk",
+        "Kaumuskulatur",
+        "Mundboden",
+        "Rachenraum"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_kiefergelenksentzuendung",
+        "kieferluxation_neigung"
+      ],
+      "anatomical_cues": [
+        "Im aufrechten Sitz die Zahnreihen leicht voneinander lösen und den Unterkiefer langsam mehrmals von rechts nach links bewegen.",
+        "Anschließend den Unterkiefer behutsam nach vorne schieben und wieder in die entspannte Ausgangsposition zurückführen.",
+        "Zum Abschluss den Mund weit öffnen, das Gaumensegel und den Rachenraum bewusst weiten und einen tiefen Gähnreflex auslösen.",
+        "Den Mund wieder schließen, Zunge entspannt ablegen und die reduzierte Spannung im Kiefergelenk wahrnehmen."
+      ],
+      "audio_asset_key": "relaxation_kiefer_mobilisation"
+    },
+    {
+      "exercise_id": "warmup_hand_finger_mobilisation",
+      "name_de": "Hände ausschütteln und Finger-Faust-Mobilisation",
+      "name_sanskrit": null,
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Fingergelenke",
+        "Handmuskulatur",
+        "Unterarme"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_handgelenksverletzung",
+        "akute_fingergelenksentzuendung"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen und zunächst beide Hände aus lockeren Handgelenken für einige Sekunden kräftig ausschütteln, um Spannung abzubauen und die Durchblutung anzuregen.",
+        "Die Arme auf Schulterhöhe nach vorne ausstrecken, Schultern entspannt lassen.",
+        "Einatmend alle Finger aktiv so weit wie möglich spreizen und ausatmend zu einer sanften Faust mit innenliegendem Daumen schließen.",
+        "Die Bewegung mehrere Runden im ruhigen Atemrhythmus wiederholen und die Hände danach auf den Oberschenkeln entspannen."
+      ],
+      "audio_asset_key": "warmup_hand_finger_mobilisation"
+    },
+    {
+      "exercise_id": "asana_hand_finger_dehnung",
+      "name_de": "Hand-, Finger- und Brustkorbdehnung im Sitzen",
+      "name_sanskrit": null,
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Fingerbeuger",
+        "Handflächenfaszie",
+        "Unterarmbeuger",
+        "Brustmuskulatur"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_karpaltunnel_beschwerden",
+        "akute_fingergelenksentzuendung"
+      ],
+      "anatomical_cues": [
+        "Die Finger vor dem Körper verschränken und die Arme ausatmend mit nach außen gedrehten Handflächen nach vorne in die Dehnung strecken.",
+        "Lösen, anschließend die Finger hinter dem Rücken verschränken und Ellenbogen sowie Schulterblätter zur Brustöffnung zueinanderführen.",
+        "Danach vor dem Brustkorb alle Fingerkuppen gespreizt aneinanderlegen und die Handballen voneinander lösen, um die Fingergelenke sanft in die Streckung zu dehnen.",
+        "Abschließend die Handflächen mit leichtem Druck bei gesenkten Schultern aneinanderlegen und wieder locker auf den Oberschenkeln ablegen."
+      ],
+      "audio_asset_key": "asana_hand_finger_dehnung"
+    },
+    {
+      "exercise_id": "relaxation_hand_fingermassage",
+      "name_de": "Selbstmassage der Fingerzwischenräume",
+      "name_sanskrit": null,
+      "category": "relaxation",
+      "goals": [
+        "stress_relief",
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Handbinnenmuskulatur",
+        "Daumenballen",
+        "Fingerzwischenräume"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_hautverletzung_hand"
+      ],
+      "anatomical_cues": [
+        "Mit dem Daumen der rechten Hand auf der Handinnenfläche und Zeige- sowie Mittelfinger auf dem Handrücken den Muskel- und Hautbereich zwischen Daumen und Zeigefinger der linken Hand mit sanftem, kreisendem Druck ausmassieren.",
+        "Systematisch nacheinander alle übrigen Fingerzwischenräume bis zum kleinen Finger massieren und bei druckempfindlichen Stellen die Intensität moderat halten.",
+        "Die komplette Massage spiegelbildlich an der anderen Hand wiederholen.",
+        "Optional zum Abschluss die Fingernägel beider Hände kurz sanft aneinanderreiben und die Hände entspannt auf den Oberschenkeln ruhen lassen."
+      ],
+      "audio_asset_key": "relaxation_hand_fingermassage"
+    },
+    {
+      "exercise_id": "pranayama_atembeobachtung",
+      "name_de": "Fokussierte Nasenatem-Wahrnehmung",
+      "name_sanskrit": null,
+      "category": "pranayama",
+      "goals": [
+        "stress_relief",
+        "sleep",
+        "male_stamina",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Atemwege",
+        "Vagusnerv",
+        "Aufmerksamkeitsfokus",
+        "Vegetatives Nervensystem"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_nasennebenhoehlenentzuendung"
+      ],
+      "anatomical_cues": [
+        "Aufrecht und entspannt sitzen, die Augen schließen und die Hände locker auf den Oberschenkeln ablegen.",
+        "Die Aufmerksamkeit ausschließlich auf die Naseneingänge richten und ohne den Atem zu forcieren wahrnehmen, wie kühlere Luft einströmt.",
+        "Bei der Ausatmung bewusst die leicht wärmere und feuchtere Ausatemluft an den Nasenöffnungen spüren.",
+        "Abschweifende Gedanken sachlich bemerken und den Fokus über einige Minuten ruhig zum Luftstrom an der Nase zurückführen."
+      ],
+      "audio_asset_key": "pranayama_atembeobachtung"
+    },
+    {
+      "exercise_id": "asana_vorwaertsbeuge_stuhl",
+      "name_de": "Sitzende Vorwärtsbeuge auf dem Stuhl",
+      "name_sanskrit": "Paschimottanasana Variation",
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Rückenstrecker",
+        "Lendenwirbelsäule",
+        "Nackenmuskulatur"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akuter_bandscheibenvorfall",
+        "bluthochdruck_unbehandelt",
+        "schwindel_akut"
+      ],
+      "anatomical_cues": [
+        "Auf dem vorderen Stuhldrittel mit fest am Boden stehenden Füßen sitzen und einatmend beide Arme lang nach oben strecken.",
+        "Ausatmend mit langem Oberkörper nach vorne über die Oberschenkel absenken und Kopf sowie Arme entspannt hängen lassen.",
+        "Für einige ruhige Atemzüge die Entlastung im Rücken und Nacken wahrnehmen.",
+        "Beide Füße aktiv in den Boden drücken und einatmend kontrolliert mit gestreckten Armen zurück in den aufrechten Sitz kommen."
+      ],
+      "audio_asset_key": "asana_vorwaertsbeuge_stuhl"
+    },
+    {
+      "exercise_id": "warmup_knie_zur_brust_sitzend",
+      "name_de": "Einbeiniger Knie-zur-Brust-Zug im Sitzen",
+      "name_sanskrit": "Apanasana Variation",
+      "category": "warmup",
+      "goals": [
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Hüftgelenke",
+        "Gesäßmuskulatur",
+        "Unterer Rücken"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_hueftgelenksbeschwerden",
+        "akute_kniebeschwerden"
+      ],
+      "anatomical_cues": [
+        "Aufrecht auf dem vorderen Teil des Stuhls sitzen, sodass das Becken stabil bleibt.",
+        "Einatmend das rechte Knie anheben, mit beiden Händen am Schienbein oder in der Kniekehle umgreifen und nah zum Oberkörper ziehen.",
+        "Die Wirbelsäule während des Haltens aufgerichtet lassen, Schultern senken und gleichmäßig weiteratmen.",
+        "Ausatmend den Fuß kontrolliert absetzen und die Bewegung auf der linken Seite wiederholen."
+      ],
+      "audio_asset_key": "warmup_knie_zur_brust_sitzend"
+    },
+    {
+      "exercise_id": "asana_seitbeuge_stuhl",
+      "name_de": "Laterale Rumpfdehnung im Sitzen",
+      "name_sanskrit": null,
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Seitliche Rumpfmuskulatur",
+        "Zwischenrippenmuskulatur",
+        "Latissimus",
+        "Brustwirbelsäule"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akuter_bandscheibenvorfall"
+      ],
+      "anatomical_cues": [
+        "Aufrecht auf dem Stuhl sitzen, beide Sitzbeinhöcker fest verankern und die linke Hand seitlich am Stuhl abstützen (oder beide Arme mit verschränkten Fingern nach oben strecken).",
+        "Einatmend den rechten Arm lang nach oben führen und Länge in der Flanke schaffen.",
+        "Ausatmend den Oberkörper rein seitlich nach links neigen, ohne nach vorne einzuknicken, und die untere Schulter entspannt lassen.",
+        "Für zwei bis drei ruhige Atemzüge die Dehnung der seitlichen Rippenbögen halten, einatmend aufrichten und zur anderen Seite wiederholen."
+      ],
+      "audio_asset_key": "asana_seitbeuge_stuhl"
+    },
+    {
+      "exercise_id": "asana_brustoeffnung_stuhl",
+      "name_de": "Sitzende Brustöffnung und sanfte Rückbeuge",
+      "name_sanskrit": null,
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "general_wellbeing"
+      ],
+      "target_areas": [
+        "Brustmuskulatur",
+        "Vordere Schultermuskulatur",
+        "Brustwirbelsäule"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_schulterverletzung",
+        "akute_halswirbelsaeulenverletzung"
+      ],
+      "anatomical_cues": [
+        "Aufrecht auf dem vorderen Drittel des Stuhls sitzen und die Finger hinter dem Rücken verschränken.",
+        "Ellenbogen und Schulterblätter aktiv zueinander und nach hinten unten ziehen, sodass sich das Brustbein hebt und der vordere Brustkorb weitet.",
+        "Die Halswirbelsäule in sanfter Verlängerung halten, ohne den Kopf in den Nacken fallen zu lassen, und mehrere Atemzüge tief in den Brustkorb atmen.",
+        "Einatmend in die neutrale Haltung zurückkehren und ausatmend die Hände auf den Oberschenkeln ablegen."
+      ],
+      "audio_asset_key": "asana_brustoeffnung_stuhl"
+    },
+    {
+      "exercise_id": "asana_hueftoeffnung_vierer_stuhl",
+      "name_de": "Sitzende Hüftöffnung in Vierer-Position",
+      "name_sanskrit": "Eka Pada Kapotasana Variation",
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "male_stamina",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Piriformis",
+        "Hüftaußenrotatoren",
+        "Gesäßmuskulatur",
+        "Beckenboden"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_kniebeschwerden",
+        "hueftendoprothese_frisch"
+      ],
+      "anatomical_cues": [
+        "Aufrecht auf dem vorderen Drittel des Stuhls sitzen und den rechten Außenknöchel oberhalb des linken Knies auf den linken Oberschenkel legen (rechter Fuß leicht angezogen zum Knieschutz).",
+        "Das rechte Knie nur so weit nach unten sinken lassen, wie es schmerzfrei möglich ist, ohne das Becken zu verdrehen.",
+        "Zur Intensivierung der Dehnung mit langer, gerader Wirbelsäule aus dem Hüftgelenk leicht nach vorne lehnen und tief, ruhig in den Beckenraum atmen.",
+        "Nach mehreren Atemzügen einatmend aufrichten, Fuß abstellen und gegengleich mit dem linken Bein wiederholen."
+      ],
+      "audio_asset_key": "asana_hueftoeffnung_vierer_stuhl"
+    }
+  ],
+  "progressions": [
+    {
+      "exercise_id": "warmup_rumpfdrehung_stehend",
+      "week_number": 1,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_streckung_zehenspitzen",
+      "week_number": 1,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_armkreisen_gegenlaeufig",
+      "week_number": 2,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_utkatasana",
+      "week_number": 2,
+      "duration_seconds": 45,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_utkatasana",
+      "week_number": 3,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_uttanasana",
+      "week_number": 2,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_virabhadrasana_1_brustoeffnung",
+      "week_number": 2,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_drehung_stehend_gekreuzt",
+      "week_number": 2,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_vrikshasana",
+      "week_number": 2,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "relaxation_schulter_anspannung_loesen",
+      "week_number": 1,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_katze_kuh",
+      "week_number": 3,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_vierfuessler_diagonale",
+      "week_number": 3,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "relaxation_balasana",
+      "week_number": 3,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_adho_mukha_svanasana",
+      "week_number": 3,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_eka_pada_adho_mukha_svanasana",
+      "week_number": 3,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_handgelenk_mobilisation",
+      "week_number": 2,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "pranayama_bauchatmung",
+      "week_number": 1,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-4"
+    },
+    {
+      "exercise_id": "pranayama_bauchatmung",
+      "week_number": 2,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "warmup_fussgelenk_mobilisation_sitzend",
+      "week_number": 1,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_hueftkreisen_stuhl",
+      "week_number": 1,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_schulterkreisen_sitzend",
+      "week_number": 1,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_garudasana_arme",
+      "week_number": 1,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_nacken_halbkreis",
+      "week_number": 1,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "relaxation_gesichtsmuskulatur_pmr",
+      "week_number": 1,
+      "duration_seconds": 45,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_drehsitz_stuhl",
+      "week_number": 2,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_augen_akkommodation",
+      "week_number": 1,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_augenmuskel_mobilisation",
+      "week_number": 1,
+      "duration_seconds": 180,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "relaxation_augen_palmieren",
+      "week_number": 1,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_nackendehnung_sitzend",
+      "week_number": 1,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "relaxation_kiefer_mobilisation",
+      "week_number": 1,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_hand_finger_mobilisation",
+      "week_number": 2,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_hand_finger_dehnung",
+      "week_number": 2,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "relaxation_hand_fingermassage",
+      "week_number": 2,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "pranayama_atembeobachtung",
+      "week_number": 1,
+      "duration_seconds": 120,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "pranayama_atembeobachtung",
+      "week_number": 2,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "asana_vorwaertsbeuge_stuhl",
+      "week_number": 2,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "warmup_knie_zur_brust_sitzend",
+      "week_number": 2,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_seitbeuge_stuhl",
+      "week_number": 2,
+      "duration_seconds": 60,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_brustoeffnung_stuhl",
+      "week_number": 2,
+      "duration_seconds": 45,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "asana_hueftoeffnung_vierer_stuhl",
+      "week_number": 2,
+      "duration_seconds": 90,
+      "breath_ratio": null
+    }
+  ],
+  "course_templates": [
+    {
+      "template_id": "office_yoga_w1_stuhl_mobilisation",
+      "week_number": 1,
+      "session_focus": "Ganzkörper-Mobilisation auf dem Stuhl und Atem-Reset",
+      "exercise_ids": [
+        "warmup_fussgelenk_mobilisation_sitzend",
+        "warmup_hueftkreisen_stuhl",
+        "warmup_schulterkreisen_sitzend",
+        "asana_garudasana_arme",
+        "warmup_nacken_halbkreis",
+        "relaxation_gesichtsmuskulatur_pmr",
+        "pranayama_atembeobachtung",
+        "pranayama_bauchatmung"
+      ]
+    },
+    {
+      "template_id": "office_yoga_w1_nacken_schulter_augen",
+      "week_number": 1,
+      "session_focus": "Entlastung für Schultern, Nacken, Kiefer und Augen am Arbeitsplatz",
+      "exercise_ids": [
+        "relaxation_schulter_anspannung_loesen",
+        "warmup_schulterkreisen_sitzend",
+        "asana_nackendehnung_sitzend",
+        "relaxation_kiefer_mobilisation",
+        "relaxation_gesichtsmuskulatur_pmr",
+        "warmup_augen_akkommodation",
+        "warmup_augenmuskel_mobilisation",
+        "relaxation_augen_palmieren",
+        "pranayama_bauchatmung"
+      ]
+    },
+    {
+      "template_id": "office_yoga_w2_haende_stuhl_flow",
+      "week_number": 2,
+      "session_focus": "Dynamischer Stuhl-Flow, Hüftöffnung und Handentlastung",
+      "exercise_ids": [
+        "warmup_hand_finger_mobilisation",
+        "warmup_handgelenk_mobilisation",
+        "asana_hand_finger_dehnung",
+        "relaxation_hand_fingermassage",
+        "asana_vorwaertsbeuge_stuhl",
+        "warmup_knie_zur_brust_sitzend",
+        "asana_seitbeuge_stuhl",
+        "asana_drehsitz_stuhl",
+        "asana_brustoeffnung_stuhl",
+        "asana_hueftoeffnung_vierer_stuhl",
+        "pranayama_bauchatmung"
+      ]
+    },
+    {
+      "template_id": "office_yoga_w2_stehen_kraft_balance",
+      "week_number": 2,
+      "session_focus": "Stehende Kräftigung, Wirbelsäulenrotation und Gleichgewicht",
+      "exercise_ids": [
+        "warmup_rumpfdrehung_stehend",
+        "warmup_streckung_zehenspitzen",
+        "warmup_armkreisen_gegenlaeufig",
+        "asana_utkatasana",
+        "asana_uttanasana",
+        "asana_virabhadrasana_1_brustoeffnung",
+        "asana_drehung_stehend_gekreuzt",
+        "asana_vrikshasana",
+        "pranayama_atembeobachtung"
+      ]
+    },
+    {
+      "template_id": "office_yoga_w3_matte_ruecken",
+      "week_number": 3,
+      "session_focus": "Rückenkräftigung und Wirbelsäulenmobilisation auf der Matte",
+      "exercise_ids": [
+        "warmup_katze_kuh",
+        "asana_vierfuessler_diagonale",
+        "relaxation_balasana",
+        "asana_adho_mukha_svanasana",
+        "asana_eka_pada_adho_mukha_svanasana",
+        "warmup_handgelenk_mobilisation",
+        "pranayama_bauchatmung"
+      ]
+    }
+  ]
+}
