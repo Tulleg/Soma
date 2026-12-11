@@ -62,3 +62,40 @@ Alle Skripte laufen im virtuellen Python-Environment unter `pipeline/.venv`:
    ```
 
 > **Hinweis zur Wissensdatenbank:** Die lokale App lädt `apps/mobile/assets/data/yoga_knowledge_base.json` vollständig offline und befüllt beim App-Start idempotent die lokale SQLite-Datenbank (`yoga_app.db`) inkl. der 4 Standard-Atemtimer-Presets.
+
+## Phase 2: KI-Plan-Backend (`apps/api`, Hono + Zod + Vitest)
+
+1. **Abhängigkeiten installieren:**
+   ```bash
+   cd apps/api
+   npm install
+   ```
+
+2. **Umgebungsvariablen (optional):**
+   Kopiere `apps/api/.env.example` nach `apps/api/.env`, falls du einen echten LLM-Provider (`LLM_API_KEY`, `LLM_PROVIDER=gemini|openai`) anbinden möchtest. **Ohne `LLM_API_KEY` läuft das Backend automatisch im deterministischen Offline-/Dev-Fallback-Modus** (kostenlos und komplett offline auf Pop!_OS testbar).
+
+3. **Backend-Server starten (Standard-Port `3001`):**
+   ```bash
+   cd apps/api
+   npm run dev
+   # oder ohne File-Watcher:
+   npm start
+   ```
+
+4. **Endpunkte lokal testen:**
+   ```bash
+   # Status & Anzahl geladener Übungen prüfen
+   curl http://localhost:3001/health
+
+   # 4-Wochen-Plan generieren (inkl. hartem Kontraindikations-Safety-Filter)
+   curl -X POST http://localhost:3001/api/generate-plan \
+     -H "Content-Type: application/json" \
+     -d '{"goals":["male_stamina"],"sessionMinutes":20,"level":2,"contraindications":["Bluthochdruck"]}'
+   ```
+
+5. **TypeScript-Prüfung (`strict: true`) & automatisierte Vitest-Tests ausführen:**
+   ```bash
+   cd apps/api
+   npx tsc --noEmit
+   npm test
+   ```

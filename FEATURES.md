@@ -31,8 +31,8 @@ Status-Legende: `[ ]` Offen | `[~]` In Arbeit | `[x]` Abgeschlossen
 *Ziel: App erstellt nach 60-Sekunden-Interview einen personalisierten, sicheren Mehrwochenplan.*
 
 - [x] **P2.1 Onboarding-Wizard UI:** Geführtes Interview (1 Frage pro Screen): Hauptziel, Zeitbudget (10/20/30 Min.), Level, Kontraindikationen, Pflicht-Disclaimer.
-- [ ] **P2.2 Backend-API:** TypeScript-Endpunkt (`apps/api`, Hono) mit Zod-Input/Output-Validierung.
-- [ ] **P2.3 KI-Plan-Logik & Safety-Filter:** LLM wählt ausschließlich `exercise_id`s aus dem Katalog; harter Code-Filter blockiert alle Übungen mit kollidierenden Kontraindikationen.
+- [x] **P2.2 Backend-API:** TypeScript-Endpunkt (`apps/api`, Hono) mit Zod-Input/Output-Validierung.
+- [x] **P2.3 KI-Plan-Logik & Safety-Filter:** LLM wählt ausschließlich `exercise_id`s aus dem Katalog; harter Code-Filter blockiert alle Übungen mit kollidierenden Kontraindikationen.
 - [ ] **P2.4 Wochenplan & Progression:** Speichern des generierten Plans in SQLite, Wochenübersicht und automatisches Hochstufen von Dauer/Atemrhythmus nach absolvierten Einheiten.
 
 ---
