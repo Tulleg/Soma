@@ -504,7 +504,7 @@ class TestManifestAndRealAssetsIntegration:
     def test_real_generated_assets_cover_all_kb_exercises_and_valid_manifest(self) -> None:
         exercises = gen.load_exercises_from_kb(REAL_KB_PATH)
         expected_exercise_keys = sorted(str(ex["audio_asset_key"]) for ex in exercises)
-        assert len(expected_exercise_keys) == 88
+        assert len(expected_exercise_keys) == 100
 
         # 1. All 5 real synthesized cues exist and have valid non-silent WAVs
         for cue_key in gen.CUE_KEYS:
@@ -516,7 +516,7 @@ class TestManifestAndRealAssetsIntegration:
             assert max(abs(s) for s in pcm) > 1000
             assert pcm[0] == 0 and pcm[-1] == 0
 
-        # 2. All 4 standard + 88 exercise voice WAVs exist and are valid WAV files
+        # 2. All 4 standard + 100 exercise voice WAVs exist and are valid WAV files
         all_voice_keys = list(gen.STANDARD_VOICE_PROMPTS.keys()) + expected_exercise_keys
         for voice_key in all_voice_keys:
             voice_path = REAL_AUDIO_DIR / "voice" / f"{voice_key}.wav"

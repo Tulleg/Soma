@@ -280,6 +280,7 @@ describe("planApi & Offline-Resilienz (P2.4)", () => {
     );
 
     const categoriesUsed = new Set<string>();
+    const bandhaIdsUsed = new Set<string>();
     const allTexts: string[] = [];
 
     for (const week of plan.weeks) {
@@ -288,7 +289,12 @@ describe("planApi & Offline-Resilienz (P2.4)", () => {
         allTexts.push(session.title, session.focus);
         for (const block of session.blocks) {
           const ex = allById.get(block.exercise_id);
-          if (ex) categoriesUsed.add(ex.category);
+          if (ex) {
+            categoriesUsed.add(ex.category);
+            if (ex.category === "bandha") {
+              bandhaIdsUsed.add(ex.exercise_id);
+            }
+          }
         }
       }
     }
@@ -296,6 +302,8 @@ describe("planApi & Offline-Resilienz (P2.4)", () => {
     expect(categoriesUsed.has("bandha")).toBe(true);
     expect(categoriesUsed.has("pranayama")).toBe(true);
     expect(categoriesUsed.has("asana")).toBe(true);
+    expect(bandhaIdsUsed.size).toBeGreaterThanOrEqual(4);
+    expect(bandhaIdsUsed.has("bandha_reverse_kegels")).toBe(true);
 
     // Keine Esoterik-Begriffe
     const joinedText = allTexts.join(" ");

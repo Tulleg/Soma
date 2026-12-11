@@ -27,9 +27,9 @@ const ESOTERIC_OR_EXPLICIT_PATTERN =
 describe("catalog — Read-Only Master-Wissensdatenbank", () => {
   it("lädt pipeline/yoga_knowledge_base.json vollständig und unveränderlich", () => {
     expect(catalog.schemaVersion).toBe("1.0.0");
-    expect(catalog.exercises.length).toBe(88);
-    expect(catalog.progressions.length).toBe(127);
-    expect(catalog.courseTemplates.length).toBe(28);
+    expect(catalog.exercises.length).toBe(100);
+    expect(catalog.progressions.length).toBe(175);
+    expect(catalog.courseTemplates.length).toBe(30);
 
     expect(Object.isFrozen(catalog)).toBe(true);
     expect(Object.isFrozen(catalog.exercises)).toBe(true);
@@ -117,6 +117,60 @@ describe("planGenerator — Offline-Fallback-Generator & Spezial-Regel male_stam
       expect(categoriesInWeek.has("bandha")).toBe(true);
       expect(categoriesInWeek.has("pranayama")).toBe(true);
       expect(categoriesInWeek.has("asana")).toBe(true);
+    }
+  });
+
+  it("verteilt bei male_stamina mehrere verschiedene Beckenboden-/Bandha-Übungen (Aktivierung + Reverse Kegels/Loslassen) sowie Hüft-Asanas & Sympathikus-Dämpfung über die 4 Wochen", async () => {
+    for (const sessionMinutes of [10, 20, 30] as const) {
+      const plan = await generatePlan(
+        {
+          goals: ["male_stamina"],
+          sessionMinutes,
+          level: 2,
+          contraindications: [],
+        },
+        catalog,
+        { now: () => new Date("2026-12-11T10:00:00.000Z") }
+      );
+
+      const usedBandhaIds = new Set<string>();
+      const usedHipAsanaIds = new Set<string>();
+      const usedPranayamaIds = new Set<string>();
+
+      for (const week of plan.weeks) {
+        for (const session of week.sessions) {
+          const sessionBandhas: string[] = [];
+          for (const block of session.blocks) {
+            const ex = catalog.exerciseById.get(block.exercise_id)!;
+            if (ex.category === "bandha") {
+              usedBandhaIds.add(ex.exercise_id);
+              sessionBandhas.push(ex.exercise_id);
+            } else if (ex.category === "asana") {
+              usedHipAsanaIds.add(ex.exercise_id);
+            } else if (ex.category === "pranayama") {
+              usedPranayamaIds.add(ex.exercise_id);
+            }
+          }
+
+          if (sessionMinutes >= 20) {
+            // In 20- & 30-Minuten-Sessions werden Aktivierung & bewusstes Loslassen kombiniert
+            expect(sessionBandhas.length).toBeGreaterThanOrEqual(2);
+            expect(
+              sessionBandhas.some(
+                (id) =>
+                  id === "bandha_reverse_kegels" ||
+                  id === "bandha_atem_beckenboden_synergie"
+              )
+            ).toBe(true);
+          }
+        }
+      }
+
+      // Über die 4 Wochen werden mehrere unterschiedliche Bandha- & Becken-Übungen genutzt
+      expect(usedBandhaIds.size).toBeGreaterThanOrEqual(4);
+      expect(usedBandhaIds.has("bandha_reverse_kegels")).toBe(true);
+      expect(usedHipAsanaIds.size).toBeGreaterThanOrEqual(3);
+      expect(usedPranayamaIds.size).toBeGreaterThanOrEqual(2);
     }
   });
 

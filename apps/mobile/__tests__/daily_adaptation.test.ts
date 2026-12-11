@@ -288,7 +288,7 @@ describe("dailyAdaptation Engine (P4.2)", () => {
     expect(sinusIds).toContain("pranayama_bauchatmung");
   });
 
-  it("verifies safety against the full seeded 88-exercise SQLite knowledge base", () => {
+  it("verifies safety against the full seeded 100-exercise SQLite knowledge base", () => {
     const { sqlite, db } = createSeededTestDb();
     try {
       const allExercises = getAllExercises(db);

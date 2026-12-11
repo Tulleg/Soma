@@ -22,6 +22,7 @@ SETS_DIR = PIPELINE_DIR / "sets"
 MASTER_FILE = PIPELINE_DIR / "yoga_knowledge_base.json"
 
 EXPECTED_SET_NAMES: tuple[str, ...] = (
+    "beckenboden_maenner",
     "entspannung_8w",
     "hatha_anfaenger_10w",
     "office_yoga",
@@ -224,6 +225,40 @@ class TestMasterKnowledgeBaseQuality:
                 f"Fehlende Pflicht-Kontraindikationen bei {ex_id}: {missing} (vorhanden: {actual})"
             )
 
+    def test_pelvic_floor_set_covers_all_three_pillars_and_safety_contraindications(
+        self, master_kb: dict[str, Any]
+    ) -> None:
+        pelvic_set = _load_json(SETS_DIR / "beckenboden_maenner.json")
+        pelvic_exercises = pelvic_set["exercises"]
+        assert len(pelvic_exercises) >= 10
+
+        categories = {ex["category"] for ex in pelvic_exercises}
+        assert {"bandha", "asana", "pranayama", "relaxation"}.issubset(categories)
+
+        pelvic_ids = {ex["exercise_id"] for ex in pelvic_exercises}
+        assert "bandha_reverse_kegels" in pelvic_ids
+        assert "bandha_beckenboden_aktivierung_basis" in pelvic_ids
+        assert "bandha_ashwini_mudra" in pelvic_ids
+        assert "bandha_atem_beckenboden_synergie" in pelvic_ids
+        assert "asana_malasana" in pelvic_ids
+        assert "relaxation_konstruktive_ruheposition" in pelvic_ids
+
+        # Every bandha in the pelvic floor set must carry urological/pelvic safety contraindications
+        for ex in pelvic_exercises:
+            if ex["category"] == "bandha":
+                contras = set(ex["contraindications"])
+                assert {
+                    "frische_urologische_operation",
+                    "akute_beckenbodenentzuendung",
+                }.issubset(contras), f"Sicherheits-Kontraindikation fehlt bei {ex['exercise_id']}"
+
+        # Verify both course templates exist and all pelvic exercises exist in master KB
+        template_ids = {t["template_id"] for t in pelvic_set["course_templates"]}
+        assert {"pelvic_control_w1", "pelvic_control_w3"}.issubset(template_ids)
+
+        master_ids = {ex["exercise_id"] for ex in master_kb["exercises"]}
+        assert pelvic_ids.issubset(master_ids)
+
 
 # ---------------------------------------------------------------------------
 # 3. Monotonic Progressions on Key Exercises
@@ -238,6 +273,11 @@ class TestKeyExerciseProgressions:
             ("pranayama_bauchatmung", 3, True),
             ("bandha_mula_bandha", 3, True),
             ("pranayama_kapalabhati", 4, False),
+            ("bandha_reverse_kegels", 4, True),
+            ("bandha_beckenboden_aktivierung_basis", 4, True),
+            ("bandha_ashwini_mudra", 4, True),
+            ("asana_malasana", 4, True),
+            ("pranayama_ausatmung_liegend_beckenfokus", 4, True),
         ],
     )
     def test_key_exercise_progressions_are_realistic_and_monotonic(

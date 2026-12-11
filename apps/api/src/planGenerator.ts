@@ -52,9 +52,15 @@ const GOAL_LABELS_DE: Record<Goal, string> = {
 };
 
 const HIP_PELVIS_AREA_PATTERN =
-  /hüft|becken|piriformis|gesäß|lenden|kreuzbein|tiefenrumpf|pubococcygeus/i;
+  /hüft|becken|piriformis|gesäß|lenden|kreuzbein|tiefenrumpf|pubococcygeus|levator|adduktoren|leisten/i;
+
+const PELVIC_RELEASE_BANDHA_IDS: readonly string[] = [
+  "bandha_reverse_kegels",
+  "bandha_atem_beckenboden_synergie",
+];
 
 const CALMING_PRANAYAMA_PREFERRED_IDS: readonly string[] = [
+  "pranayama_ausatmung_liegend_beckenfokus",
   "pranayama_verlaengerte_ausatmung",
   "pranayama_nadi_shodhana",
   "pranayama_bauchatmung",
@@ -145,7 +151,7 @@ function scoreExerciseForRequest(
       score += 10;
     }
     if (
-      exercise.category === "asana" &&
+      (exercise.category === "asana" || exercise.category === "relaxation") &&
       exercise.target_areas.some((area) => HIP_PELVIS_AREA_PATTERN.test(area))
     ) {
       score += 8;
@@ -416,6 +422,12 @@ export function generateDeterministicFallbackPlan(
     ex.target_areas.some((area) => HIP_PELVIS_AREA_PATTERN.test(area))
   );
   const bandhas = byCategory("bandha");
+  const pelvicReleaseBandhas = bandhas.filter((ex) =>
+    PELVIC_RELEASE_BANDHA_IDS.includes(ex.exercise_id)
+  );
+  const pelvicActivationBandhas = bandhas.filter(
+    (ex) => !PELVIC_RELEASE_BANDHA_IDS.includes(ex.exercise_id)
+  );
   const pranayamas = byCategory("pranayama").sort((a, b) => {
     const idxA = CALMING_PRANAYAMA_PREFERRED_IDS.indexOf(a.exercise_id);
     const idxB = CALMING_PRANAYAMA_PREFERRED_IDS.indexOf(b.exercise_id);
@@ -454,27 +466,46 @@ export function generateDeterministicFallbackPlan(
       };
 
       if (isMaleStamina) {
-        // Pflicht-Dreiklang für `male_stamina` (sofern nach Safety-Filter verfügbar):
+        // Pflicht-Kombination für `male_stamina` (sofern nach Safety-Filter verfügbar):
         // 1. Hüft-/Beckenmobilität (`asana`)
-        // 2. Beckenboden-Kontrolle (`bandha`)
-        // 3. Sympathikus-Dämpfung (`pranayama`)
-        if (targetBlockCount >= 5) {
-          addFromPool(warmups, rotation);
-        }
+        // 2. Beckenboden-Kontrolle: Aktivierung + bewusstes Loslassen (`bandha`, z. B. Reverse Kegels)
+        // 3. Sympathikus-Dämpfung (`pranayama`) & passive Beckenentspannung (`relaxation`)
         addFromPool(
           hipPelvisAsanas.length > 0 ? hipPelvisAsanas : asanas,
           rotation
         );
-        addFromPool(bandhas, rotation);
-        addFromPool(pranayamas, rotation);
-        if (targetBlockCount >= 5) {
-          addFromPool(relaxations, rotation);
-        }
         if (targetBlockCount >= 6) {
           addFromPool(
             hipPelvisAsanas.length > 1 ? hipPelvisAsanas : asanas,
             rotation + 1
           );
+        }
+
+        if (targetBlockCount >= 5) {
+          addFromPool(
+            pelvicActivationBandhas.length > 0
+              ? pelvicActivationBandhas
+              : bandhas,
+            rotation
+          );
+          addFromPool(
+            pelvicReleaseBandhas.length > 0 ? pelvicReleaseBandhas : bandhas,
+            rotation
+          );
+        } else {
+          // 10-Minuten-Format: über die 4 Wochen abwechselnd Aktivierung und bewusstes Loslassen
+          const preferredBandhaPool =
+            rotation % 2 === 1 && pelvicReleaseBandhas.length > 0
+              ? pelvicReleaseBandhas
+              : pelvicActivationBandhas.length > 0
+                ? pelvicActivationBandhas
+                : bandhas;
+          addFromPool(preferredBandhaPool, Math.floor(rotation / 2));
+        }
+
+        addFromPool(pranayamas, rotation);
+        if (targetBlockCount >= 5) {
+          addFromPool(relaxations, rotation);
         }
       } else {
         // Allgemeine, zielorientierte Sequenz: Warmup -> Fokus-Asanas -> Pranayama -> Entspannung
@@ -579,7 +610,7 @@ export function buildLlmPlanPrompts(
   safeProgressions: readonly Progression[]
 ): { systemPrompt: string; userPrompt: string } {
   const maleStaminaRule = request.goals.includes("male_stamina")
-    ? "SPEZIAL-REGEL male_stamina: Kombiniere gezielt Beckenboden-Übungen (category='bandha'), Sympathikus-Dämpfung (category='pranayama', z. B. verlängerte Ausatmung oder Wechselatmung) und Hüft-/Beckenmobilität (category='asana') in rein sachlicher, anatomischer Sprache (keine expliziten Begriffe)."
+    ? "SPEZIAL-REGEL male_stamina: Verteile über die 4 Wochen gezielt verschiedene Beckenboden-Übungen (category='bandha' — sowohl isolierte Aktivierung/Intervall-Kontrolle als auch bewusstes Loslassen wie Reverse Kegels und Zwerchfell-Beckenboden-Kopplung), Hüft-/Beckenmobilität (category='asana') und Sympathikus-Dämpfung (category='pranayama'/'relaxation', z. B. verlängerte Ausatmung, Wechselatmung oder konstruktive Ruheposition) in rein sachlicher, anatomischer Sprache (keine expliziten Begriffe)."
     : "";
 
   const systemPrompt = [

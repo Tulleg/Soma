@@ -1,0 +1,697 @@
+{
+  "schema_version": "1.0.0",
+  "exercises": [
+    {
+      "exercise_id": "bandha_beckenboden_aktivierung_basis",
+      "name_de": "Isolierte Beckenboden-Aktivierung (Basis-Spannung)",
+      "name_sanskrit": null,
+      "category": "bandha",
+      "goals": [
+        "male_stamina",
+        "core_stability"
+      ],
+      "target_areas": [
+        "Beckenbodenmuskulatur",
+        "Musculus pubococcygeus",
+        "Musculus levator ani",
+        "Tiefenrumpf"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "frische_urologische_operation",
+        "frische_operation_im_beckenbereich",
+        "akute_beckenbodenentzuendung",
+        "akute_beckenbodenverspannung",
+        "chronisches_beckenschmerzsyndrom_hyperton"
+      ],
+      "anatomical_cues": [
+        "Entspannt in Rückenlage mit hüftbreit aufgestellten Füßen liegen oder aufrecht auf den Sitzbeinhöckern sitzen.",
+        "Gesäßmuskulatur, Oberschenkelinnenseiten und Bauchdecke bewusst weich halten und gleichmäßig durch die Nase atmen.",
+        "Während der ruhigen Ausatmung die tiefe Beckenbodenmuskulatur zwischen Schambein und Steißbein sanft nach innen oben anheben (etwa 40 Prozent Krafteinsatz).",
+        "Beim folgenden Einatmen die Spannung vollständig lösen und deutlich spüren, wie der Beckenboden wieder in seine neutrale Ruheposition absinkt."
+      ],
+      "audio_asset_key": "bandha_beckenboden_aktivierung_basis"
+    },
+    {
+      "exercise_id": "bandha_reverse_kegels",
+      "name_de": "Reverse Kegels (Bewusstes Beckenboden-Loslassen)",
+      "name_sanskrit": null,
+      "category": "bandha",
+      "goals": [
+        "male_stamina",
+        "stress_relief",
+        "core_stability"
+      ],
+      "target_areas": [
+        "Beckenbodenmuskulatur",
+        "Musculus levator ani",
+        "Zwerchfell",
+        "Beckenraum"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "frische_urologische_operation",
+        "frische_operation_im_beckenbereich",
+        "akute_beckenbodenentzuendung"
+      ],
+      "anatomical_cues": [
+        "In Rückenlage mit angewinkelten Knien oder in stabiler Sitzhaltung liegen, eine Hand locker auf den Unterbauch legen.",
+        "Langsam und tief durch die Nase in den unteren Bauchraum einatmen und den Beckenboden dabei bewusst weich nach unten Richtung Damm absenken und weiten.",
+        "Keinen Pressdruck aufbauen: Das Loslassen erfolgt passiv und elastisch über die Absenkung des Zwerchfells, nicht durch starkes Drücken.",
+        "Beim langen, ruhigen Ausatmen Kiefer, Bauchdecke und Beckenraum entspannt halten, um dauerhafte Muskelgrundspannung abzubauen."
+      ],
+      "audio_asset_key": "bandha_reverse_kegels"
+    },
+    {
+      "exercise_id": "bandha_ashwini_mudra",
+      "name_de": "Intervall-Kontraktion und vollständige Entspannung",
+      "name_sanskrit": "Ashwini Mudra",
+      "category": "bandha",
+      "goals": [
+        "male_stamina",
+        "core_stability"
+      ],
+      "target_areas": [
+        "Beckenbodenmuskulatur",
+        "Musculus sphincter ani externus",
+        "Musculus levator ani",
+        "Steißbeinbereich"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "frische_urologische_operation",
+        "frische_operation_im_beckenbereich",
+        "akute_beckenbodenentzuendung",
+        "akute_beckenbodenverspannung",
+        "chronisches_beckenschmerzsyndrom_hyperton"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen oder in Rückenlage mit aufgestellten Füßen eine ruhige, gleichmäßige Nasenatmung herstellen.",
+        "Die hintere und mittlere Beckenbodenmuskulatur für 1 bis 2 Sekunden präzise und ohne Gesäß-Mitspannung anspannen.",
+        "Anschließend doppelt so lange vollständig locker lassen, sodass ein klarer Kontrast zwischen Kontraktion und völliger Muskelruhe entsteht.",
+        "Die Intervalle ruhig im Takt der Atmung wiederholen und die Übung mit drei tiefen Atemzügen reiner Beckenboden-Entspannung beenden."
+      ],
+      "audio_asset_key": "bandha_ashwini_mudra"
+    },
+    {
+      "exercise_id": "bandha_atem_beckenboden_synergie",
+      "name_de": "Zwerchfell-Beckenboden-Kopplung im Atemfluss",
+      "name_sanskrit": null,
+      "category": "bandha",
+      "goals": [
+        "male_stamina",
+        "core_stability",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Zwerchfell",
+        "Beckenbodenmuskulatur",
+        "Querer Bauchmuskel",
+        "Tiefenrumpf"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "frische_urologische_operation",
+        "frische_operation_im_beckenbereich",
+        "akute_beckenbodenentzuendung"
+      ],
+      "anatomical_cues": [
+        "Eine Hand seitlich an den unteren Rippenbogen und die andere auf den Unterbauch legen, Schultern entspannt nach hinten unten sinken lassen.",
+        "Beim ruhigen Einatmen weiten sich die unteren Rippen seitlich; Zwerchfell und Beckenboden bewegen sich parallel sanft nach unten.",
+        "Beim verlängerten Ausatmen schwingt das Zwerchfell nach oben zurück und der Beckenboden folgt mit einer sanften, elastischen Grundspannung nach innen oben.",
+        "Das synchrone Auf- und Abschwingen wie bei zwei gekoppelten Kolben wahrnehmen, ohne ruckartig anzuspannen."
+      ],
+      "audio_asset_key": "bandha_atem_beckenboden_synergie"
+    },
+    {
+      "exercise_id": "bandha_beckenboden_ausdauer_halten",
+      "name_de": "Dosierte Beckenboden-Haltekontrolle mit Wechselentspannung",
+      "name_sanskrit": null,
+      "category": "bandha",
+      "goals": [
+        "male_stamina",
+        "core_stability"
+      ],
+      "target_areas": [
+        "Beckenbodenmuskulatur",
+        "Musculus pubococcygeus",
+        "Querer Bauchmuskel",
+        "Tiefenrumpf"
+      ],
+      "difficulty": 3,
+      "contraindications": [
+        "frische_urologische_operation",
+        "frische_operation_im_beckenbereich",
+        "akute_beckenbodenentzuendung",
+        "akute_beckenbodenverspannung",
+        "chronisches_beckenschmerzsyndrom_hyperton",
+        "bluthochdruck_unbehandelt"
+      ],
+      "anatomical_cues": [
+        "Aufrecht sitzen oder stehen, Kiefer und Schultern locker lassen und ohne Luftanhalten gleichmäßig weiteratmen.",
+        "Die Beckenbodenmuskulatur kontrolliert auf mittlere Intensität (etwa 30 bis 50 Prozent) anheben und diese fein dosierte Spannung über die gesamte Ausatemphase stabil halten.",
+        "In der anschließenden Einatemphase die Spannung bewusst auf null Prozent abbauen und den Beckenboden vollständig nach unten weich werden lassen.",
+        "Bei Ermüdung oder Mitspannung von Gesäß oder Bauch die Intensität sofort reduzieren, um die saubere neuromuskuläre Ansteuerung zu erhalten."
+      ],
+      "audio_asset_key": "bandha_beckenboden_ausdauer_halten"
+    },
+    {
+      "exercise_id": "asana_malasana",
+      "name_de": "Tiefe Hocke zur Beckenraumentlastung",
+      "name_sanskrit": "Malasana",
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "male_stamina",
+        "core_stability"
+      ],
+      "target_areas": [
+        "Beckenboden",
+        "Hüftgelenke",
+        "Adduktoren",
+        "Sprunggelenke",
+        "Lendenwirbelsäule"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "akute_kniebeschwerden",
+        "akute_knieverletzung",
+        "akute_hueftgelenksbeschwerden",
+        "hueftendoprothese_frisch",
+        "akute_sprunggelenksverletzung"
+      ],
+      "anatomical_cues": [
+        "Füße etwas weiter als hüftbreit aufstellen, Zehenspitzen leicht nach außen drehen und das Becken kontrolliert tief zwischen die Fersen absenken.",
+        "Falls sich die Fersen vom Boden lösen, eine gefaltete Decke unter die Fersen legen oder auf einem niedrigen Block sitzen, um die Knie zu entlasten.",
+        "Die Oberarme sanft gegen die Knieinnenseiten legen, das Brustbein aufrichten und den unteren Rücken lang halten.",
+        "Mit jedem ruhigen Einatmen bewusst Raum zwischen den Sitzbeinhöckern schaffen und den Beckenboden passiv dehnen lassen."
+      ],
+      "audio_asset_key": "asana_malasana"
+    },
+    {
+      "exercise_id": "asana_setu_bandhasana",
+      "name_de": "Dynamische Schulterbrücke",
+      "name_sanskrit": "Setu Bandhasana",
+      "category": "asana",
+      "goals": [
+        "core_stability",
+        "mobility",
+        "male_stamina"
+      ],
+      "target_areas": [
+        "Gesäßmuskulatur",
+        "Beckenboden",
+        "Hüftbeuger",
+        "Lendenwirbelsäule",
+        "Oberschenkelrückseite"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_hws_beschwerden",
+        "akute_wirbelsaeulenverletzung",
+        "akute_kniebeschwerden"
+      ],
+      "anatomical_cues": [
+        "In Rückenlage die Füße hüftbreit und parallel aufstellen, die Arme entspannt neben dem Körper ablegen und den Kopf gerade ausgerichtet halten.",
+        "Beim ruhigen Ausatmen die Fersen aktiv in die Matte drücken, das Becken Wirbel für Wirbel nach oben heben und die Beckenbodenmuskulatur sanft mitaktivieren.",
+        "Knie parallel ausgerichtet halten, ohne sie nach außen fallen zu lassen, und die Dehnung in den Hüftbeugern wahrnehmen.",
+        "Beim Einatmen die Wirbelsäule kontrolliert von oben nach unten abrollen und Gesäß sowie Beckenboden am Boden vollständig entspannen."
+      ],
+      "audio_asset_key": "asana_setu_bandhasana"
+    },
+    {
+      "exercise_id": "asana_supta_baddha_konasana",
+      "name_de": "Liegender Schmetterling",
+      "name_sanskrit": "Supta Baddha Konasana",
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "stress_relief",
+        "male_stamina",
+        "sleep"
+      ],
+      "target_areas": [
+        "Adduktoren",
+        "Hüftgelenke",
+        "Beckenboden",
+        "Leistenbereich"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_hueftgelenksbeschwerden",
+        "akute_kniebeschwerden",
+        "akute_lws_beschwerden"
+      ],
+      "anatomical_cues": [
+        "In Rückenlage die Fußsohlen aneinanderlegen und die Knie passiv zur Seite absinken lassen.",
+        "Bei starkem Zug in den Leisten oder Knieinnenseiten Kissen oder gefaltete Decken unter beide Oberschenkel legen, sodass die Muskulatur loslassen kann.",
+        "Die Lendenwirbelsäule in einer neutralen, spannungsfreien Lage halten und die Hände locker auf den Unterbauch legen.",
+        "Ruhig und tief in den Unterbauch einatmen und mit jeder Ausatmung die Spannung in Adduktoren, Hüften und Beckenboden weiter abgeben."
+      ],
+      "audio_asset_key": "asana_supta_baddha_konasana"
+    },
+    {
+      "exercise_id": "asana_ananda_balasana",
+      "name_de": "Happy-Baby-Haltung zur Beckenboden-Dehnung",
+      "name_sanskrit": "Ananda Balasana",
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "male_stamina",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Beckenboden",
+        "Hüftgelenke",
+        "Adduktoren",
+        "Lendenwirbelsäule",
+        "Kreuzbeinbereich"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_kniebeschwerden",
+        "akute_knieverletzung",
+        "akute_hueftgelenksbeschwerden",
+        "akuter_bandscheibenvorfall"
+      ],
+      "anatomical_cues": [
+        "In Rückenlage beide Knie weit Richtung Achselhöhlen heranziehen und die Fußsohlen parallel zur Decke ausrichten.",
+        "Mit den Händen die Fußaußenkanten, die Fußgelenke oder entspannt die Rückseiten der Oberschenkel greifen, sodass Schultern und Hinterkopf auf der Matte bleiben.",
+        "Das Kreuzbein schwer am Boden abgelegt lassen und die Knie ohne Reißen durch das Eigengewicht der Arme sanft tiefer sinken lassen.",
+        "Langsam in den unteren Bauch und Beckenraum atmen, um die tiefe Beckenbodenmuskulatur passiv zu verlängern und zu entspannen."
+      ],
+      "audio_asset_key": "asana_ananda_balasana"
+    },
+    {
+      "exercise_id": "asana_apanasana",
+      "name_de": "Beidseitige Knie-zur-Brust-Entlastung",
+      "name_sanskrit": "Apanasana",
+      "category": "asana",
+      "goals": [
+        "mobility",
+        "stress_relief",
+        "male_stamina",
+        "sleep"
+      ],
+      "target_areas": [
+        "Lendenwirbelsäule",
+        "Kreuzbeinbereich",
+        "Beckenboden",
+        "Hüftbeuger"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "akute_knieverletzung",
+        "akute_bauchoperation",
+        "akuter_bandscheibenvorfall"
+      ],
+      "anatomical_cues": [
+        "In Rückenlage beide Knie sanft Richtung Brustkorb ziehen und die Hände locker auf die Schienbeine oder in die Kniekehlen legen.",
+        "Beim ruhigen Ausatmen die Knie etwas näher zum Oberkörper führen, sodass sich der untere Rücken flächig auf der Matte ablegt.",
+        "Beim Einatmen die Arme wieder etwas strecken und den Bauchraum weit werden lassen, ohne den unteren Rücken ins Hohlkreuz zu ziehen.",
+        "Schultern, Nacken und Kiefer während der rhythmischen Entlastungsbewegung vollständig entspannt halten."
+      ],
+      "audio_asset_key": "asana_apanasana"
+    },
+    {
+      "exercise_id": "pranayama_ausatmung_liegend_beckenfokus",
+      "name_de": "Verlängertes Ausatmen im Liegen mit Becken-Entspannung",
+      "name_sanskrit": null,
+      "category": "pranayama",
+      "goals": [
+        "stress_relief",
+        "male_stamina",
+        "sleep"
+      ],
+      "target_areas": [
+        "Parasympathikus",
+        "Vagusnerv",
+        "Zwerchfell",
+        "Beckenboden"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "schwere_copd",
+        "akute_atemnot",
+        "fortgeschrittene_schwangerschaft_rueckenlage"
+      ],
+      "anatomical_cues": [
+        "In Rückenlage die Füße hüftbreit aufstellen und die Knie sanft aneinanderlehnen, um Hüftbeuger und Beckenboden komplett zu entlasten.",
+        "Über 4 Sekunden ruhig und geräuschlos durch die Nase in den Unterbauch einatmen und den Beckenraum dabei bewusst weich lassen.",
+        "Anschließend über 8 Sekunden gleichmäßig, langsam und ohne Pressen ausatmen, um über die verlängerte Ausatmung die Sympathikus-Aktivität zu senken.",
+        "Nach jeder Ausatmung einen Moment müheloser Stille spüren, bevor der nächste ruhige Atemzug einsetzt."
+      ],
+      "audio_asset_key": "pranayama_ausatmung_liegend_beckenfokus"
+    },
+    {
+      "exercise_id": "relaxation_konstruktive_ruheposition",
+      "name_de": "Konstruktive Ruheposition (90/90-Beinauflage)",
+      "name_sanskrit": null,
+      "category": "relaxation",
+      "goals": [
+        "stress_relief",
+        "male_stamina",
+        "mobility",
+        "sleep"
+      ],
+      "target_areas": [
+        "Hüftbeuger",
+        "Lendenwirbelsäule",
+        "Beckenboden",
+        "Parasympathikus"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "fortgeschrittene_schwangerschaft_rueckenlage",
+        "akute_rueckenbeschwerden_in_rueckenlage"
+      ],
+      "anatomical_cues": [
+        "Flach auf dem Rücken liegen und beide Unterschenkel im 90-Grad-Winkel in Hüft- und Kniegelenken entspannt auf einer Stuhlsitzfläche oder einem Hocker ablegen.",
+        "Das Becken schwer in die Unterlage sinken lassen, sodass sich die Lendenwirbelsäule und der Musculus psoas ohne Muskelarbeit ausgleichen können.",
+        "Arme leicht abgespreizt mit nach oben gerichteten Handflächen ablegen und den Kiefer sowie die Bauchdecke weich halten.",
+        "Den natürlichen, langsamen Atem beobachten und gezielt das passive Absinken der Grundspannung im gesamten Beckenraum zulassen."
+      ],
+      "audio_asset_key": "relaxation_konstruktive_ruheposition"
+    }
+  ],
+  "progressions": [
+    {
+      "exercise_id": "bandha_beckenboden_aktivierung_basis",
+      "week_number": 1,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "bandha_beckenboden_aktivierung_basis",
+      "week_number": 2,
+      "duration_seconds": 150,
+      "breath_ratio": "4-1-6"
+    },
+    {
+      "exercise_id": "bandha_beckenboden_aktivierung_basis",
+      "week_number": 3,
+      "duration_seconds": 180,
+      "breath_ratio": "4-2-6"
+    },
+    {
+      "exercise_id": "bandha_beckenboden_aktivierung_basis",
+      "week_number": 4,
+      "duration_seconds": 210,
+      "breath_ratio": "4-2-8"
+    },
+    {
+      "exercise_id": "bandha_reverse_kegels",
+      "week_number": 1,
+      "duration_seconds": 150,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "bandha_reverse_kegels",
+      "week_number": 2,
+      "duration_seconds": 180,
+      "breath_ratio": "5-0-7"
+    },
+    {
+      "exercise_id": "bandha_reverse_kegels",
+      "week_number": 3,
+      "duration_seconds": 210,
+      "breath_ratio": "5-2-8"
+    },
+    {
+      "exercise_id": "bandha_reverse_kegels",
+      "week_number": 4,
+      "duration_seconds": 240,
+      "breath_ratio": "6-2-8"
+    },
+    {
+      "exercise_id": "bandha_ashwini_mudra",
+      "week_number": 1,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-4"
+    },
+    {
+      "exercise_id": "bandha_ashwini_mudra",
+      "week_number": 2,
+      "duration_seconds": 150,
+      "breath_ratio": "4-2-4"
+    },
+    {
+      "exercise_id": "bandha_ashwini_mudra",
+      "week_number": 3,
+      "duration_seconds": 180,
+      "breath_ratio": "4-2-6"
+    },
+    {
+      "exercise_id": "bandha_ashwini_mudra",
+      "week_number": 4,
+      "duration_seconds": 210,
+      "breath_ratio": "4-4-6"
+    },
+    {
+      "exercise_id": "bandha_atem_beckenboden_synergie",
+      "week_number": 1,
+      "duration_seconds": 150,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "bandha_atem_beckenboden_synergie",
+      "week_number": 2,
+      "duration_seconds": 180,
+      "breath_ratio": "4-1-7"
+    },
+    {
+      "exercise_id": "bandha_atem_beckenboden_synergie",
+      "week_number": 3,
+      "duration_seconds": 210,
+      "breath_ratio": "5-1-8"
+    },
+    {
+      "exercise_id": "bandha_atem_beckenboden_synergie",
+      "week_number": 4,
+      "duration_seconds": 240,
+      "breath_ratio": "5-2-8"
+    },
+    {
+      "exercise_id": "bandha_beckenboden_ausdauer_halten",
+      "week_number": 1,
+      "duration_seconds": 120,
+      "breath_ratio": "4-2-6"
+    },
+    {
+      "exercise_id": "bandha_beckenboden_ausdauer_halten",
+      "week_number": 2,
+      "duration_seconds": 150,
+      "breath_ratio": "4-2-8"
+    },
+    {
+      "exercise_id": "bandha_beckenboden_ausdauer_halten",
+      "week_number": 3,
+      "duration_seconds": 180,
+      "breath_ratio": "4-4-8"
+    },
+    {
+      "exercise_id": "bandha_beckenboden_ausdauer_halten",
+      "week_number": 4,
+      "duration_seconds": 240,
+      "breath_ratio": "5-4-8"
+    },
+    {
+      "exercise_id": "asana_malasana",
+      "week_number": 1,
+      "duration_seconds": 90,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "asana_malasana",
+      "week_number": 2,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "asana_malasana",
+      "week_number": 3,
+      "duration_seconds": 150,
+      "breath_ratio": "4-1-7"
+    },
+    {
+      "exercise_id": "asana_malasana",
+      "week_number": 4,
+      "duration_seconds": 180,
+      "breath_ratio": "4-2-8"
+    },
+    {
+      "exercise_id": "asana_setu_bandhasana",
+      "week_number": 1,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-4"
+    },
+    {
+      "exercise_id": "asana_setu_bandhasana",
+      "week_number": 2,
+      "duration_seconds": 150,
+      "breath_ratio": "4-1-5"
+    },
+    {
+      "exercise_id": "asana_setu_bandhasana",
+      "week_number": 3,
+      "duration_seconds": 180,
+      "breath_ratio": "4-2-6"
+    },
+    {
+      "exercise_id": "asana_setu_bandhasana",
+      "week_number": 4,
+      "duration_seconds": 210,
+      "breath_ratio": "4-2-6"
+    },
+    {
+      "exercise_id": "asana_supta_baddha_konasana",
+      "week_number": 1,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "asana_supta_baddha_konasana",
+      "week_number": 2,
+      "duration_seconds": 150,
+      "breath_ratio": "4-0-7"
+    },
+    {
+      "exercise_id": "asana_supta_baddha_konasana",
+      "week_number": 3,
+      "duration_seconds": 180,
+      "breath_ratio": "4-1-8"
+    },
+    {
+      "exercise_id": "asana_supta_baddha_konasana",
+      "week_number": 4,
+      "duration_seconds": 240,
+      "breath_ratio": "4-2-8"
+    },
+    {
+      "exercise_id": "asana_ananda_balasana",
+      "week_number": 1,
+      "duration_seconds": 90,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "asana_ananda_balasana",
+      "week_number": 2,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-7"
+    },
+    {
+      "exercise_id": "asana_ananda_balasana",
+      "week_number": 3,
+      "duration_seconds": 150,
+      "breath_ratio": "4-1-8"
+    },
+    {
+      "exercise_id": "asana_ananda_balasana",
+      "week_number": 4,
+      "duration_seconds": 180,
+      "breath_ratio": "4-2-8"
+    },
+    {
+      "exercise_id": "asana_apanasana",
+      "week_number": 1,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "asana_apanasana",
+      "week_number": 2,
+      "duration_seconds": 150,
+      "breath_ratio": "4-0-6"
+    },
+    {
+      "exercise_id": "asana_apanasana",
+      "week_number": 3,
+      "duration_seconds": 180,
+      "breath_ratio": "4-1-7"
+    },
+    {
+      "exercise_id": "asana_apanasana",
+      "week_number": 4,
+      "duration_seconds": 210,
+      "breath_ratio": "4-2-8"
+    },
+    {
+      "exercise_id": "pranayama_ausatmung_liegend_beckenfokus",
+      "week_number": 1,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-8"
+    },
+    {
+      "exercise_id": "pranayama_ausatmung_liegend_beckenfokus",
+      "week_number": 2,
+      "duration_seconds": 210,
+      "breath_ratio": "4-1-8"
+    },
+    {
+      "exercise_id": "pranayama_ausatmung_liegend_beckenfokus",
+      "week_number": 3,
+      "duration_seconds": 240,
+      "breath_ratio": "4-2-8"
+    },
+    {
+      "exercise_id": "pranayama_ausatmung_liegend_beckenfokus",
+      "week_number": 4,
+      "duration_seconds": 300,
+      "breath_ratio": "4-2-10"
+    },
+    {
+      "exercise_id": "relaxation_konstruktive_ruheposition",
+      "week_number": 1,
+      "duration_seconds": 180,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "relaxation_konstruktive_ruheposition",
+      "week_number": 2,
+      "duration_seconds": 240,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "relaxation_konstruktive_ruheposition",
+      "week_number": 3,
+      "duration_seconds": 300,
+      "breath_ratio": null
+    },
+    {
+      "exercise_id": "relaxation_konstruktive_ruheposition",
+      "week_number": 4,
+      "duration_seconds": 360,
+      "breath_ratio": null
+    }
+  ],
+  "course_templates": [
+    {
+      "template_id": "pelvic_control_w1",
+      "week_number": 1,
+      "session_focus": "Beckenboden-Wahrnehmung, Reverse Kegels & Hüftentlastung",
+      "exercise_ids": [
+        "asana_apanasana",
+        "asana_supta_baddha_konasana",
+        "bandha_atem_beckenboden_synergie",
+        "bandha_beckenboden_aktivierung_basis",
+        "bandha_reverse_kegels",
+        "pranayama_ausatmung_liegend_beckenfokus",
+        "relaxation_konstruktive_ruheposition"
+      ]
+    },
+    {
+      "template_id": "pelvic_control_w3",
+      "week_number": 3,
+      "session_focus": "Beckenboden-Kontrolle, Hüftmobilität & Sympathikus-Dämpfung",
+      "exercise_ids": [
+        "asana_setu_bandhasana",
+        "asana_malasana",
+        "asana_ananda_balasana",
+        "bandha_ashwini_mudra",
+        "bandha_beckenboden_ausdauer_halten",
+        "bandha_reverse_kegels",
+        "pranayama_ausatmung_liegend_beckenfokus"
+      ]
+    }
+  ]
+}
