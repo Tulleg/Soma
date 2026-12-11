@@ -117,6 +117,116 @@ export const schema = {
 
 export type AppSchema = typeof schema;
 
+export type AppTableName = keyof AppSchema;
+
+export const CURRENT_SCHEMA_VERSION = 1;
+
+export interface ExpectedTableSpec {
+  readonly primaryKey: string;
+  readonly columns: readonly string[];
+}
+
+/**
+ * Verbindliche Spalten- & Primärschlüssel-Spezifikation gemäß DATA_CONTRACT.md.
+ * Dient der automatischen Schema-Prüfung und Reparatur veralteter SQLite-Dateien
+ * beim App-Start (z. B. fehlende Spalte `goals_json` in Alt-Datenbanken).
+ */
+export const EXPECTED_TABLE_SPECS: Record<AppTableName, ExpectedTableSpec> = {
+  exercises: {
+    primaryKey: "exercise_id",
+    columns: [
+      "exercise_id",
+      "name_de",
+      "name_sanskrit",
+      "category",
+      "goals_json",
+      "target_areas_json",
+      "difficulty",
+      "contraindications_json",
+      "anatomical_cues_json",
+      "audio_asset_key",
+    ],
+  },
+  progressions: {
+    primaryKey: "id",
+    columns: [
+      "id",
+      "exercise_id",
+      "week_number",
+      "duration_seconds",
+      "breath_ratio",
+    ],
+  },
+  course_templates: {
+    primaryKey: "template_id",
+    columns: [
+      "template_id",
+      "week_number",
+      "session_focus",
+      "exercise_ids_json",
+    ],
+  },
+  user_profile: {
+    primaryKey: "id",
+    columns: [
+      "id",
+      "goals_json",
+      "session_minutes",
+      "level",
+      "contraindications_json",
+      "disclaimer_accepted_at",
+    ],
+  },
+  user_plans: {
+    primaryKey: "plan_id",
+    columns: [
+      "plan_id",
+      "created_at",
+      "total_weeks",
+      "current_week",
+      "plan_json",
+    ],
+  },
+  active_session_state: {
+    primaryKey: "session_id",
+    columns: [
+      "session_id",
+      "mode",
+      "status",
+      "current_block_index",
+      "remaining_seconds",
+      "updated_at",
+    ],
+  },
+  custom_timer_presets: {
+    primaryKey: "preset_id",
+    columns: [
+      "preset_id",
+      "label",
+      "inhale_sec",
+      "hold_in_sec",
+      "exhale_sec",
+      "hold_out_sec",
+      "target_type",
+      "target_value",
+      "is_default",
+    ],
+  },
+  session_logs: {
+    primaryKey: "log_id",
+    columns: [
+      "log_id",
+      "session_id",
+      "mode",
+      "completed_at",
+      "actual_duration_seconds",
+      "stress_before",
+      "stress_after",
+      "hrv_note",
+    ],
+  },
+};
+
 /**
  * Idempotente SQLite-Tabellendefinitionen gemäß DATA_CONTRACT.md.
  * Wird beim App-Start sowie in automatisierten In-Memory-Tests ausgeführt.

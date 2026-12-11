@@ -1,7 +1,8 @@
 import { drizzle } from "drizzle-orm/expo-sqlite";
 import * as SQLite from "expo-sqlite";
 
-import { CREATE_TABLES_SQL, schema } from "./schema";
+import { ensureDatabaseSchema } from "./migrations";
+import { schema } from "./schema";
 import { seedDatabase, type AppDatabase, type SeedResult } from "./seed";
 
 const DATABASE_NAME = "yoga_app.db";
@@ -25,7 +26,8 @@ export function getDatabase(): AppDatabase {
 }
 
 /**
- * Initialisiert das SQLite-Schema (idempotent) und führt beim App-Start
+ * Initialisiert und verifiziert das SQLite-Schema (idempotent, repariert
+ * inkompatible Alt-Tabellen automatisch) und führt beim App-Start
  * den Zod-validierten Seeder für Wissensdatenbank & Default-Timer-Presets aus.
  */
 export function initializeDatabase(): SeedResult | null {
@@ -36,10 +38,7 @@ export function initializeDatabase(): SeedResult | null {
     return null;
   }
 
-  nativeDb.execSync("PRAGMA foreign_keys = ON;");
-  for (const statement of CREATE_TABLES_SQL) {
-    nativeDb.execSync(statement);
-  }
+  ensureDatabaseSchema(nativeDb);
 
   const result = seedDatabase(db);
   initialized = true;

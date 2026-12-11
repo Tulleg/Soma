@@ -1,4 +1,9 @@
 export { getDatabase, initializeDatabase } from "./client";
+export {
+  ensureDatabaseSchema,
+  type SchemaEnsureResult,
+  type SqlRunner,
+} from "./migrations";
 export { DEFAULT_TIMER_PRESETS } from "./presets";
 export {
   deleteCustomTimerPreset,
@@ -18,6 +23,8 @@ export {
 } from "./queries";
 export {
   CREATE_TABLES_SQL,
+  CURRENT_SCHEMA_VERSION,
+  EXPECTED_TABLE_SPECS,
   active_session_state,
   course_templates,
   custom_timer_presets,
@@ -28,6 +35,8 @@ export {
   user_plans,
   user_profile,
   type AppSchema,
+  type AppTableName,
+  type ExpectedTableSpec,
 } from "./schema";
 export { seedDatabase, type AppDatabase, type SeedResult } from "./seed";
 export {
