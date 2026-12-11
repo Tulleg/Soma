@@ -19,7 +19,7 @@ Status-Legende: `[ ]` Offen | `[~]` In Arbeit | `[x]` Abgeschlossen
 
 - [x] **P1.1 Projekt-Bootstrap:** Expo (SDK 52+), Expo Router, TypeScript (strict), NativeWind (inkl. Theme-Tokens aus `DESIGN_SYSTEM.md`) und Reanimated in `apps/mobile` aufsetzen.
 - [x] **P1.2 Lokale Datenbank:** `expo-sqlite` + Drizzle ORM gemäß `DATA_CONTRACT.md` einrichten inkl. Seeder für `yoga_knowledge_base.json` und Default-Timer-Presets.
-- [ ] **P1.3 Player State-Machine:** Deterministische State-Machine (`idle`, `running`, `paused`, `transition`, `completed`) mit sekundenaktuellem Speichern des Pausier-Zustands in SQLite.
+- [x] **P1.3 Player State-Machine:** Deterministische State-Machine (`idle`, `running`, `paused`, `transition`, `completed`) mit sekundenaktuellem Speichern des Pausier-Zustands in SQLite.
 - [ ] **P1.4 Atem-Taktgeber & UI:** Flüssige Reanimated-Visualisierung für Atemverhältnisse (z. B. `4-8-8`, `4-16-8`) + klare Anzeige der anatomischen Cues.
 - [ ] **P1.5 Player-Controls:** Pause/Fortsetzen, Übung überspringen, Haltezeit dynamisch anpassen (+/-), `expo-keep-awake` aktivieren.
 - [ ] **P1.6 Freier Atemtimer:** Konfigurator-Screen (Presets wie `4-0-8`, `4-4-4-4`, `4-8-8`, `4-16-8`, freie Eingabe für Ein/Halten/Aus/Leer, Runden oder Minuten, Speichern eigener Presets in SQLite). Startet den regulären Session-Player im Modus `free_timer`.
