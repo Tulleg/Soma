@@ -1,35 +1,149 @@
+import { useFocusEffect, useRouter } from "expo-router";
 import { Compass, Play, Wind } from "lucide-react-native";
+import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@/components/useColorScheme";
 import { getThemePalette } from "@/constants/theme";
+import { getDatabase, type AppDatabase } from "@/db";
+import {
+  buildStarterSessionFromDb,
+  formatDurationMMSS,
+  getActiveSessionState,
+  getSessionDurationMinutes,
+  resolveSessionById,
+  setPendingPlayerSession,
+  type ActiveSessionStateRecord,
+  type SessionDefinition,
+} from "@/engine";
 
 export interface HeuteScreenProps {
   planWeek?: number;
   planFocus?: string;
   sessionMinutes?: number;
   pausedRemainingLabel?: string | null;
+  db?: AppDatabase;
   onStartSession?: () => void;
   onOpenFreeTimer?: () => void;
   onOpenSingleExercises?: () => void;
 }
 
+interface HeuteDbState {
+  persistedSession: ActiveSessionStateRecord | null;
+  starterSession: SessionDefinition | null;
+}
+
+function readHeuteDbState(injectedDb?: AppDatabase): HeuteDbState {
+  try {
+    const db = injectedDb ?? getDatabase();
+    const persistedSession = getActiveSessionState(db);
+    const starterSession = buildStarterSessionFromDb(db);
+    return { persistedSession, starterSession };
+  } catch {
+    return { persistedSession: null, starterSession: null };
+  }
+}
+
 export default function HeuteScreen({
   planWeek = 1,
-  planFocus = "Grundlagen Atmung & Mobilität",
-  sessionMinutes = 15,
-  pausedRemainingLabel = null,
+  planFocus,
+  sessionMinutes,
+  pausedRemainingLabel,
+  db: injectedDb,
   onStartSession,
   onOpenFreeTimer,
   onOpenSingleExercises,
-}: HeuteScreenProps) {
+}: HeuteScreenProps = {}) {
   const colorScheme = useColorScheme();
   const palette = getThemePalette(colorScheme);
+  const router = typeof useRouter === "function" ? useRouter() : null;
 
-  const ctaLabel = pausedRemainingLabel
-    ? `Fortsetzen bei ${pausedRemainingLabel}`
+  const [dbState, setDbState] = useState<HeuteDbState>(() =>
+    readHeuteDbState(injectedDb)
+  );
+
+  const refreshFromDb = useCallback(() => {
+    setDbState(readHeuteDbState(injectedDb));
+  }, [injectedDb]);
+
+  useEffect(() => {
+    refreshFromDb();
+  }, [refreshFromDb]);
+
+  const onFocusRefresh = useCallback(() => {
+    refreshFromDb();
+  }, [refreshFromDb]);
+
+  if (typeof useFocusEffect === "function") {
+    useFocusEffect(onFocusRefresh);
+  }
+
+  const persisted = dbState.persistedSession;
+  const hasPausedSession =
+    persisted !== null &&
+    (persisted.status === "paused" || persisted.status === "running");
+
+  const resolvedPausedLabel =
+    pausedRemainingLabel !== undefined
+      ? pausedRemainingLabel
+      : hasPausedSession
+        ? formatDurationMMSS(persisted.remaining_seconds)
+        : null;
+
+  const resolvedPlanFocus =
+    planFocus ??
+    dbState.starterSession?.title ??
+    "Grundlagen Atmung & Mobilität";
+
+  const resolvedSessionMinutes =
+    sessionMinutes ??
+    (dbState.starterSession
+      ? getSessionDurationMinutes(dbState.starterSession)
+      : 15);
+
+  const ctaLabel = resolvedPausedLabel
+    ? `Fortsetzen bei ${resolvedPausedLabel}`
     : "Einheit starten";
+
+  const handleStartOrResume = () => {
+    if (onStartSession) {
+      onStartSession();
+      return;
+    }
+
+    try {
+      const db = injectedDb ?? getDatabase();
+      if (hasPausedSession && persisted) {
+        const session = resolveSessionById(
+          db,
+          persisted.session_id,
+          persisted.mode
+        );
+        if (session) {
+          setPendingPlayerSession(session);
+        }
+        router?.push({
+          pathname: "/player",
+          params: {
+            resume: "1",
+            sessionId: persisted.session_id,
+            mode: persisted.mode,
+          },
+        });
+        return;
+      }
+
+      const starter =
+        dbState.starterSession ?? buildStarterSessionFromDb(db);
+      if (starter) {
+        setPendingPlayerSession(starter);
+      }
+      router?.push("/player");
+    } catch {
+      router?.push("/player");
+    }
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-canvas" edges={["top"]}>
@@ -41,7 +155,7 @@ export default function HeuteScreen({
         {/* Header: Kurze, nüchterne Begrüßung + aktuelle Plan-Woche */}
         <View className="mb-8">
           <Text className="font-sans-medium text-sm tracking-wide text-secondary">
-            Woche {planWeek} · {planFocus}
+            Woche {planWeek} · {resolvedPlanFocus}
           </Text>
           <Text className="mt-1.5 font-serif-semibold text-3xl text-primary">
             Heute
@@ -60,7 +174,7 @@ export default function HeuteScreen({
             className="mt-4 font-serif-semibold text-2xl leading-8 text-primary"
             style={{ fontVariant: ["tabular-nums"] }}
           >
-            Deine heutige Einheit · {sessionMinutes} Min.
+            Deine heutige Einheit · {resolvedSessionMinutes} Min.
           </Text>
 
           <Text className="mt-2 font-sans text-sm leading-6 text-secondary">
@@ -71,7 +185,7 @@ export default function HeuteScreen({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={ctaLabel}
-            onPress={onStartSession}
+            onPress={handleStartOrResume}
             className="mt-6 flex-row items-center justify-center rounded-2xl bg-brand-primary px-5 py-4 active:opacity-90"
           >
             <Play

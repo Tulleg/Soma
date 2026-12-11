@@ -1,0 +1,534 @@
+import {
+  activateKeepAwakeAsync,
+  deactivateKeepAwake,
+} from "expo-keep-awake";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { Check, Pause, Play, SkipForward, X } from "lucide-react-native";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { BreathCircle } from "@/components/BreathCircle";
+import { useColorScheme } from "@/components/useColorScheme";
+import { getThemePalette } from "@/constants/theme";
+import { getDatabase, type AppDatabase } from "@/db";
+import type { SessionMode } from "@/db/validation";
+import {
+  buildStarterSessionFromDb,
+  formatDurationMMSS,
+  formatDurationSummary,
+  getActiveSessionState,
+  getPendingPlayerSession,
+  resolveSessionById,
+  setPendingPlayerSession,
+  type SessionDefinition,
+} from "@/engine";
+import { useSessionPlayer } from "@/hooks/useSessionPlayer";
+
+export const PLAYER_KEEP_AWAKE_TAG = "yoga_session_player";
+
+export interface PlayerScreenProps {
+  /** Optionale SessionDefinition (z. B. für isolierte Tests oder Vorschau). */
+  initialSession?: SessionDefinition;
+  /** Wenn true, wird eine passende pausierte Session wiederhergestellt statt neu gestartet. */
+  initialResume?: boolean;
+  /** Optionale Drizzle-DB-Instanz (Standard: lokale Expo-SQLite-Instanz). */
+  db?: AppDatabase;
+  /** Optionale Zeitquelle in ms (Standard: Date.now). */
+  now?: () => number;
+  /** Optionales Tick-Intervall in ms (Standard: 250). */
+  tickIntervalMs?: number;
+  /** Optionaler Exit-Callback (Standard: router.replace("/(tabs)")). */
+  onExit?: () => void;
+}
+
+function isValidSessionMode(value: unknown): value is SessionMode {
+  return (
+    value === "plan" || value === "single_exercise" || value === "free_timer"
+  );
+}
+
+export default function PlayerScreen({
+  initialSession,
+  initialResume,
+  db: injectedDb,
+  now,
+  tickIntervalMs,
+  onExit,
+}: PlayerScreenProps = {}) {
+  const colorScheme = useColorScheme();
+  const palette = getThemePalette(colorScheme);
+  const router = useRouter();
+  const params = useLocalSearchParams<{
+    resume?: string;
+    sessionId?: string;
+    mode?: string;
+  }>();
+
+  const resolvedDb = useMemo(() => injectedDb ?? getDatabase(), [injectedDb]);
+
+  const {
+    state,
+    currentBlock,
+    breathPattern,
+    breathPhase,
+    loadSession,
+    start,
+    pause,
+    resume,
+    skipBlock,
+    adjustDuration,
+    abort,
+    restoreSession,
+  } = useSessionPlayer({
+    db: resolvedDb,
+    now,
+    tickIntervalMs,
+  });
+
+  const [showAbortConfirm, setShowAbortConfirm] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const initializedRef = useRef(false);
+  const keepAwakeActiveRef = useRef(false);
+
+  // Session beim Öffnen des Screens deterministisch laden oder fortsetzen
+  useEffect(() => {
+    if (initializedRef.current) {
+      return;
+    }
+    initializedRef.current = true;
+
+    const shouldResume = initialResume ?? params.resume === "1";
+    const pending = getPendingPlayerSession();
+    setPendingPlayerSession(null);
+
+    const persisted = getActiveSessionState(resolvedDb);
+
+    let sessionToUse: SessionDefinition | null = initialSession ?? pending;
+
+    if (!sessionToUse && shouldResume && persisted) {
+      sessionToUse = resolveSessionById(
+        resolvedDb,
+        persisted.session_id,
+        persisted.mode
+      );
+    }
+
+    if (
+      !sessionToUse &&
+      typeof params.sessionId === "string" &&
+      isValidSessionMode(params.mode)
+    ) {
+      sessionToUse = resolveSessionById(
+        resolvedDb,
+        params.sessionId,
+        params.mode
+      );
+    }
+
+    if (!sessionToUse) {
+      sessionToUse = buildStarterSessionFromDb(resolvedDb);
+    }
+
+    if (!sessionToUse || sessionToUse.blocks.length === 0) {
+      setLoadError("Keine Übungseinheit verfügbar.");
+      return;
+    }
+
+    if (
+      shouldResume &&
+      persisted &&
+      persisted.session_id === sessionToUse.sessionId
+    ) {
+      const didRestore = restoreSession(sessionToUse, persisted);
+      if (didRestore) {
+        return;
+      }
+    }
+
+    loadSession(sessionToUse);
+    start();
+  }, [
+    initialSession,
+    initialResume,
+    params.resume,
+    params.sessionId,
+    params.mode,
+    resolvedDb,
+    loadSession,
+    start,
+    restoreSession,
+  ]);
+
+  // Display wach halten (expo-keep-awake), solange status === "running"
+  const isRunning = state.status === "running";
+  useEffect(() => {
+    if (isRunning) {
+      keepAwakeActiveRef.current = true;
+      void activateKeepAwakeAsync(PLAYER_KEEP_AWAKE_TAG).catch(() => {});
+    } else if (keepAwakeActiveRef.current) {
+      keepAwakeActiveRef.current = false;
+      void deactivateKeepAwake(PLAYER_KEEP_AWAKE_TAG).catch(() => {});
+    }
+  }, [isRunning]);
+
+  // Cleanup beim Verlassen des Screens
+  useEffect(() => {
+    return () => {
+      if (keepAwakeActiveRef.current) {
+        keepAwakeActiveRef.current = false;
+        void deactivateKeepAwake(PLAYER_KEEP_AWAKE_TAG).catch(() => {});
+      }
+    };
+  }, []);
+
+  const handleExitToHeute = () => {
+    if (onExit) {
+      onExit();
+      return;
+    }
+    router.replace("/(tabs)");
+  };
+
+  const handleConfirmAbort = () => {
+    setShowAbortConfirm(false);
+    setPendingPlayerSession(null);
+    abort();
+    handleExitToHeute();
+  };
+
+  const handleTogglePlayPause = () => {
+    if (state.status === "running" || state.status === "transition") {
+      pause();
+    } else if (state.status === "paused") {
+      resume();
+    } else if (state.status === "idle") {
+      start();
+    }
+  };
+
+  // Fallback bei leerer Datenbank
+  if (loadError) {
+    return (
+      <SafeAreaView className="flex-1 bg-canvas px-6 justify-center">
+        <View className="rounded-3xl border border-border-subtle bg-surface p-6 items-center">
+          <Text className="font-serif-semibold text-xl text-primary text-center">
+            {loadError}
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Zurück zu Heute"
+            onPress={handleExitToHeute}
+            className="mt-6 w-full items-center justify-center rounded-2xl bg-brand-primary px-5 py-4"
+          >
+            <Text className="font-sans-semibold text-base text-bg-canvas">
+              Zurück zu Heute
+            </Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  // Ruhiger Abschluss-Zustand (completed)
+  if (state.status === "completed") {
+    const blockCount = state.blocks.length;
+    return (
+      <SafeAreaView className="flex-1 bg-canvas" edges={["top", "bottom"]}>
+        <View className="flex-1 justify-between px-6 py-8">
+          <View className="flex-1 items-center justify-center">
+            <View className="h-20 w-20 items-center justify-center rounded-full bg-brand-soft">
+              <Check color={palette.brandPrimary} size={34} strokeWidth={1.5} />
+            </View>
+
+            <Text className="mt-6 font-serif-semibold text-3xl text-primary text-center">
+              Einheit abgeschlossen
+            </Text>
+
+            {state.title ? (
+              <Text className="mt-2 font-sans-medium text-base text-secondary text-center">
+                {state.title}
+              </Text>
+            ) : null}
+
+            <View className="mt-8 w-full rounded-3xl border border-border-subtle bg-surface p-6">
+              <View className="flex-row items-center justify-between">
+                <Text className="font-sans text-sm text-secondary">
+                  Absolvierte Dauer
+                </Text>
+                <Text
+                  testID="completed-duration-summary"
+                  className="font-sans-semibold text-base text-primary"
+                  style={{ fontVariant: ["tabular-nums"] }}
+                >
+                  {formatDurationSummary(state.actualDurationSeconds)} (
+                  {formatDurationMMSS(state.actualDurationSeconds)})
+                </Text>
+              </View>
+
+              <View className="my-4 h-px bg-border-subtle" />
+
+              <View className="flex-row items-center justify-between">
+                <Text className="font-sans text-sm text-secondary">
+                  Übungsblöcke
+                </Text>
+                <Text
+                  className="font-sans-semibold text-base text-primary"
+                  style={{ fontVariant: ["tabular-nums"] }}
+                >
+                  {blockCount} {blockCount === 1 ? "Block" : "Blöcke"}
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Zurück zu Heute"
+            onPress={handleExitToHeute}
+            className="w-full items-center justify-center rounded-2xl bg-brand-primary px-6 py-4 active:opacity-90"
+          >
+            <Text className="font-sans-semibold text-base text-bg-canvas">
+              Zurück zu Heute
+            </Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  const totalBlocks = Math.max(1, state.blocks.length);
+  const currentBlockNumber = Math.min(totalBlocks, state.currentBlockIndex + 1);
+  const blockProgress =
+    state.currentBlockDurationSeconds > 0
+      ? Math.min(
+          1,
+          Math.max(
+            0,
+            state.blockElapsedSeconds / state.currentBlockDurationSeconds
+          )
+        )
+      : 0;
+  const sessionProgressPercent = Math.min(
+    100,
+    Math.round(
+      ((state.currentBlockIndex +
+        (state.status === "transition" ? 0 : blockProgress)) /
+        totalBlocks) *
+        100
+    )
+  );
+
+  const visibleCues = (currentBlock?.anatomicalCues ?? []).slice(0, 2);
+  const isPlaying =
+    state.status === "running" || state.status === "transition";
+  const canAdjustDuration =
+    state.status === "running" || state.status === "paused";
+
+  return (
+    <SafeAreaView className="flex-1 bg-canvas" edges={["top", "bottom"]}>
+      <View className="flex-1 justify-between px-6 pt-4 pb-6">
+        {/* Oben: Fortschrittsbalken, Übungsname in Serifenschrift (Lora) & dezenter Abbrechen-Button */}
+        <View>
+          <View className="flex-row items-center justify-between">
+            <View className="flex-1 mr-4">
+              <View className="h-1.5 w-full overflow-hidden rounded-full bg-surface">
+                <View
+                  testID="session-progress-bar"
+                  className="h-full rounded-full bg-brand-primary"
+                  style={{ width: `${sessionProgressPercent}%` }}
+                />
+              </View>
+              <Text
+                testID="player-block-counter"
+                className="mt-2 font-sans-medium text-xs text-secondary"
+                style={{ fontVariant: ["tabular-nums"] }}
+              >
+                Block {currentBlockNumber} von {totalBlocks}
+                {state.status === "transition" ? " · Nächste Übung" : ""}
+              </Text>
+            </View>
+
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Einheit abbrechen"
+              onPress={() => setShowAbortConfirm(true)}
+              className="h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-surface active:opacity-80"
+            >
+              <X color={palette.textSecondary} size={20} strokeWidth={1.5} />
+            </Pressable>
+          </View>
+
+          <View className="mt-4">
+            <Text
+              testID="player-exercise-title"
+              className="font-serif-semibold text-2xl leading-8 text-primary"
+            >
+              {currentBlock?.nameDe ?? state.title ?? "Übung"}
+            </Text>
+            {currentBlock?.nameSanskrit ? (
+              <Text className="mt-1 font-sans text-xs text-secondary">
+                {currentBlock.nameSanskrit}
+              </Text>
+            ) : null}
+          </View>
+
+          {/* Sicherheitsabfrage beim Abbrechen in status-warning */}
+          {showAbortConfirm ? (
+            <View
+              testID="abort-confirmation-card"
+              className="mt-4 rounded-3xl border border-status-warning bg-surface p-5"
+            >
+              <Text className="font-sans-semibold text-base text-status-warning">
+                Einheit wirklich abbrechen?
+              </Text>
+              <Text className="mt-1 font-sans text-sm leading-5 text-secondary">
+                Der aktuelle Fortschritt wird verworfen und nicht als
+                abgeschlossene Einheit gespeichert.
+              </Text>
+              <View className="mt-4 flex-row gap-3">
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Weitermachen"
+                  onPress={() => setShowAbortConfirm(false)}
+                  className="flex-1 items-center justify-center rounded-2xl border border-border-subtle bg-canvas py-3"
+                >
+                  <Text className="font-sans-medium text-sm text-primary">
+                    Weitermachen
+                  </Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Ja, abbrechen"
+                  onPress={handleConfirmAbort}
+                  className="flex-1 items-center justify-center rounded-2xl bg-status-warning py-3"
+                >
+                  <Text className="font-sans-semibold text-sm text-bg-canvas">
+                    Ja, abbrechen
+                  </Text>
+                </Pressable>
+              </View>
+            </View>
+          ) : null}
+        </View>
+
+        {/* Mitte: Großer, ruhig pulsierender BreathCircle */}
+        <View className="items-center justify-center">
+          <BreathCircle
+            breathPattern={breathPattern}
+            breathPhase={breathPhase}
+            status={state.status}
+            remainingSeconds={state.remainingSeconds}
+            blockProgress={blockProgress}
+            transitionRemainingSeconds={state.transitionRemainingSeconds}
+          />
+        </View>
+
+        {/* Darunter: Maximal 1–2 präzise anatomische Cues gleichzeitig */}
+        <View
+          testID="player-cues-card"
+          className="rounded-3xl border border-border-subtle bg-surface p-5"
+        >
+          <Text className="font-sans-medium text-xs tracking-wide uppercase text-secondary">
+            {state.status === "transition"
+              ? "Vorbereitung auf nächsten Block"
+              : "Ausrichtung"}
+          </Text>
+          {visibleCues.map((cue, index) => (
+            <Text
+              key={`${currentBlock?.blockId ?? "cue"}_${index}`}
+              testID={`player-cue-${index}`}
+              className={
+                index === 0
+                  ? "mt-2 font-sans text-sm leading-6 text-primary"
+                  : "mt-1.5 font-sans text-sm leading-6 text-secondary"
+              }
+            >
+              {cue}
+            </Text>
+          ))}
+        </View>
+
+        {/* Unten: Blind mit dem Daumen treffbare Steuerung */}
+        <View className="mt-4">
+          <View className="flex-row items-center justify-between px-2">
+            {/* Dauer -30s */}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Dauer minus 30 Sekunden"
+              disabled={!canAdjustDuration}
+              onPress={() => adjustDuration(-30)}
+              className={`h-14 min-w-[76px] items-center justify-center rounded-2xl border border-border-subtle bg-surface px-4 active:opacity-80 ${
+                canAdjustDuration ? "" : "opacity-40"
+              }`}
+            >
+              <Text
+                className="font-sans-semibold text-sm text-primary"
+                style={{ fontVariant: ["tabular-nums"] }}
+              >
+                -30s
+              </Text>
+            </Pressable>
+
+            {/* Zentraler Pause/Play-Button (80x80px, min. 72x72px, rounded-full) */}
+            <Pressable
+              testID="player-play-pause-button"
+              accessibilityRole="button"
+              accessibilityLabel={isPlaying ? "Pausieren" : "Fortsetzen"}
+              onPress={handleTogglePlayPause}
+              style={{ width: 80, height: 80 }}
+              className="min-h-[72px] min-w-[72px] items-center justify-center rounded-full bg-brand-primary active:opacity-90"
+            >
+              {isPlaying ? (
+                <Pause color={palette.bgCanvas} size={30} strokeWidth={1.5} />
+              ) : (
+                <Play
+                  color={palette.bgCanvas}
+                  size={30}
+                  strokeWidth={1.5}
+                  style={{ marginLeft: 3 }}
+                />
+              )}
+            </Pressable>
+
+            {/* Dauer +30s */}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Dauer plus 30 Sekunden"
+              disabled={!canAdjustDuration}
+              onPress={() => adjustDuration(30)}
+              className={`h-14 min-w-[76px] items-center justify-center rounded-2xl border border-border-subtle bg-surface px-4 active:opacity-80 ${
+                canAdjustDuration ? "" : "opacity-40"
+              }`}
+            >
+              <Text
+                className="font-sans-semibold text-sm text-primary"
+                style={{ fontVariant: ["tabular-nums"] }}
+              >
+                +30s
+              </Text>
+            </Pressable>
+          </View>
+
+          {/* Übung überspringen */}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Übung überspringen"
+            onPress={skipBlock}
+            className="mt-4 flex-row items-center justify-center rounded-2xl border border-border-subtle bg-surface px-5 py-3.5 active:opacity-80"
+          >
+            <SkipForward
+              color={palette.textSecondary}
+              size={18}
+              strokeWidth={1.5}
+              style={{ marginRight: 8 }}
+            />
+            <Text className="font-sans-medium text-sm text-secondary">
+              Übung überspringen
+            </Text>
+          </Pressable>
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}

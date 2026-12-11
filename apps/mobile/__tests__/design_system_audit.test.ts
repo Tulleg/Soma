@@ -120,13 +120,13 @@ describe("Design System & Compliance QA Audit (DESIGN_SYSTEM.md & CLAUDE.md)", (
     }
   });
 
-  it("uses strokeWidth={1.5} on every lucide-react-native icon in app/", () => {
-    const appFiles = collectFiles(path.join(MOBILE_ROOT, "app"), [
-      ".ts",
-      ".tsx",
-    ]);
+  it("uses strokeWidth={1.5} on every lucide-react-native icon in app/ and components/", () => {
+    const uiFiles = [
+      ...collectFiles(path.join(MOBILE_ROOT, "app"), [".ts", ".tsx"]),
+      ...collectFiles(path.join(MOBILE_ROOT, "components"), [".ts", ".tsx"]),
+    ];
 
-    for (const filePath of appFiles) {
+    for (const filePath of uiFiles) {
       const content = fs.readFileSync(filePath, "utf-8");
       const importMatch = content.match(
         /import\s*\{([^}]+)\}\s*from\s*["']lucide-react-native["']/
