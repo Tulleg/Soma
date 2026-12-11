@@ -62,6 +62,8 @@ Alle Skripte laufen im virtuellen Python-Environment unter `pipeline/.venv`:
    ```
 
 > **Hinweis zur Wissensdatenbank & Plan-API:** Die lokale App lädt `apps/mobile/assets/data/yoga_knowledge_base.json` vollständig offline und befüllt beim App-Start idempotent die lokale SQLite-Datenbank (`yoga_app.db`) inkl. der 4 Standard-Atemtimer-Presets. Für die Plan-Generierung ruft die App `POST /api/generate-plan` über `EXPO_PUBLIC_API_URL` (Standard: `http://localhost:3000`, z. B. `EXPO_PUBLIC_API_URL=http://localhost:3001` für das lokale Backend) auf — ist das Backend nicht erreichbar, erstellt der eingebaute deterministische Offline-Fallback sofort lokal aus SQLite einen Kontraindikations-gefilterten 4-Wochen-Plan.
+>
+> **Hinweis zu Background-Audio (Expo Go vs. Dev-Client / EAS Preview Build):** Für echtes natives Hintergrund-Audio inkl. Android Foreground Service, Sperrbildschirm-Mediensteuerung und Bluetooth-Kopfhörer-Tasten (`react-native-track-player`) ist ein **Expo Development Client** (`npx expo run:android` / `npx expo run:ios`) oder ein **EAS Preview Build** erforderlich, da **Expo Go** das native `TrackPlayerModule` nicht enthält. In einer reinen Expo-Go-Vorschau schaltet die hybride Audio-Engine (`apps/mobile/audio/`) automatisch in einen absturzsicheren Fallback (No-Op), sodass Timer, UI und SQLite-Persistenz unverändert testbar bleiben.
 
 ## Phase 2: KI-Plan-Backend (`apps/api`, Hono + Zod + Vitest)
 

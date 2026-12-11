@@ -199,3 +199,22 @@ Hier wird nach jedem Entwicklungsschritt verständlich festgehalten, **was** wir
   - **PCM-WAV & RIFF-Header:** Unkomprimiertes Standard-Audioformat, das aus einem festen Kopfblock (`RIFF`/`WAVE` mit Abtastrate, Kanalanzahl und Bittiefe) und den rohen Amplitudenwerten (hier 16-Bit-Ganzzahlen von `-32767` bis `+32767`) besteht.
   - **Hann-Fade (Hüllkurve / Envelope):** Eine weiche Cosinus-Kurve am Anfang und Ende eines synthetisierten Tons, die die Lautstärke glatt von `0` hoch- und wieder auf `0` herunterfährt, damit Lautsprecher beim Start/Stopp niemals knacken.
   - **Statisches `require(...)`-Manifest (Metro-Bundler):** React Native/Metro muss schon beim Bauen der App alle eingebetteten Dateipfade als feste Zeichenketten sehen — dynamische Pfade wie `require("./voice/" + key)` funktionieren im Bundler nicht, weshalb ein automatisch generiertes Manifest die saubere Standardlösung ist.
+
+
+## 2026-12-11 — Phase 3 / P3.2: Background-Audio, Sperrbildschirm & Bluetooth-Steuerung (`react-native-track-player`)
+- **Was haben wir gebaut?**
+  - `react-native-track-player` in `apps/mobile/` installiert und `apps/mobile/app.json` um Android-Hintergrundrechte (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `WAKE_LOCK`) sowie iOS `UIBackgroundModes: ["audio"]` ergänzt.
+  - Eine hybride Offline-Audio-Engine unter `apps/mobile/audio/` aufgebaut:
+    - `trackPlayerBridge.ts`: Lädt `react-native-track-player` defensiv zur Laufzeit, damit die App in **Expo Go** (wo das native Modul fehlt) automatisch in einen stillen No-Op-Fallback geht und nicht abstürzt.
+    - `playbackService.ts`: Registrierter TrackPlayer-Service (beim App-Start in `app/_layout.tsx`), der Sperrbildschirm- und Bluetooth-Events (`RemotePlay`, `RemotePause`, `RemoteNext`, `RemoteStop` sowie Anruf-/Audio-Unterbrechungen via `RemoteDuck`) direkt an die aktive Session-Player-Logik weiterleitet.
+    - `audioEngine.ts`: Spielt beim Blockstart die Übungsansage (`voice_<audio_asset_key>`), beim Blockwechsel `cue_transition.wav`, bei Abschluss `cue_complete.wav` und bei jedem Wechsel der Atemphase (`inhale`, `hold_in`, `exhale`, `hold_out`) das passende Takt-Signal plus optionale Sprachansage — sauber gesteuert über `"voice_and_cues"`, `"cues_only"` oder `"silent"`.
+  - Bidirektionale Integration in `hooks/useSessionPlayer.ts` und einen ruhigen 1-Tipp-Audio-Umschalter (*Klang + Stimme* / *Nur Klang* / *Stumm*) oben im Player (`app/player.tsx`).
+- **Warum machen wir das so?**
+  - Atem- und Entspannungsübungen funktionieren am besten mit geschlossenen Augen und ausgeschaltetem Bildschirm. Über den Android Foreground Service und iOS-Hintergrund-Audio laufen Ansagen und Klang-Cues zuverlässig weiter, und eine kurze Berührung am Bluetooth-Kopfhörer pausiert oder startet die Session exakt synchron zur `sessionMachine` und SQLite-Speicherung.
+- **Wie wurde es getestet?**
+  - **11 neue Jest-Tests** in `apps/mobile/__tests__/audio_engine_and_remote.test.tsx` (mit vollständigem `react-native-track-player`-Mock): prüfen `app.json`-Permissions, exakte Cue-/Voice-Tracks für `inhale` → `hold_in` → `exhale` → `hold_out`, Blockstart/-wechsel/-abschluss, Modus-Filterung (`voice_and_cues`, `cues_only`, `silent`), Expo-Go-Resilienz, bidirektionale Remote-Events (`RemotePause`, `RemotePlay`, `RemoteNext`, `RemoteDuck`, `RemoteStop`) und den 1-Tipp-Umschalter im Player.
+  - Erweitertes Design-System-Audit (`__tests__/design_system_audit.test.ts`, jetzt inkl. `audio/` & `hooks/`), `npx tsc --noEmit` (0 Fehler) und komplette Suite (**121/121 Jest-Tests in 17 Suites**).
+- **Wichtige Begriffe:**
+  - **Foreground Service (Android):** Ein sichtbarer Hintergrunddienst mit Medien-Benachrichtigung auf dem Sperrbildschirm, der Android signalisiert, dass die App aktiv Audio abspielt und nicht im Hintergrund beendet werden darf.
+  - **Remote-Events:** Steuerbefehle von außen (Sperrbildschirm-Buttons, Smartwatch oder Bluetooth-Kopfhörer) wie `RemotePause` oder `RemotePlay`, die an den `playbackService` geschickt werden.
+  - **Graceful Fallback (No-Op):** Ein abgesicherter Leerlauf-Modus — fehlt in Expo Go eine native Erweiterung, fängt unsere Bridge den Fehler ab und tut einfach nichts, statt die App abstürzen zu lassen.

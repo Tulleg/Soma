@@ -83,9 +83,11 @@ describe("Design System & Compliance QA Audit (DESIGN_SYSTEM.md & CLAUDE.md)", (
   it("contains zero hardcoded #000000/#FFFFFF colors or forbidden symbols across app source & app.json", () => {
     const sourceFiles = [
       ...collectFiles(path.join(MOBILE_ROOT, "app"), [".ts", ".tsx"]),
+      ...collectFiles(path.join(MOBILE_ROOT, "audio"), [".ts", ".tsx"]),
       ...collectFiles(path.join(MOBILE_ROOT, "components"), [".ts", ".tsx"]),
       ...collectFiles(path.join(MOBILE_ROOT, "constants"), [".ts", ".tsx"]),
       ...collectFiles(path.join(MOBILE_ROOT, "engine"), [".ts", ".tsx"]),
+      ...collectFiles(path.join(MOBILE_ROOT, "hooks"), [".ts", ".tsx"]),
       ...collectFiles(path.join(MOBILE_ROOT, "services"), [".ts", ".tsx"]),
       path.join(MOBILE_ROOT, "app.json"),
       path.join(MOBILE_ROOT, "global.css"),

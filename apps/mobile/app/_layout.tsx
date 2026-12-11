@@ -17,6 +17,7 @@ import { useEffect, useState } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import "react-native-reanimated";
 
+import { registerPlaybackService } from "@/audio";
 import { useColorScheme } from "@/components/useColorScheme";
 import { getThemePalette } from "@/constants/theme";
 import { initializeDatabase } from "@/db";
@@ -26,6 +27,8 @@ export { ErrorBoundary } from "expo-router";
 export const unstable_settings = {
   anchor: "(tabs)",
 };
+
+registerPlaybackService();
 
 SplashScreen.preventAutoHideAsync();
 

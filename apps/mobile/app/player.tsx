@@ -3,11 +3,26 @@ import {
   deactivateKeepAwake,
 } from "expo-keep-awake";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Check, Pause, Play, SkipForward, X } from "lucide-react-native";
+import {
+  Bell,
+  Check,
+  Pause,
+  Play,
+  SkipForward,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import {
+  AUDIO_MODE_LABELS,
+  normalizeAudioMode,
+  type AudioEngine,
+  type AudioMode,
+} from "@/audio";
 import { BreathCircle } from "@/components/BreathCircle";
 import { useColorScheme } from "@/components/useColorScheme";
 import { getThemePalette } from "@/constants/theme";
@@ -38,6 +53,10 @@ export interface PlayerScreenProps {
   now?: () => number;
   /** Optionales Tick-Intervall in ms (Standard: 250). */
   tickIntervalMs?: number;
+  /** Optionale Audio-Engine-Instanz (z. B. für isolierte Tests). */
+  audioEngine?: AudioEngine;
+  /** Initialer Audio-Modus (überschreibt Route-/Session-Voreinstellung). */
+  initialAudioMode?: AudioMode;
   /** Optionaler Exit-Callback (Standard: router.replace("/(tabs)")). */
   onExit?: () => void;
 }
@@ -54,6 +73,8 @@ export default function PlayerScreen({
   db: injectedDb,
   now,
   tickIntervalMs,
+  audioEngine: injectedAudioEngine,
+  initialAudioMode,
   onExit,
 }: PlayerScreenProps = {}) {
   const colorScheme = useColorScheme();
@@ -68,11 +89,23 @@ export default function PlayerScreen({
 
   const resolvedDb = useMemo(() => injectedDb ?? getDatabase(), [injectedDb]);
 
+  const resolvedInitialAudioMode = useMemo(
+    () =>
+      normalizeAudioMode(
+        initialAudioMode ?? params.audioMode ?? initialSession?.audioMode,
+        "voice_and_cues"
+      ),
+    [initialAudioMode, params.audioMode, initialSession?.audioMode]
+  );
+
   const {
     state,
     currentBlock,
     breathPattern,
     breathPhase,
+    audioMode,
+    setAudioMode,
+    cycleAudioMode,
     loadSession,
     start,
     pause,
@@ -85,6 +118,8 @@ export default function PlayerScreen({
     db: resolvedDb,
     now,
     tickIntervalMs,
+    audioEngine: injectedAudioEngine,
+    initialAudioMode: resolvedInitialAudioMode,
   });
 
   const [showAbortConfirm, setShowAbortConfirm] = useState(false);
@@ -136,6 +171,15 @@ export default function PlayerScreen({
       return;
     }
 
+    const sessionAudioMode = initialAudioMode
+      ? initialAudioMode
+      : params.audioMode || sessionToUse.audioMode
+        ? normalizeAudioMode(params.audioMode ?? sessionToUse.audioMode)
+        : null;
+    if (sessionAudioMode) {
+      setAudioMode(sessionAudioMode);
+    }
+
     if (
       shouldResume &&
       persisted &&
@@ -152,10 +196,13 @@ export default function PlayerScreen({
   }, [
     initialSession,
     initialResume,
+    initialAudioMode,
     params.resume,
     params.sessionId,
     params.mode,
+    params.audioMode,
     resolvedDb,
+    setAudioMode,
     loadSession,
     start,
     restoreSession,
@@ -325,14 +372,15 @@ export default function PlayerScreen({
     state.status === "running" || state.status === "transition";
   const canAdjustDuration =
     state.status === "running" || state.status === "paused";
+  const audioModeLabel = AUDIO_MODE_LABELS[audioMode];
 
   return (
     <SafeAreaView className="flex-1 bg-canvas" edges={["top", "bottom"]}>
       <View className="flex-1 justify-between px-6 pt-4 pb-6">
-        {/* Oben: Fortschrittsbalken, Übungsname in Serifenschrift (Lora) & dezenter Abbrechen-Button */}
+        {/* Oben: Fortschrittsbalken, Audio-Umschalter, Übungsname in Serifenschrift (Lora) & dezenter Abbrechen-Button */}
         <View>
           <View className="flex-row items-center justify-between">
-            <View className="flex-1 mr-4">
+            <View className="flex-1 mr-3">
               <View className="h-1.5 w-full overflow-hidden rounded-full bg-surface">
                 <View
                   testID="session-progress-bar"
@@ -350,14 +398,56 @@ export default function PlayerScreen({
               </Text>
             </View>
 
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Einheit abbrechen"
-              onPress={() => setShowAbortConfirm(true)}
-              className="h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-surface active:opacity-80"
-            >
-              <X color={palette.textSecondary} size={20} strokeWidth={1.5} />
-            </Pressable>
+            <View className="flex-row items-center gap-2">
+              <Pressable
+                testID="player-audio-mode-toggle"
+                accessibilityRole="button"
+                accessibilityLabel={`Audio-Modus: ${audioModeLabel}`}
+                onPress={cycleAudioMode}
+                className={`h-11 flex-row items-center justify-center rounded-full border border-border-subtle px-3.5 active:opacity-80 ${
+                  audioMode === "silent" ? "bg-surface" : "bg-brand-soft"
+                }`}
+              >
+                {audioMode === "voice_and_cues" ? (
+                  <Volume2
+                    color={palette.brandPrimary}
+                    size={17}
+                    strokeWidth={1.5}
+                  />
+                ) : audioMode === "cues_only" ? (
+                  <Bell
+                    color={palette.brandPrimary}
+                    size={17}
+                    strokeWidth={1.5}
+                  />
+                ) : (
+                  <VolumeX
+                    color={palette.textSecondary}
+                    size={17}
+                    strokeWidth={1.5}
+                  />
+                )}
+                <Text
+                  testID="player-audio-mode-label"
+                  className={`ml-1.5 font-sans-medium text-xs ${
+                    audioMode === "silent"
+                      ? "text-secondary"
+                      : "text-brand-primary"
+                  }`}
+                >
+                  {audioModeLabel}
+                </Text>
+              </Pressable>
+
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Einheit abbrechen"
+                onPress={() => setShowAbortConfirm(true)}
+                className="h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-surface active:opacity-80"
+              >
+                <X color={palette.textSecondary} size={20} strokeWidth={1.5} />
+              </Pressable>
+            </View>
           </View>
 
           <View className="mt-4">
