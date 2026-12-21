@@ -100,6 +100,7 @@ function buildBlockForExercise(
   return {
     blockId: `${exercise.exercise_id}_${blockIndex}`,
     exerciseId: exercise.exercise_id,
+    category: exercise.category,
     nameDe: exercise.name_de,
     nameSanskrit: exercise.name_sanskrit,
     durationSeconds:

@@ -463,7 +463,7 @@ def _build_bandha(exercise_id: str) -> tuple[list[dict[str, Any]], str, int]:
         },
     )
 
-    if "reverse_kegels" in exercise_id:
+    if "reverse_kegel" in exercise_id:
         return (
             [
                 _kf("Ruhiger Sitz", POSE_SEATED_CROSS, focus_overlay="pelvic_floor_relax", focus_intensity=0.3),
@@ -496,7 +496,7 @@ def _build_bandha(exercise_id: str) -> tuple[list[dict[str, Any]], str, int]:
             5600,
         )
 
-    if "synergie" in exercise_id:
+    if "synergie" in exercise_id or "atem_kopplung" in exercise_id:
         return (
             [
                 _kf("Einatmen & weiten", released, focus_overlay="pelvic_floor_relax", focus_intensity=0.85),
@@ -507,7 +507,7 @@ def _build_bandha(exercise_id: str) -> tuple[list[dict[str, Any]], str, int]:
             5800,
         )
 
-    if "ashwini" in exercise_id:
+    if "ashwini" in exercise_id or "intervall" in exercise_id:
         return (
             [
                 _kf("Neutraler Sitz", POSE_SEATED_CROSS, focus_overlay="pelvic_floor_relax", focus_intensity=0.25),

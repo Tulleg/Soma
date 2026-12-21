@@ -195,6 +195,7 @@ export function buildSingleExerciseSession(
       {
         blockId: `${exercise.exercise_id}_single_0`,
         exerciseId: exercise.exercise_id,
+        category: exercise.category,
         nameDe: exercise.name_de,
         nameSanskrit: exercise.name_sanskrit,
         durationSeconds,

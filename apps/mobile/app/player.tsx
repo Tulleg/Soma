@@ -28,8 +28,8 @@ import { BreathCircle } from "@/components/BreathCircle";
 import { ExerciseAnimation } from "@/components/ExerciseAnimation";
 import { useColorScheme } from "@/components/useColorScheme";
 import { getThemePalette } from "@/constants/theme";
-import { getDatabase, type AppDatabase } from "@/db";
-import type { SessionMode } from "@/db/validation";
+import { getDatabase, getExerciseById, type AppDatabase } from "@/db";
+import type { ExerciseCategory, SessionMode } from "@/db/validation";
 import {
   STRESS_RATING_VALUES,
   buildStarterSessionFromDb,
@@ -40,6 +40,7 @@ import {
   resolveSessionById,
   setPendingPlayerSession,
   updateSessionLogFeedback,
+  type BreathPhase,
   type SessionDefinition,
   type StressRating,
 } from "@/engine";
@@ -70,6 +71,31 @@ function isValidSessionMode(value: unknown): value is SessionMode {
   return (
     value === "plan" || value === "single_exercise" || value === "free_timer"
   );
+}
+
+/**
+ * Liefert den ruhigen, anatomischen Phasen-Hinweis für Beckenboden-/Bandha-Übungen
+ * direkt unter dem Atem-Kreis.
+ */
+export function getBandhaPhaseHint(
+  phase: BreathPhase,
+  exerciseId?: string | null
+): string {
+  const isReverseKegel =
+    typeof exerciseId === "string" && exerciseId.includes("reverse_kegel");
+
+  if (phase === "inhale") {
+    return "Lösen / Weiten";
+  }
+  if (phase === "hold_in") {
+    return isReverseKegel ? "Weite druckfrei halten" : "Weite ruhig halten";
+  }
+  if (phase === "exhale") {
+    return isReverseKegel ? "Passiv zurückfedern" : "Sanft anziehen";
+  }
+  return isReverseKegel
+    ? "Beckenraum entspannt lassen"
+    : "Kurz halten, ohne zu pressen";
 }
 
 export default function PlayerScreen({
@@ -230,6 +256,26 @@ export default function PlayerScreen({
       void deactivateKeepAwake(PLAYER_KEEP_AWAKE_TAG).catch(() => {});
     }
   }, [isRunning]);
+
+  // Kategorie des aktiven Blocks auflösen (vor allen bedingten Returns wegen Hook-Reihenfolge)
+  const currentBlockCategory = useMemo<ExerciseCategory | null>(() => {
+    if (currentBlock?.category) {
+      return currentBlock.category;
+    }
+    const exId = currentBlock?.exerciseId;
+    if (!exId) {
+      return null;
+    }
+    try {
+      const record = getExerciseById(resolvedDb, exId);
+      if (record) {
+        return record.category;
+      }
+    } catch {
+      // Ignorieren, falls DB in isoliertem Test nicht geseedet ist
+    }
+    return exId.startsWith("bandha_") ? "bandha" : null;
+  }, [currentBlock?.category, currentBlock?.exerciseId, resolvedDb]);
 
   // Cleanup beim Verlassen des Screens
   useEffect(() => {
@@ -710,14 +756,45 @@ export default function PlayerScreen({
               </Text>
             </View>
           ) : (
-            <BreathCircle
-              breathPattern={breathPattern}
-              breathPhase={breathPhase}
-              status={state.status}
-              remainingSeconds={state.remainingSeconds}
-              blockProgress={blockProgress}
-              transitionRemainingSeconds={state.transitionRemainingSeconds}
-            />
+            <View className="items-center">
+              <BreathCircle
+                breathPattern={breathPattern}
+                breathPhase={breathPhase}
+                status={state.status}
+                remainingSeconds={state.remainingSeconds}
+                blockProgress={blockProgress}
+                transitionRemainingSeconds={state.transitionRemainingSeconds}
+              />
+              {currentBlockCategory === "bandha" &&
+              breathPhase &&
+              state.status !== "transition" ? (
+                <View
+                  testID="player-bandha-phase-hint-badge"
+                  className={`mt-1 rounded-full border border-border-subtle px-4 py-1.5 ${
+                    breathPhase.phase === "hold_in" ||
+                    breathPhase.phase === "hold_out"
+                      ? "bg-surface"
+                      : "bg-brand-soft"
+                  }`}
+                >
+                  <Text
+                    testID="player-bandha-phase-hint"
+                    className={`font-sans-medium text-xs ${
+                      breathPhase.phase === "hold_in" ||
+                      breathPhase.phase === "hold_out"
+                        ? "text-accent-warm"
+                        : "text-brand-primary"
+                    }`}
+                  >
+                    Beckenboden ·{" "}
+                    {getBandhaPhaseHint(
+                      breathPhase.phase,
+                      currentBlock?.exerciseId
+                    )}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
           )}
         </View>
 

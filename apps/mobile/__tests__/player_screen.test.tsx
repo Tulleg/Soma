@@ -5,7 +5,10 @@ import * as KeepAwake from "expo-keep-awake";
 import React from "react";
 
 import HeuteScreen from "@/app/(tabs)/index";
-import PlayerScreen, { PLAYER_KEEP_AWAKE_TAG } from "@/app/player";
+import PlayerScreen, {
+  PLAYER_KEEP_AWAKE_TAG,
+  getBandhaPhaseHint,
+} from "@/app/player";
 import { BreathCircle } from "@/components/BreathCircle";
 import { THEME_TOKENS } from "@/constants/theme";
 import { CREATE_TABLES_SQL, schema, seedDatabase, type AppDatabase } from "@/db";
@@ -441,6 +444,87 @@ describe("BreathCircle, PlayerScreen & Heute Integration (P1.4 & P1.5)", () => {
       ).toBeTruthy();
       // Not yet running -> wake-lock stays inactive while paused
       expect(KeepAwake.activateKeepAwakeAsync).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("Bandha Phase Hints below BreathCircle", () => {
+    it("maps inhale/exhale/hold phases cleanly for standard Kegel and Reverse Kegel exercises", () => {
+      expect(getBandhaPhaseHint("inhale", "bandha_kegel_atem_kopplung")).toBe(
+        "Lösen / Weiten"
+      );
+      expect(getBandhaPhaseHint("exhale", "bandha_kegel_atem_kopplung")).toBe(
+        "Sanft anziehen"
+      );
+      expect(getBandhaPhaseHint("hold_in", "bandha_kegel_kraft_ausdauer")).toBe(
+        "Weite ruhig halten"
+      );
+      expect(getBandhaPhaseHint("hold_out", "bandha_kegel_kraft_ausdauer")).toBe(
+        "Kurz halten, ohne zu pressen"
+      );
+
+      expect(
+        getBandhaPhaseHint("inhale", "bandha_reverse_kegel_entspannung")
+      ).toBe("Lösen / Weiten");
+      expect(
+        getBandhaPhaseHint("exhale", "bandha_reverse_kegel_entspannung")
+      ).toBe("Passiv zurückfedern");
+    });
+
+    it("shows 'Lösen / Weiten' on inhale and 'Sanft anziehen' on exhale for bandha exercises and hides the hint for non-bandha", async () => {
+      let nowMs = Date.parse("2026-12-11T10:00:00.000Z");
+
+      const bandhaSession: SessionDefinition = {
+        sessionId: "single_bandha_kegel_atem_kopplung_2m",
+        mode: "single_exercise",
+        title: "Atem-Beckenboden-Kopplung",
+        transitionDurationSeconds: 0,
+        blocks: [
+          {
+            blockId: "bandha_kegel_atem_kopplung_0",
+            exerciseId: "bandha_kegel_atem_kopplung",
+            category: "bandha",
+            nameDe: "Atem-Beckenboden-Kopplung",
+            nameSanskrit: null,
+            durationSeconds: 120,
+            breathRatio: "4-0-4-0",
+            anatomicalCues: [
+              "Einatmen: Beckenboden aktiv loslassen und absenken.",
+              "Ausatmen: Sanft nach innen oben anziehen.",
+            ],
+          },
+        ],
+      };
+
+      const bandhaView = await render(
+        <PlayerScreen
+          initialSession={bandhaSession}
+          db={db}
+          now={() => nowMs}
+        />
+      );
+
+      // t=0s -> inhale phase
+      const inhaleHint = bandhaView.getByTestId("player-bandha-phase-hint");
+      expect(inhaleHint.props.children.join("")).toContain("Lösen / Weiten");
+
+      // Advance 4s -> exhale phase (4-0-4-0)
+      nowMs += 4000;
+      await act(async () => {
+        jest.advanceTimersByTime(4000);
+      });
+
+      const exhaleHint = bandhaView.getByTestId("player-bandha-phase-hint");
+      expect(exhaleHint.props.children.join("")).toContain("Sanft anziehen");
+      await bandhaView.unmount();
+
+      // Non-bandha pranayama exercise must not display the bandha pelvic floor hint
+      const nonBandhaView = await render(
+        <PlayerScreen initialSession={TEST_SESSION} db={db} />
+      );
+      expect(
+        nonBandhaView.queryByTestId("player-bandha-phase-hint")
+      ).toBeNull();
+      await nonBandhaView.unmount();
     });
   });
 });

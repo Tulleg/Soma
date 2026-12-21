@@ -252,12 +252,72 @@ class TestMasterKnowledgeBaseQuality:
                     "akute_beckenbodenentzuendung",
                 }.issubset(contras), f"Sicherheits-Kontraindikation fehlt bei {ex['exercise_id']}"
 
-        # Verify both course templates exist and all pelvic exercises exist in master KB
+        # Verify course templates exist and all pelvic exercises exist in master KB
         template_ids = {t["template_id"] for t in pelvic_set["course_templates"]}
-        assert {"pelvic_control_w1", "pelvic_control_w3"}.issubset(template_ids)
+        assert {
+            "pelvic_control_w1",
+            "pelvic_kegel_breath_w2",
+            "pelvic_control_w3",
+        }.issubset(template_ids)
 
         master_ids = {ex["exercise_id"] for ex in master_kb["exercises"]}
         assert pelvic_ids.issubset(master_ids)
+
+    def test_four_breath_synced_kegel_exercises_match_specification_and_anatomy_cues(
+        self, master_kb: dict[str, Any]
+    ) -> None:
+        by_id = {ex["exercise_id"]: ex for ex in master_kb["exercises"]}
+        prog_by_id: dict[str, dict[int, dict[str, Any]]] = defaultdict(dict)
+        for prog in master_kb["progressions"]:
+            prog_by_id[prog["exercise_id"]][prog["week_number"]] = prog
+
+        expected_kegels = {
+            "bandha_kegel_atem_kopplung": (
+                "Atem-Beckenboden-Kopplung",
+                "4-0-4-0",
+                "5-0-5-2",
+            ),
+            "bandha_kegel_kraft_ausdauer": (
+                "Kegel-Anspannung & Halten",
+                "4-0-4-2",
+                "4-4-6-2",
+            ),
+            "bandha_reverse_kegel_entspannung": (
+                "Reverse Kegels (Entspannung)",
+                "4-2-4-0",
+                "5-3-5-2",
+            ),
+            "bandha_kegel_intervall": (
+                "Kegel-Intervall (Anziehen & Lösen)",
+                "3-0-3-0",
+                "4-0-4-2",
+            ),
+        }
+
+        for ex_id, (expected_name, w1_ratio, w4_ratio) in expected_kegels.items():
+            assert ex_id in by_id, f"Übung fehlt in Master-KB: {ex_id}"
+            ex = by_id[ex_id]
+            assert ex["name_de"] == expected_name
+            assert ex["category"] == "bandha"
+            assert set(ex["goals"]) == {
+                "male_stamina",
+                "core_stability",
+                "stress_relief",
+            }
+            assert ex["audio_asset_key"] == ex_id
+
+            joined_cues = " ".join(ex["anatomical_cues"])
+            assert "Einatmen:" in joined_cues, f"Einatmen-Cue fehlt bei {ex_id}"
+            assert "Ausatmen:" in joined_cues, f"Ausatmen-Cue fehlt bei {ex_id}"
+            assert "Gesäß" in joined_cues and "Bauch" in joined_cues and "Kiefer" in joined_cues, (
+                f"Lockerungs-Hinweis (Gesäß/Bauch/Kiefer) fehlt bei {ex_id}"
+            )
+
+            weeks = prog_by_id[ex_id]
+            assert set(weeks.keys()) == {1, 2, 3, 4}
+            assert weeks[1]["breath_ratio"] == w1_ratio
+            assert weeks[4]["breath_ratio"] == w4_ratio
+            assert weeks[4]["duration_seconds"] > weeks[1]["duration_seconds"]
 
 
 # ---------------------------------------------------------------------------
@@ -276,6 +336,10 @@ class TestKeyExerciseProgressions:
             ("bandha_reverse_kegels", 4, True),
             ("bandha_beckenboden_aktivierung_basis", 4, True),
             ("bandha_ashwini_mudra", 4, True),
+            ("bandha_kegel_atem_kopplung", 4, True),
+            ("bandha_kegel_kraft_ausdauer", 4, True),
+            ("bandha_reverse_kegel_entspannung", 4, True),
+            ("bandha_kegel_intervall", 4, True),
             ("asana_malasana", 4, True),
             ("pranayama_ausatmung_liegend_beckenfokus", 4, True),
         ],

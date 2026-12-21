@@ -35,11 +35,11 @@ describe("HTTP-API (Hono) — GET /health & POST /api/generate-plan", () => {
     };
 
     expect(body.status).toBe("ok");
-    expect(body.exercises_loaded).toBe(100);
+    expect(body.exercises_loaded).toBe(104);
     expect(body.catalog.schema_version).toBe("1.0.0");
-    expect(body.catalog.exercises_count).toBe(100);
-    expect(body.catalog.progressions_count).toBe(175);
-    expect(body.catalog.course_templates_count).toBe(30);
+    expect(body.catalog.exercises_count).toBe(104);
+    expect(body.catalog.progressions_count).toBe(191);
+    expect(body.catalog.course_templates_count).toBe(31);
     expect(body.generator_mode).toBe("offline_fallback");
   });
 

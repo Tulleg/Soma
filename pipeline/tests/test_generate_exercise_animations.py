@@ -117,9 +117,16 @@ class TestRealKnowledgeBaseAndManifest:
 
             if cat == "pranayama":
                 assert payload["focus_overlay"] == "breathing_diaphragm", ex_id
-            if ex_id == "bandha_reverse_kegels":
+            if ex_id in ("bandha_reverse_kegels", "bandha_reverse_kegel_entspannung"):
                 assert payload["focus_overlay"] == "pelvic_floor_relax"
-            if ex_id in ("bandha_mula_bandha", "bandha_beckenboden_aktivierung_basis", "bandha_ashwini_mudra"):
+            if ex_id in (
+                "bandha_mula_bandha",
+                "bandha_beckenboden_aktivierung_basis",
+                "bandha_ashwini_mudra",
+                "bandha_kegel_atem_kopplung",
+                "bandha_kegel_kraft_ausdauer",
+                "bandha_kegel_intervall",
+            ):
                 assert payload["focus_overlay"] == "pelvic_floor_contract"
                 kf_overlays = {kf["focus_overlay"] for kf in payload["keyframes"]}
                 assert "pelvic_floor_contract" in kf_overlays

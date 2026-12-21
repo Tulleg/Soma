@@ -372,6 +372,131 @@
         "Den natürlichen, langsamen Atem beobachten und gezielt das passive Absinken der Grundspannung im gesamten Beckenraum zulassen."
       ],
       "audio_asset_key": "relaxation_konstruktive_ruheposition"
+    },
+    {
+      "exercise_id": "bandha_kegel_atem_kopplung",
+      "name_de": "Atem-Beckenboden-Kopplung",
+      "name_sanskrit": null,
+      "category": "bandha",
+      "goals": [
+        "male_stamina",
+        "core_stability",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Beckenbodenmuskulatur",
+        "Zwerchfell",
+        "Musculus levator ani",
+        "Tiefenrumpf"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "frische_urologische_operation",
+        "frische_operation_im_beckenbereich",
+        "akute_beckenbodenentzuendung"
+      ],
+      "anatomical_cues": [
+        "Einatmen: Ruhig durch die Nase in den Unterbauch einatmen, den Beckenboden aktiv loslassen und weich Richtung Sitzfläche absenken.",
+        "Ausatmen: Gleichmäßig ausatmen und die tiefe Beckenbodenmuskulatur sanft nach innen oben anziehen, während Gesäß, Bauch und Kiefer locker bleiben.",
+        "Ausgangshaltung: Aufrecht auf den Sitzbeinhöckern sitzen oder in Rückenlage mit hüftbreit aufgestellten Füßen liegen.",
+        "Kontrolle: Keine Pressatmung aufbauen und die Übergänge zwischen Absenken und Anheben fließend am Atemrhythmus ausrichten."
+      ],
+      "audio_asset_key": "bandha_kegel_atem_kopplung"
+    },
+    {
+      "exercise_id": "bandha_kegel_kraft_ausdauer",
+      "name_de": "Kegel-Anspannung & Halten",
+      "name_sanskrit": null,
+      "category": "bandha",
+      "goals": [
+        "male_stamina",
+        "core_stability",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Beckenbodenmuskulatur",
+        "Musculus pubococcygeus",
+        "Musculus levator ani",
+        "Querer Bauchmuskel"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "frische_urologische_operation",
+        "frische_operation_im_beckenbereich",
+        "akute_beckenbodenentzuendung",
+        "akute_beckenbodenverspannung",
+        "chronisches_beckenschmerzsyndrom_hyperton",
+        "bluthochdruck_unbehandelt"
+      ],
+      "anatomical_cues": [
+        "Ausatmen: Die Beckenbodenmuskulatur zwischen Schambein und Steißbein gezielt nach innen oben anziehen und kurz stabil halten, ohne die Luft zu pressen.",
+        "Einatmen: Die Spannung sofort vollständig lösen, den Beckenboden weich absinken lassen und Gesäß, Bauch und Kiefer bewusst locker halten.",
+        "Dosierung: Mit etwa 50 bis 60 Prozent Krafteinsatz arbeiten, sodass der Atem in den Halte- und Pausenphasen ruhig und druckfrei bleibt.",
+        "Ausrichtung: Aufrecht sitzen oder in Rückenlage mit angewinkelten Knien üben und bei Mitspannung der Oberschenkel die Intensität reduzieren."
+      ],
+      "audio_asset_key": "bandha_kegel_kraft_ausdauer"
+    },
+    {
+      "exercise_id": "bandha_reverse_kegel_entspannung",
+      "name_de": "Reverse Kegels (Entspannung)",
+      "name_sanskrit": null,
+      "category": "bandha",
+      "goals": [
+        "male_stamina",
+        "core_stability",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Beckenbodenmuskulatur",
+        "Musculus levator ani",
+        "Zwerchfell",
+        "Beckenraum"
+      ],
+      "difficulty": 1,
+      "contraindications": [
+        "frische_urologische_operation",
+        "frische_operation_im_beckenbereich",
+        "akute_beckenbodenentzuendung"
+      ],
+      "anatomical_cues": [
+        "Einatmen: Tief und ruhig in den unteren Bauchraum einatmen, den Beckenboden bewusst loslassen, absenken und zwischen den Sitzbeinhöckern weiten.",
+        "Ausatmen: Den Beckenboden passiv und elastisch zurückfedern lassen, ohne aktiv anzuspannen, während Gesäß, Bauch und Kiefer vollkommen locker bleiben.",
+        "Atempause: In der kurzen Haltephase nach dem Einatmen die Weite im Beckenraum druckfrei und ohne Pressen wahrnehmen.",
+        "Ausgangshaltung: In Rückenlage mit hüftbreit aufgestellten Füßen oder im entspannten, aufrechten Sitz mit gelösten Schultern üben."
+      ],
+      "audio_asset_key": "bandha_reverse_kegel_entspannung"
+    },
+    {
+      "exercise_id": "bandha_kegel_intervall",
+      "name_de": "Kegel-Intervall (Anziehen & Lösen)",
+      "name_sanskrit": null,
+      "category": "bandha",
+      "goals": [
+        "male_stamina",
+        "core_stability",
+        "stress_relief"
+      ],
+      "target_areas": [
+        "Beckenbodenmuskulatur",
+        "Musculus pubococcygeus",
+        "Musculus sphincter ani externus",
+        "Tiefenrumpf"
+      ],
+      "difficulty": 2,
+      "contraindications": [
+        "frische_urologische_operation",
+        "frische_operation_im_beckenbereich",
+        "akute_beckenbodenentzuendung",
+        "akute_beckenbodenverspannung",
+        "chronisches_beckenschmerzsyndrom_hyperton"
+      ],
+      "anatomical_cues": [
+        "Ausatmen: Den Beckenboden kurz, präzise und isoliert nach innen oben anziehen, während Gesäß, Bauch und Kiefer locker bleiben.",
+        "Einatmen: Sofort in eine vollständige Entspannung loslassen und den Beckenboden weich in die neutrale Ruheposition absinken lassen.",
+        "Rhythmus: Den klaren Wechsel aus zügiger Aktivierung und komplettem Lösen gleichmäßig im Atemfluss halten, ohne die Spannung mitzunehmen.",
+        "Ausrichtung: Aufrecht sitzen oder in Rückenlage mit aufgestellten Füßen üben und bei Nachlassen der Präzision eine ruhige Pause einlegen."
+      ],
+      "audio_asset_key": "bandha_kegel_intervall"
     }
   ],
   "progressions": [
@@ -662,6 +787,102 @@
       "week_number": 4,
       "duration_seconds": 360,
       "breath_ratio": null
+    },
+    {
+      "exercise_id": "bandha_kegel_atem_kopplung",
+      "week_number": 1,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-4-0"
+    },
+    {
+      "exercise_id": "bandha_kegel_atem_kopplung",
+      "week_number": 2,
+      "duration_seconds": 150,
+      "breath_ratio": "4-0-4-1"
+    },
+    {
+      "exercise_id": "bandha_kegel_atem_kopplung",
+      "week_number": 3,
+      "duration_seconds": 180,
+      "breath_ratio": "5-0-5-1"
+    },
+    {
+      "exercise_id": "bandha_kegel_atem_kopplung",
+      "week_number": 4,
+      "duration_seconds": 210,
+      "breath_ratio": "5-0-5-2"
+    },
+    {
+      "exercise_id": "bandha_kegel_kraft_ausdauer",
+      "week_number": 1,
+      "duration_seconds": 120,
+      "breath_ratio": "4-0-4-2"
+    },
+    {
+      "exercise_id": "bandha_kegel_kraft_ausdauer",
+      "week_number": 2,
+      "duration_seconds": 150,
+      "breath_ratio": "4-2-4-2"
+    },
+    {
+      "exercise_id": "bandha_kegel_kraft_ausdauer",
+      "week_number": 3,
+      "duration_seconds": 180,
+      "breath_ratio": "4-3-5-2"
+    },
+    {
+      "exercise_id": "bandha_kegel_kraft_ausdauer",
+      "week_number": 4,
+      "duration_seconds": 210,
+      "breath_ratio": "4-4-6-2"
+    },
+    {
+      "exercise_id": "bandha_reverse_kegel_entspannung",
+      "week_number": 1,
+      "duration_seconds": 150,
+      "breath_ratio": "4-2-4-0"
+    },
+    {
+      "exercise_id": "bandha_reverse_kegel_entspannung",
+      "week_number": 2,
+      "duration_seconds": 180,
+      "breath_ratio": "4-2-5-1"
+    },
+    {
+      "exercise_id": "bandha_reverse_kegel_entspannung",
+      "week_number": 3,
+      "duration_seconds": 210,
+      "breath_ratio": "5-2-5-1"
+    },
+    {
+      "exercise_id": "bandha_reverse_kegel_entspannung",
+      "week_number": 4,
+      "duration_seconds": 240,
+      "breath_ratio": "5-3-5-2"
+    },
+    {
+      "exercise_id": "bandha_kegel_intervall",
+      "week_number": 1,
+      "duration_seconds": 120,
+      "breath_ratio": "3-0-3-0"
+    },
+    {
+      "exercise_id": "bandha_kegel_intervall",
+      "week_number": 2,
+      "duration_seconds": 150,
+      "breath_ratio": "3-0-4-1"
+    },
+    {
+      "exercise_id": "bandha_kegel_intervall",
+      "week_number": 3,
+      "duration_seconds": 180,
+      "breath_ratio": "4-0-4-1"
+    },
+    {
+      "exercise_id": "bandha_kegel_intervall",
+      "week_number": 4,
+      "duration_seconds": 210,
+      "breath_ratio": "4-0-4-2"
     }
   ],
   "course_templates": [
@@ -677,6 +898,19 @@
         "bandha_reverse_kegels",
         "pranayama_ausatmung_liegend_beckenfokus",
         "relaxation_konstruktive_ruheposition"
+      ]
+    },
+    {
+      "template_id": "pelvic_kegel_breath_w2",
+      "week_number": 2,
+      "session_focus": "Atemgekoppeltes Kegel- & Reverse-Kegel-Training",
+      "exercise_ids": [
+        "asana_supta_baddha_konasana",
+        "bandha_kegel_atem_kopplung",
+        "bandha_reverse_kegel_entspannung",
+        "bandha_kegel_intervall",
+        "bandha_kegel_kraft_ausdauer",
+        "pranayama_ausatmung_liegend_beckenfokus"
       ]
     },
     {

@@ -27,9 +27,9 @@ const ESOTERIC_OR_EXPLICIT_PATTERN =
 describe("catalog — Read-Only Master-Wissensdatenbank", () => {
   it("lädt pipeline/yoga_knowledge_base.json vollständig und unveränderlich", () => {
     expect(catalog.schemaVersion).toBe("1.0.0");
-    expect(catalog.exercises.length).toBe(100);
-    expect(catalog.progressions.length).toBe(175);
-    expect(catalog.courseTemplates.length).toBe(30);
+    expect(catalog.exercises.length).toBe(104);
+    expect(catalog.progressions.length).toBe(191);
+    expect(catalog.courseTemplates.length).toBe(31);
 
     expect(Object.isFrozen(catalog)).toBe(true);
     expect(Object.isFrozen(catalog.exercises)).toBe(true);

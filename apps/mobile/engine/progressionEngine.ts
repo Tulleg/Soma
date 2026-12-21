@@ -451,6 +451,7 @@ export function buildPlanSessionDefinition(
     sessionBlocks.push({
       blockId: `${planSession.session_id}_${block.exercise_id}_${index}`,
       exerciseId: exercise.exercise_id,
+      category: exercise.category,
       nameDe: exercise.name_de,
       nameSanskrit: exercise.name_sanskrit,
       durationSeconds: block.duration_seconds,

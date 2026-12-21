@@ -203,6 +203,7 @@ function buildBlockFromCatalogExercise(
   return {
     blockId: `${exercise.exercise_id}_adapted_${blockSuffix}`,
     exerciseId: exercise.exercise_id,
+    category: exercise.category,
     nameDe: exercise.name_de,
     nameSanskrit: exercise.name_sanskrit,
     durationSeconds,

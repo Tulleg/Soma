@@ -1,4 +1,9 @@
-import type { SessionMode, SessionStatus, TimerTargetType } from "@/db/validation";
+import type {
+  ExerciseCategory,
+  SessionMode,
+  SessionStatus,
+  TimerTargetType,
+} from "@/db/validation";
 
 import {
   createBreathPattern,
@@ -23,6 +28,7 @@ export type PlayerStatus =
 export interface SessionBlock {
   blockId: string;
   exerciseId: string | null;
+  category?: ExerciseCategory | null;
   nameDe: string;
   nameSanskrit?: string | null;
   durationSeconds: number;

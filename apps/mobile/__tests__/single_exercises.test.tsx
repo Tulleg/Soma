@@ -95,6 +95,7 @@ describe("Katalog & Detailansicht für geführte Einzelübungen (P1.7)", () => {
       expect(session.blocks[0]).toEqual({
         blockId: "bandha_mula_bandha_single_0",
         exerciseId: "bandha_mula_bandha",
+        category: "bandha",
         nameDe: exercise!.name_de,
         nameSanskrit: exercise!.name_sanskrit,
         durationSeconds: 300,
