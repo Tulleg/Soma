@@ -96,10 +96,21 @@ describe("P3.4 EAS Build, App Branding & Google Play Store Compliance QA", () =>
           };
           permissions: string[];
         };
-        web?: { favicon?: string };
+        web?: { bundler?: string; output?: string; favicon?: string };
         plugins: Array<string | [string, Record<string, unknown>]>;
       };
     };
+
+    it("avoids Expo server output on native builds and keeps wasm asset support in metro.config.js", () => {
+      expect(appConfig.expo.web?.output).toBe("single");
+      expect(appConfig.expo.web?.output).not.toBe("server");
+
+      const metroConfigSource = fs.readFileSync(
+        path.join(MOBILE_ROOT, "metro.config.js"),
+        "utf-8"
+      );
+      expect(metroConfigSource).toContain("wasm");
+    });
 
     it("configures valid Soma app name, slug, scheme, SemVer version, Android package, versionCode & permissions", () => {
       const { expo } = appConfig;

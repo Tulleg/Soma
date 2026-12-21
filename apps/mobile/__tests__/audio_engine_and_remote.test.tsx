@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { act, fireEvent, render, renderHook } from "@testing-library/react-native";
 import Database from "better-sqlite3";
 import { drizzle } from "drizzle-orm/better-sqlite3";
@@ -419,6 +422,33 @@ describe("Hybrid Background Audio Engine & Remote Control (P3.2)", () => {
       await expect(expoGoEngine.pause()).resolves.toBeUndefined();
       await expect(expoGoEngine.resume()).resolves.toBeUndefined();
       await expect(expoGoEngine.stop()).resolves.toBeUndefined();
+    });
+
+    it("provides a web platform bridge that returns null without importing react-native-track-player or shaka-player", () => {
+      const webBridge = require("@/audio/trackPlayerBridge.web") as {
+        getTrackPlayerModule: () => unknown;
+        setTrackPlayerModuleForTests: (mod: unknown) => void;
+      };
+
+      webBridge.setTrackPlayerModuleForTests(undefined);
+      expect(webBridge.getTrackPlayerModule()).toBeNull();
+
+      const fakeOverride = { default: mockTrackPlayer, Event: MockEvent };
+      webBridge.setTrackPlayerModuleForTests(fakeOverride);
+      expect(webBridge.getTrackPlayerModule()).toBe(fakeOverride);
+      webBridge.setTrackPlayerModuleForTests(undefined);
+      expect(webBridge.getTrackPlayerModule()).toBeNull();
+
+      // Static Metro safety: web bridge must never reference react-native-track-player or shaka-player in executable code
+      const webBridgeSource = fs
+        .readFileSync(
+          path.resolve(__dirname, "..", "audio", "trackPlayerBridge.web.ts"),
+          "utf-8"
+        )
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/\/\/.*$/gm, "");
+      expect(webBridgeSource).not.toContain("react-native-track-player");
+      expect(webBridgeSource).not.toContain("shaka-player");
     });
 
     it("recovers cleanly if setupPlayer reports the player was already initialized", async () => {

@@ -329,3 +329,21 @@ Hier wird nach jedem Entwicklungsschritt verständlich festgehalten, **was** wir
   - **Inkrementelle Asset-Generierung:** Das Erzeugen ausschließlich fehlender Audio- und Animationsdateien (ohne `--force`), sodass die bestehenden 100 Übungs-Assets unangetastet bleiben und nur die 4 neuen ergänzt werden.
   - **Reverse Kegels:** Bewusstes, druckfreies Loslassen und Weiten der Beckenbodenmuskulatur beim Einatmen — essentieller Gegenspieler zur Kräftigung, um muskuläre Überlastung zu vermeiden.
   - **Zwerchfell-Beckenboden-Kopplung:** Das natürliche synchrone Absenken beim Einatmen und elastische Zurückschwingen/Anheben beim Ausatmen.
+
+
+## 2026-12-21 — Bugfix: EAS Android Build (`shaka-player` & Expo Server Export)
+- **Was haben wir gebaut?**
+  - In `apps/mobile/app.json` den Web-Ausgabemodus von `"output": "server"` auf `"output": "single"` umgestellt (die von `eas init` angelegten Felder `extra.eas.projectId` und `owner` blieben unverändert erhalten).
+  - Die TrackPlayer-Bridge plattformgetrennt aufgeteilt: gemeinsame TypeScript-Typen in `apps/mobile/audio/trackPlayerTypes.ts`, native Android-/iOS-Implementierung in `apps/mobile/audio/trackPlayerBridge.ts` und ein neuer Web-Stub `apps/mobile/audio/trackPlayerBridge.web.ts`, der ohne `react-native-track-player`-Import sauber `null` zurückgibt.
+  - In `apps/mobile/metro.config.js` die Dateiendung `"wasm"` zu `config.resolver.assetExts` ergänzt, damit auch der optionale Web-Export mit `expo-sqlite` (`wa-sqlite.wasm`) sauber durchläuft.
+- **Warum machen wir das so?**
+  - Solange `web.output` auf `"server"` stand, startete `npx expo export:embed --eager --platform android --dev false` nach dem erfolgreichen Android-Bundle automatisch noch einen Server-/Web-Export (`Exporting server`), obwohl unser Backend gar nicht über Expo-API-Routen läuft, sondern separat in `apps/api/`.
+  - Gleichzeitig löst Metro jeden `require("react-native-track-player")`-Aufruf statisch zur Build-Zeit auf (selbst innerhalb von `try/catch`). Auf der Web-Plattform lädt `react-native-track-player` seinen Web-Adapter mit der optionalen, nicht installierten Abhängigkeit `shaka-player/dist/shaka-player.ui`. Über `.web.ts` wählt Metro auf Web automatisch den leichten Stub, während Android und iOS weiterhin das echte native Hintergrund-Audio nutzen.
+- **Wie wurde es getestet?**
+  - **Reale Bundler-Prüfung:** Sowohl der exakte EAS-Befehl `npx expo export:embed --eager --platform android --dev false` (4414 Module, 164 Assets, kein Server-Export) als auch `npx expo export --platform web` (3929 Module, 154 Assets, 16 Web-Bundles) liefen fehlerfrei durch.
+  - **Neue automatisierte QA-Tests:** `apps/mobile/__tests__/audio_engine_and_remote.test.tsx` prüft `trackPlayerBridge.web.ts` (Laufzeit-Rückgabe `null`, Test-Override & statische Garantie ohne `react-native-track-player`/`shaka-player`-Import); `apps/mobile/__tests__/release_prep_and_compliance.test.ts` sichert `web.output: "single"` und `.wasm` in `metro.config.js` ab.
+  - **Gesamtergebnis:** `apps/mobile`: `npx tsc --noEmit` (0 Fehler) & **159/159 Jest-Tests (21 Suites)** 100 % grün.
+- **Wichtige Begriffe:**
+  - **Plattform-Dateiendung (`.web.ts`):** Eine React-Native-/Metro-Konvention — liegt neben `datei.ts` eine `datei.web.ts`, nutzt der Bundler für Web-Builds automatisch die `.web.ts`-Version und für Android/iOS die normale `.ts`-Datei.
+  - **Statische Modulauflösung (Bundler):** Metro sammelt alle `import`- und `require(...)`-Pfade bereits beim Bauen der App ein, noch bevor der Code je auf einem Gerät läuft; ein `try/catch` schützt deshalb nur zur Laufzeit, nicht vor fehlenden Paketen beim Bundlen.
+  - **Optionale Peer-Dependency:** Eine Zusatzbibliothek (wie `shaka-player` für Web-Streaming), die ein Paket nur für bestimmte Plattformen voraussetzt, aber nicht automatisch mitinstalliert.
