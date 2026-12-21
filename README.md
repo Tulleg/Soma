@@ -51,7 +51,7 @@ Alle Skripte laufen im virtuellen Python-Environment unter `pipeline/.venv`:
 
 ## Phase 1: Mobile App (`apps/mobile`, Expo + NativeWind + SQLite/Drizzle)
 
-1. **Abhängigkeiten installieren:**
+1. **Abhängigkeiten installieren** *(wendet per `postinstall` automatisch `scripts/patch-track-player.js` für Kotlin 2.2 / React Native New Architecture an)*:
    ```bash
    cd apps/mobile
    npm install

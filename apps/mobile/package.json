@@ -44,6 +44,7 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "postinstall": "node scripts/patch-track-player.js",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",

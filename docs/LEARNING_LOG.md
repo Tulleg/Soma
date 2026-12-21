@@ -347,3 +347,22 @@ Hier wird nach jedem Entwicklungsschritt verständlich festgehalten, **was** wir
   - **Plattform-Dateiendung (`.web.ts`):** Eine React-Native-/Metro-Konvention — liegt neben `datei.ts` eine `datei.web.ts`, nutzt der Bundler für Web-Builds automatisch die `.web.ts`-Version und für Android/iOS die normale `.ts`-Datei.
   - **Statische Modulauflösung (Bundler):** Metro sammelt alle `import`- und `require(...)`-Pfade bereits beim Bauen der App ein, noch bevor der Code je auf einem Gerät läuft; ein `try/catch` schützt deshalb nur zur Laufzeit, nicht vor fehlenden Paketen beim Bundlen.
   - **Optionale Peer-Dependency:** Eine Zusatzbibliothek (wie `shaka-player` für Web-Streaming), die ein Paket nur für bestimmte Plattformen voraussetzt, aber nicht automatisch mitinstalliert.
+
+
+
+## 2026-12-21 — Bugfix: EAS Android Gradle Build (`react-native-track-player` Kotlin 2.2 & New Architecture)
+- **Was haben wir gebaut?**
+  - Das abhängigkeitsfreie, idempotente `postinstall`-Patch-Skript `apps/mobile/scripts/patch-track-player.js` erstellt und über `"postinstall": "node scripts/patch-track-player.js"` in `apps/mobile/package.json` verankert.
+  - Das Skript patcht beim Installieren (sowohl lokal als auch automatisch auf dem EAS-Build-Server nach `npm ci`) zwei Android-Kotlin-Dateien von `react-native-track-player@4.1.2`:
+    1. **`MusicModule.kt` (`getTrack` & `getActiveTrack`):** Sichert das nullable `originalItem` (`Bundle?`) per `?.let { Arguments.fromBundle(it) }` ab, sodass Kotlin 2.2.10 und React Native 0.88.2 (`Arguments.fromBundle(bundle: Bundle)`) fehlerfrei kompilieren.
+    2. **`MusicService.kt` (`emit`/`emitList` & `startAndStopEmptyNotificationToAvoidANR`):** Ersetzt das in der React-Native-New-Architecture nicht mehr erlaubte `reactNativeHost.reactInstanceManager.currentReactContext` durch das von `HeadlessJsTaskService` geerbte `reactContext` (funktioniert in Bridgeless *und* Legacy) und ergänzt für Android 14+ (`targetSdk 36`) explizit `ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK` samt `try/catch`-Schutz.
+- **Warum machen wir das so?**
+  - React Native 0.88.2 nutzt streng getyptes Kotlin (`Arguments.kt`) und Kotlin 2.2.10, während `react-native-track-player@4.1.2` noch gegen ältere Java-Typen ohne strenge Null-Prüfung geschrieben wurde.
+  - Zusätzlich hätte `MusicService.kt` ohne den `reactContext`-Fix auf dem echten Handy unter Expo SDK 58 / New Architecture direkt beim Starten einer Audio-Session eine `RuntimeException` geworfen. Weil `node_modules/` nicht in Git eingecheckt wird, sorgt der `postinstall`-Hook dafür, dass der Fix bei jedem EAS-Cloud-Build reproduzierbar angewendet wird — ganz ohne zusätzliche npm-Pakete.
+- **Wie wurde es getestet?**
+  - **7 neue Jest-Tests** in `apps/mobile/__tests__/track_player_android_patch.test.ts`: prüfen beide Kotlin-Dateien (Happy Path), Idempotenz (zweifacher Lauf ändert nichts, LF- & CRLF-Zeilenenden bleiben erhalten), lautes Fehlschlagen bei unerwarteten Upstream-Änderungen, sauberes Überspringen ohne installiertes Paket, Temp-Verzeichnis-End-to-End-Lauf sowie die `postinstall`-Verdrahtung und die tatsächlich gepatchten Dateien in `node_modules/`.
+  - **Gesamtergebnis:** `apps/mobile`: `npx tsc --noEmit` (0 Fehler), **166/166 Jest-Tests (22 Suites)** & `expo config --type introspect` 100 % grün.
+- **Wichtige Begriffe:**
+  - **Null-Safety (`Bundle?` vs. `Bundle`):** In Kotlin unterscheidet der Compiler streng zwischen Werten, die `null` (leer) sein dürfen (`Bundle?`), und Werten, die garantiert vorhanden sind (`Bundle`). Mit `?.let { ... }` wird der Code nur ausgeführt, wenn der Wert nicht `null` ist.
+  - **`postinstall`-Skript:** Ein Befehl in der `package.json`, den `npm install` bzw. `npm ci` (auch auf dem EAS-Build-Server) automatisch direkt nach dem Herunterladen der Pakete ausführt.
+  - **New Architecture / Bridgeless (`reactContext`):** Die moderne Laufzeit von React Native ohne alte asynchrone Bridge — `HeadlessJsTaskService` stellt dafür die Eigenschaft `reactContext` bereit, die automatisch den neuen `ReactHost` verwendet.
